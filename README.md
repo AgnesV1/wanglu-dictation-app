@@ -1,161 +1,90 @@
-# 王陆语料库听写练习工具
+# IELTS Listening Dictation
 
-一个为雅思听力备考设计的单词听写练习网页，基于王陆语料库（剑桥雅思真题词汇）。
+A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS listening corpus (vocabulary from Cambridge IELTS past papers).
 
-**在线使用** → [点击这里](https://agnesv1.github.io/wanglu-dictation-app/)
+**Use it online** → [agnesv1.github.io/wanglu-dictation-app](https://agnesv1.github.io/wanglu-dictation-app/)
 
-> 本项目 fork 自 [PipiTang233/wanglu-dictation-app](https://github.com/PipiTang233/wanglu-dictation-app)（其上游为 [zyxlele/wanglu-dictation](https://github.com/zyxlele/wanglu-dictation)），在原版基础上新增内置发音模块、乱序测试与跨设备云同步。词汇数据版权归原作者（王陆老师/出版社）所有，工具仅限个人学习、非商用。
+> Forked from [PipiTang233/wanglu-dictation-app](https://github.com/PipiTang233/wanglu-dictation-app) (upstream: [zyxlele/wanglu-dictation](https://github.com/zyxlele/wanglu-dictation)), with built-in audio, shuffled tests, and cross-device sync added. Vocabulary data is copyright of its original authors (Wang Lu / the publisher). For personal, non-commercial study only.
 
-[![在线使用](https://img.shields.io/badge/GitHub%20Pages-在线使用-2ea043)](https://agnesv1.github.io/wanglu-dictation-app/)
-[![版本](https://img.shields.io/badge/version-v1.5-4493f8)]()
-[![IELTS](https://img.shields.io/badge/IELTS-听力备考-bc8cff)]()
-[![语言](https://img.shields.io/badge/language-HTML%2FJS-d29922)]()
-
-![首页预览](screenshot.png)
-![听写界面预览](screenshot-dict.png)
+![Home](screenshot.png)
+![Dictation](screenshot-dict.png)
 
 ---
 
-## 功能
+## Features
 
-- 📚 **8 个章节，5873 个单词**（剑桥雅思真题第 3、4、5、11 章）
-- 🔊 **内置发音模块**：无需外部音频，点击行内喇叭、按 F2 或开启自动播放即可听音
-- ✍️ **流畅听写模式**：所有单词一次列出，配合发音边听边打，Enter 跳下一格，不打断节奏
-- 🎲 **乱序测试**：每个章节可一键打乱单词顺序听写，防止背顺序，成绩计入历史并标注「乱序」
-- 📈 **历史记录**：记录每次听写的日期、第几次、正确率，折线图展示进步趋势
-- 🔍 **历史详情**：可回看每次听写的错词和全部答题情况
-- 📒 **错词本**：按章节分组，自动收录所有历史错词，支持针对单章节或全部错词重练
-- 💾 **本地存储**：数据保存在浏览器 localStorage，不开同步时无需账号、无需联网
-- ☁ **跨设备同步**（可选）：用自己的 GitHub 令牌把记录同步到私密 Gist，电脑 / 手机 / 平板自动合并
-
----
-
-## 发音功能
-
-- **逐词播放**：点击任意一行的 🔊 按钮，或把光标移到该行后按 **F2**
-- **连播**：点击顶栏 **▶ 连播**，从第一个未答词开始按设定间隔自动朗读，模拟书配套音频
-- **自动播放**：开启 **🔁 自动** 后，光标移到空格即自动发音
-- **发音设置（⚙）**：
-  - 语速：慢 / 正常 / 快
-  - 每词重复次数：1 / 2 / 3
-  - 连播间隔：1s / 2s / 3s
-  - 发音方式：**合成语音**（默认，优先浏览器英语语音，必要时联网降级）/ **词典发音**（联网获取单词词典音频并缓存，短语自动回退合成语音）
-
-> 发音设置保存在浏览器 localStorage，刷新或下次打开自动恢复。
+- 📚 **8 chapters, 5,873 words** (Chapters 3, 4, 5 and 11 of the corpus); word meanings are in Chinese
+- 🔊 **Built-in audio**: click the speaker on any row, press **F2**, or turn on Auto
+- ✍️ **Fluent dictation**: all words listed at once — type and press Enter to move on
+- 🎲 **Shuffled test**: dictate a chapter in random order so you can't rely on memorised order
+- 📈 **History**: date and accuracy of every attempt, with a trend chart
+- 🔍 **Attempt details**: review mistakes and all answers of any past attempt
+- 📒 **Mistake list**: every missed word, grouped by chapter, with one-click practice
+- ☁️ **Cross-device sync** (optional): sync to a secret Gist on your own GitHub account
 
 ---
 
-## 使用方法
+## Audio
 
-### 方法一：直接下载使用
-1. 下载本仓库的 `王陆语料库听写练习_v5.html`
-2. 双击用浏览器打开，即可使用（无需安装任何东西）
+- **Single word**: click 🔊 on a row, or press **F2** on the current row
+- **Play all**: plays from the first unanswered word with a set gap, like the book's audio
+- **Auto**: plays each word when the cursor reaches its blank
+- **Settings (⚙)**: speed, repeats per word (1–3), gap (1–3 s), and voice — *Synthesized* (browser English voice, falling back to online audio) or *Dictionary* (real recordings for single words; phrases use the synthesized voice)
 
-### 方法二：在线使用
-访问上方的在线链接（需先按下文步骤开启 GitHub Pages）
-
----
-
-## 适合谁用
-
-- 正在备考雅思，使用王陆语料库练习听力词汇
-- 不想依赖外部录音设备，希望网页内置发音直接听写
-- 希望追踪自己每个章节的听写正确率变化
+While the dictation screen is open, the app keeps the audio output awake with an inaudible signal (−80 dB). This stops Bluetooth headphones and power-saving sound cards from swallowing the first syllable of each word.
 
 ---
 
-## 开启 GitHub Pages（在线访问）
+## Cross-device sync
 
-1. 进入仓库 → **Settings** → 左侧 **Pages**
-2. Source 选 **Deploy from a branch**
-3. Branch 选 **main**，文件夹选 **/ (root)**
-4. 点 **Save**，等 1-2 分钟，访问 `https://agnesv1.github.io/wanglu-dictation-app/` 即可
+1. Open the app and click **Sync / Data** in the top bar
+2. Follow the link to create a GitHub token (only the `gist` scope is needed; choose *No expiration*), then copy the `ghp_…` token
+3. Paste it and click **Turn on sync**
+4. Click **Copy sync link** and email it to yourself. Open that link once on each of your other devices and they connect automatically. After that, bookmark the plain app address.
 
----
+How it works:
 
-## 数据说明
+- Uploads after every dictation; pulls when you open or return to the page; or click **Sync now**
+- Merging: history is a union by timestamp; mistake counts are tracked per device and summed, so practising offline on several devices never loses or double-counts anything
+- The token is stored only in each device's browser. The cloud file is `wanglu-dictation-sync.json` in a secret Gist — view or delete it at gist.github.com
+- The sync link contains your token after `#sync=` (that part is never sent to any server). Keep it private. If it leaks, delete the token on GitHub and make a new one.
+- On a shared computer, click **Disconnect this device** when you're done
 
-所有词汇数据来源于王陆老师的雅思语料库，版权归原作者所有，本工具仅供个人学习使用。
-用户的听写记录保存在**本地浏览器**的 localStorage 中。只有在你主动开启「云同步」后，记录才会上传到**你自己 GitHub 账号下的私密 Gist**，不经过任何第三方服务器。
-
----
-
-## 跨设备同步
-
-1. 打开听写页，点顶栏 **「同步 / 数据」**
-2. 点页面里的链接去 GitHub 新建令牌（已预选 `gist` 权限，只需这一项），Expiration 建议选 No expiration，生成后复制 `ghp_…` 令牌
-3. 粘贴令牌，点 **「开启同步」**
-4. 点 **「复制同步链接」**，把链接存进邮箱 / 发到其他设备，打开一次即自动连接同一份数据；也可以直接把这个链接存成书签
-
-- 完成听写后自动上传；打开页面、从后台切回页面时自动拉取；也可以手动「立即同步」
-- 合并规则：听写记录按时间取并集；错词次数按设备分别累计后求和，多台设备离线各练各的也不会丢记录或重复计数
-- 令牌只保存在当前设备的浏览器里；云端文件名为 `wanglu-dictation-sync.json`，可在 gist.github.com 查看或删除
-- 同步链接 `#sync=` 后面就是令牌（`#` 后的内容不会发送给任何服务器），可以自己保存，但不要公开发布
-- 网络断开时同步失败，顶栏会显示「⚠ 同步失败」，网络恢复后会自动重试
-- 不想用 GitHub：在「同步 / 数据」页点「导出备份」，到另一台设备粘贴导入即可（同样是合并，重复导入不会重复计数）
+No GitHub? Use **Export backup** on one device and paste it into **Import** on another — records are merged, and importing twice won't double-count.
 
 ---
 
-## 版本迁移
+## Running it yourself
 
-如果你有旧版本的听写记录想迁移到新版，打开网页后点导航栏的**「同步 / 数据」**，按页面下方「导入 v2 旧版数据」的提示操作。
+It's a single static file: download `index.html` and open it in a browser, or host it with GitHub Pages:
+
+1. Repository → **Settings** → **Pages**
+2. Source: **Deploy from a branch**, branch **main**, folder **/ (root)**, **Save**
+3. After 1–2 minutes it's live at `https://<username>.github.io/<repo>/`
+
+Recommended browsers: Chrome / Edge / Safari.
 
 ---
 
-## 更新记录
+## Changelog
 
-### v1.5（最新）
+### v1.6
+- English interface; the app is now `index.html` (the old Chinese file name redirects, keeping sync links working)
+- Sync link: open it once on a new device to connect automatically
 
-**跨设备同步 + 修复首音被吞**
-
-- 新增「同步 / 数据」页：用 GitHub 私密 Gist 在多台设备间自动同步听写记录和错词本
-- 新增手动「导出备份」，修复原「导入数据」页按钮无响应（缺少 doImport / clearAllData 等函数）的问题
-- 修复发音第一个音经常听不到、需要反复点击的问题：听写页打开期间保持音频输出设备唤醒（蓝牙耳机 / 省电声卡休眠导致开头被截），设备刚唤醒时额外等待 350ms；同时避免 Chrome 在取消上一句后立即朗读导致的开头截断
+### v1.5
+- Cross-device sync via a secret GitHub Gist; export / import backup
+- Fixed the import page (missing `doImport` / `clearAllData`)
+- Fixed the first syllable being cut off: the audio output is kept awake while dictating, and there's a short gap after cancelling speech before speaking again
 
 ### v1.4
-
-**发音修复与数据清理**
-
-- 修复特殊词条（含括号、等号、逗号、sb./sth. 缩写等）在 TTS 中静默失败或乱读的问题，发音前自动归一化
-- 清除语料中 4 条残留测试数据（"综合测试"），词条数由 5877 修正为 5873
+- Normalise special entries (brackets, `=`, commas, `sb.` / `sth.`) before speaking; removed 4 leftover test entries (5,877 → 5,873 words)
 
 ### v1.3
-
-**批改结果视图**
-
-- 听写完成结果页新增「错题 / 全部批改」切换：可只看错题，也可查看全部单词的批改结果（✓/✗ 与填写内容）
+- Results view: toggle between mistakes only and all answers
 
 ### v1.2
-
-**乱序测试**
-
-- 章节详情页新增「乱序测试 →」按钮，与「开始听写」并列
-- 复用听写界面与发音模块，本章单词随机打乱顺序出题
-- 成绩照常计入章节历史与正确率趋势，历史记录和详情弹窗标注「乱序」
-- 结果页提供「重测（乱序）」按钮，每次重新随机；错词同样自动收入错词本
+- Shuffled test, marked in history
 
 ### v1.1
-
-**内置发音模块**
-
-- 听写页新增 🔊 播放 / ▶ 连播 / 🔁 自动 / ⚙ 设置 四个按钮，每行单词带独立小喇叭
-- 逐词播放：点击行内喇叭或按 F2 播放当前词
-- 连播模式：从第一个未答词开始按设定间隔自动朗读，模拟书配套音频
-- 自动模式：光标移到空格即自动发音
-- 设置项：语速（慢/正常/快）、每词重复（1-3 次）、连播间隔（1-3 秒）、发音方式（合成语音/词典发音），自动保存到浏览器
-- 新增 index.html 跳转页，便于 GitHub Pages 访问
-
-**发音修正与兼容**
-
-- 修正 TTS 把短语中独立单词 "a" 读成字母音 "A" 的问题（如 "a great variety of" 现在读 "uh"）；大写 "A"（如 "A plus"）保留字母读音
-- 修正数据疑似笔误 "OHPEN" → 读作 "open"
-- 语音选择优先本地离线英音；语音静默失败自动切换下一个可用语音
-- 浏览器英语语音不可用时，依次尝试有道英音、美音、逐词播放和 Google 合成语音；来源切换与连接超时会显示在听写页底部
-- 词典发音模式：单词走在线词典音频（首次联网获取并缓存地址），短语自动回退合成语音；单次接口失败不会关闭后续词条的词典发音
-- 设置面板新增「🔊 测试语音」按钮，方便排查无声问题
-
-**兼容性说明**
-
-- 合成语音：优先使用浏览器英语语音；不可用时使用有道/Google 在线合成语音（需要网络）
-- 词典发音：需要网络；仅在 ⚙ 设置中切换到「词典发音」后生效，完整短语仍使用合成语音
-- 推荐浏览器：Chrome / Edge
+- Built-in audio module: play, play all, auto, settings, voice test
