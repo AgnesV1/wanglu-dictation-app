@@ -312,7 +312,7 @@ canvas{display:block;}
             数据保存在你自己 GitHub 账号下的一个<strong>私密 Gist</strong> 里，不经过任何第三方服务器。每台设备只需设置一次：<br>
             1. 打开 <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=wanglu-dictation-sync" target="_blank" rel="noopener" style="color:var(--accent)">GitHub 新建令牌页面</a>（已自动勾选 <strong>gist</strong> 权限，只勾这一项即可）<br>
             2. Expiration 建议选 <strong>No expiration</strong>，点页面底部 <strong>Generate token</strong>，复制以 <code style="color:var(--yellow)">ghp_</code> 开头的令牌<br>
-            3. 粘贴到下面，点「开启同步」。其他设备粘贴<strong>同一个令牌</strong>即可自动找到同一份数据
+            3. 粘贴到下面，点「开启同步」。之后点「复制同步链接」，在其他设备打开这个链接就自动连上同一份数据
           </div>
           <input class="sync-input" id="sync-token" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub 令牌（ghp_…）" style="margin-top:10px;">
           <div class="sync-row">
@@ -325,10 +325,12 @@ canvas{display:block;}
           <div class="sync-text" id="sync-info"></div>
           <div class="sync-row">
             <button class="btn btn-primary btn-sm" onclick="syncNow({manual:true})">立即同步</button>
+            <button class="btn btn-ghost btn-sm" onclick="copySyncLink()">复制同步链接</button>
             <button class="btn btn-ghost btn-sm" onclick="disconnectSync()">断开本设备</button>
             <span class="sync-msg" id="sync-msg"></span>
           </div>
-          <div class="sync-text" style="font-size:11px;margin-top:10px;">完成听写后自动上传；打开页面、切回页面时自动拉取。多台设备的记录会合并，不会互相覆盖。令牌只保存在本设备浏览器里。</div>
+          <div class="sync-row" style="margin-top:6px;"><span class="sync-msg" id="sync-link-msg"></span></div>
+          <div class="sync-text" style="font-size:11px;margin-top:10px;">完成听写后自动上传；打开页面、切回页面时自动拉取。多台设备的记录会合并，不会互相覆盖。<br>同步链接里含有令牌，可以存进邮箱或直接当书签用，但别公开发布。</div>
         </div>
 
         <!-- 备份 -->
@@ -8067,7 +8069,7 @@ async function gh(path,opts){
       },o.body?{'Content-Type':'application/json'}:{}),
       body:o.body?JSON.stringify(o.body):undefined
     });
-  }catch(e){throw new SyncError('网络连接失败，请检查网络（国内网络访问 GitHub 可能需要代理）','net');}
+  }catch(e){throw new SyncError('网络连接失败，请检查网络后重试','net');}
   if(res.status===401)throw new SyncError('令牌无效或已过期，请重新生成并粘贴','auth');
   if(res.status===403||res.status===429){
     const left=res.headers.get('x-ratelimit-remaining');
@@ -8244,10 +8246,10 @@ function markSyncDirty(){
   scheduleSync(2000);
 }
 
-async function connectSync(){
+async function connectSync(tokenArg){
   const inp=document.getElementById('sync-token');
   const msg=document.getElementById('sync-connect-msg');
-  const token=(inp.value||'').trim();
+  const token=(typeof tokenArg==='string'?tokenArg:(inp.value||'')).trim();
   const say=(t,cls)=>{msg.className='sync-msg'+(cls?' '+cls:'');msg.textContent=t;};
   if(!token){say('请先粘贴令牌','err');return;}
   say('正在验证令牌…');
@@ -8261,10 +8263,40 @@ async function connectSync(){
     renderSyncPanel();
     const ok=await syncNow({manual:true});
     if(ok&&gistId)setSyncState('ok','✓ 已连接，并合并了云端已有的数据');
-    else if(ok)setSyncState('ok','✓ 已开启同步，在其他设备粘贴同一个令牌即可');
+    else if(ok)setSyncState('ok','✓ 已开启同步，点「复制同步链接」发到其他设备打开即可');
+    return ok;
   }catch(e){
     say(e.message||'连接失败','err');
+    return false;
   }
+}
+
+// 同步链接：令牌放在 # 后面（不会发给任何服务器），其他设备打开一次即自动连接
+function syncLink(){
+  return location.origin+location.pathname+'#sync='+encodeURIComponent(syncCfg().token||'');
+}
+
+function copySyncLink(){
+  const link=syncLink();
+  const msg=document.getElementById('sync-link-msg');
+  const say=t=>{if(msg){msg.className='sync-msg ok';msg.textContent=t;}};
+  const fallback=()=>{prompt('复制下面的同步链接：',link);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(()=>say('✓ 已复制。发到邮箱或微信，在其他设备打开即可；也可以直接存成书签'),fallback);
+  }else fallback();
+}
+
+async function handleSyncHash(){
+  const m=location.hash.match(/[#&]sync=([^&]+)/);
+  if(!m)return;
+  let token='';
+  try{token=decodeURIComponent(m[1]).trim();}catch(e){}
+  // 地址栏里去掉令牌（书签 / 邮件里的原链接不受影响）
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  if(!token||token===syncCfg().token)return;
+  setSyncState('busy');
+  const ok=await connectSync(token);
+  if(!ok){toImport();setSyncState('err','同步链接里的令牌无效，请重新生成');}
 }
 
 function disconnectSync(){
@@ -8275,8 +8307,11 @@ function disconnectSync(){
 }
 
 function initSync(){
+  const viaLink=/[#&]sync=/.test(location.hash);
   if(syncCfg().token){setSyncState('ok');syncNow();}
-  else setSyncState('off');
+  else if(!viaLink)setSyncState('off');
+  if(viaLink)handleSyncHash();
+  window.addEventListener('hashchange',handleSyncHash);
   document.addEventListener('visibilitychange',()=>{
     if(!syncCfg().token)return;
     const cfg=syncCfg();
