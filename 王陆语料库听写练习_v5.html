@@ -210,6 +210,24 @@ canvas{display:block;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
 
+/* SYNC */
+.sync-badge{background:none;border:1px solid var(--border2);border-radius:10px;cursor:pointer;
+  font-family:var(--sans);font-size:11px;color:var(--dim);padding:2px 9px;white-space:nowrap;}
+.sync-badge.ok{color:var(--gb);border-color:rgba(63,185,80,.35);}
+.sync-badge.busy{color:var(--accent);border-color:rgba(68,147,248,.35);}
+.sync-badge.err{color:var(--rb);border-color:rgba(248,81,73,.35);}
+@media (max-width:560px){.sync-badge{display:none;}}
+.sync-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px;}
+.sync-card-title{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px;letter-spacing:1px;}
+.sync-text{font-size:12px;color:var(--dim);line-height:1.9;}
+.sync-text strong{color:var(--text);}
+.sync-input{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);
+  font-family:var(--mono);font-size:12px;padding:8px 10px;outline:none;}
+.sync-input:focus{border-color:var(--accent);}
+.sync-row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;}
+.sync-msg{font-size:12px;color:var(--dim);}
+.sync-msg.ok{color:var(--gb);}
+.sync-msg.err{color:var(--rb);}
 /* MODAL */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;
   display:none;align-items:center;justify-content:center;padding:20px;}
@@ -260,7 +278,8 @@ canvas{display:block;}
     <div class="topbar-sep"></div>
     <button class="tab on" id="tab-home" onclick="toHome()">章节</button>
     <button class="tab" id="tab-wb" onclick="toWb()">错词本</button>
-    <button class="tab" id="tab-import" onclick="toImport()">导入数据</button>
+    <button class="tab" id="tab-import" onclick="toImport()">同步 / 数据</button>
+    <button class="sync-badge" id="sync-badge" onclick="toImport()" title="跨设备同步状态，点击查看">☁ 未开启同步</button>
   </div>
   <div class="main">
 
@@ -279,15 +298,51 @@ canvas{display:block;}
     <div class="screen" id="sc-import">
       <div style="max-width:600px;margin:0 auto;padding:32px 20px;">
         <div style="margin-bottom:24px;">
-          <div style="font-size:18px;font-weight:700;margin-bottom:6px;">导入旧版数据</div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:6px;">同步 / 数据</div>
           <div style="font-size:12px;color:var(--dim);line-height:1.8;">
-            将 v2 版本的听写记录迁移到当前文件。<br>
-            按照下方步骤操作，无需 Console，直接粘贴即可。
+            开启云同步后，电脑、手机、平板之间的听写记录和错词本会自动合并。<br>
+            也可以在下方手动备份、导入旧版数据。
+          </div>
+        </div>
+
+        <!-- 云同步 -->
+        <div class="sync-card" id="sync-off">
+          <div class="sync-card-title">☁ 云同步 — 未开启</div>
+          <div class="sync-text">
+            数据保存在你自己 GitHub 账号下的一个<strong>私密 Gist</strong> 里，不经过任何第三方服务器。每台设备只需设置一次：<br>
+            1. 打开 <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=wanglu-dictation-sync" target="_blank" rel="noopener" style="color:var(--accent)">GitHub 新建令牌页面</a>（已自动勾选 <strong>gist</strong> 权限，只勾这一项即可）<br>
+            2. Expiration 建议选 <strong>No expiration</strong>，点页面底部 <strong>Generate token</strong>，复制以 <code style="color:var(--yellow)">ghp_</code> 开头的令牌<br>
+            3. 粘贴到下面，点「开启同步」。其他设备粘贴<strong>同一个令牌</strong>即可自动找到同一份数据
+          </div>
+          <input class="sync-input" id="sync-token" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub 令牌（ghp_…）" style="margin-top:10px;">
+          <div class="sync-row">
+            <button class="btn btn-primary btn-sm" onclick="connectSync()">开启同步</button>
+            <span class="sync-msg" id="sync-connect-msg"></span>
+          </div>
+        </div>
+        <div class="sync-card" id="sync-on" style="display:none;">
+          <div class="sync-card-title">☁ 云同步 — 已开启</div>
+          <div class="sync-text" id="sync-info"></div>
+          <div class="sync-row">
+            <button class="btn btn-primary btn-sm" onclick="syncNow({manual:true})">立即同步</button>
+            <button class="btn btn-ghost btn-sm" onclick="disconnectSync()">断开本设备</button>
+            <span class="sync-msg" id="sync-msg"></span>
+          </div>
+          <div class="sync-text" style="font-size:11px;margin-top:10px;">完成听写后自动上传；打开页面、切回页面时自动拉取。多台设备的记录会合并，不会互相覆盖。令牌只保存在本设备浏览器里。</div>
+        </div>
+
+        <!-- 备份 -->
+        <div class="sync-card">
+          <div class="sync-card-title">💾 手动备份</div>
+          <div class="sync-text">不想用 GitHub 也可以：在旧设备点「导出备份」复制数据，到新设备粘贴到下方「导入」框里，记录会合并。</div>
+          <div class="sync-row">
+            <button class="btn btn-ghost btn-sm" onclick="exportData()">导出备份（复制到剪贴板）</button>
+            <span class="sync-msg" id="export-msg"></span>
           </div>
         </div>
 
         <div style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px;">
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px;letter-spacing:1px;">第一步 — 从旧文件导出数据</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px;letter-spacing:1px;">导入 v2 旧版数据 · 第一步 — 从旧文件导出</div>
           <div style="font-size:12px;color:var(--dim);line-height:1.9;margin-bottom:12px;">
             1. 打开 <strong style="color:var(--text)">v2 文件</strong>，按 <strong style="color:var(--text)">F12</strong> 打开开发者工具<br>
             2. 点击顶部的 <strong style="color:var(--text)">Console</strong> 标签<br>
@@ -299,8 +354,8 @@ canvas{display:block;}
         </div>
 
         <div style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px;">
-          <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px;letter-spacing:1px;">第二步 — 粘贴到下方并导入</div>
-          <div style="font-size:12px;color:var(--dim);margin-bottom:10px;">将第一步复制的内容粘贴到下方输入框，然后点击「导入」：</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px;letter-spacing:1px;">导入 — 粘贴备份或旧版数据</div>
+          <div style="font-size:12px;color:var(--dim);margin-bottom:10px;">粘贴「导出备份」或 v2 Console 复制的内容，然后点击「导入数据」（与现有记录合并，重复导入不会重复计数）：</div>
           <textarea id="import-input" rows="5"
             style="width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:6px;
             color:var(--text);font-family:var(--mono);font-size:11px;padding:10px;resize:vertical;outline:none;"
@@ -6451,9 +6506,9 @@ let curChap=null,curWords=[],wbMode=false,curShuffle=false,wbSortBy='count',alig
 
 // ── STORAGE ──
 function getHist(){return getLS('wl3_hist');}
-function saveHist(h){setLS('wl3_hist',h);}
+function saveHist(h){setLS('wl3_hist',h);markSyncDirty();}
 function getWb(){return getLS('wl3_wb');}
-function saveWb(w){setLS('wl3_wb',w);}
+function saveWb(w){setLS('wl3_wb',w);markSyncDirty();}
 
 function recordResult(chap,pct,correct,total,wrongWords,allResults,mode){
   const h=getHist();
@@ -6491,6 +6546,7 @@ function addToWb(word,phon,mean,chap){
 
 // ── NAVIGATION ──
 function showScreen(id){
+  if(id!=='dict')sleepAudioOutput();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById('sc-'+id).classList.add('on');
 }
@@ -6600,7 +6656,9 @@ function drawSparkline(canvasId,data){
 }
 
 // ── STATS SCREEN ──
+let lastStatsChap=null;
 function openStats(chap){
+  lastStatsChap=chap;
   const sessions=chapSessions(chap);
   qs('#st-title').textContent=`章节 ${chap}`;
   qs('#st-subtitle').textContent=`共 ${VOCAB[chap].length} 个单词 · 已练 ${sessions.length} 次`;
@@ -6729,6 +6787,7 @@ function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Mat
 
 function startDict(chap,words,opts){
   stopBlock();
+  warmAudioOutput();   // 在点击的同步调用链里唤醒音频输出
   alignmentHistory=[];
   activeInputIndex=0;
   curChap=chap;
@@ -7233,6 +7292,68 @@ function playbackIsCurrent(playId){
   return playId===undefined||playId===null||playId===speakSeq;
 }
 
+// ── 音频通道保活（修复「第一个音被吞」）──
+// 蓝牙耳机、笔记本声卡在没有声音时会进入省电休眠，下一次发音开头的 0.2~0.5 秒
+// 被用来唤醒设备，于是第一个音节听不到，要多点几次才行。
+// 听写页打开期间用 Web Audio 持续输出 -80dB 的极微弱噪声（人耳听不到），让输出设备一直保持唤醒；
+// 设备刚被唤醒时再多等一小段，确保开头不被截掉。
+const AUDIO_WARMUP_MS=350;
+let keepAliveCtx=null,keepAliveReadyAt=0;
+
+function warmAudioOutput(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return Promise.resolve();
+  try{
+    if(!keepAliveCtx){
+      keepAliveCtx=new AC();
+      const sr=keepAliveCtx.sampleRate;
+      const buf=keepAliveCtx.createBuffer(1,sr,sr);
+      const data=buf.getChannelData(0);
+      for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*1e-4;   // ≈ -80 dBFS，非数字静音
+      const src=keepAliveCtx.createBufferSource();
+      src.buffer=buf;src.loop=true;
+      src.connect(keepAliveCtx.destination);
+      src.start();
+      keepAliveReadyAt=Date.now()+AUDIO_WARMUP_MS;
+    }
+    if(keepAliveCtx.state!=='running'){
+      // resume() 必须在点击/按键的同步调用链里发起，所以这里不能放到 await 之后
+      const p=keepAliveCtx.resume();
+      keepAliveReadyAt=Date.now()+AUDIO_WARMUP_MS;
+      return Promise.race([
+        Promise.resolve(p).catch(()=>{}),
+        new Promise(r=>setTimeout(r,600))
+      ]).then(waitAudioReady);
+    }
+  }catch(e){return Promise.resolve();}
+  return waitAudioReady();
+}
+
+function waitAudioReady(){
+  const left=keepAliveReadyAt-Date.now();
+  return left>0?new Promise(r=>setTimeout(r,left)):Promise.resolve();
+}
+
+function sleepAudioOutput(){
+  if(keepAliveCtx&&keepAliveCtx.state==='running'){
+    try{keepAliveCtx.suspend();}catch(e){}
+  }
+}
+
+document.addEventListener('visibilitychange',()=>{
+  const inDict=document.getElementById('sc-dict').classList.contains('on');
+  if(document.visibilityState!=='visible')sleepAudioOutput();
+  else if(inDict&&keepAliveCtx)warmAudioOutput();
+});
+
+// Chrome 在 cancel() 之后马上 speak() 时，新句子开头偶尔会被截掉，记录 cancel 时间以便留出间隔
+let lastSpeechCancelAt=0;
+function cancelSpeech(){
+  if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();
+  lastSpeechCancelAt=Date.now();
+}
+
 function initVoices(){
   if(!('speechSynthesis'in window))return;
   const v=speechSynthesis.getVoices();
@@ -7342,7 +7463,7 @@ function ttsPlay(text,rate,playId){
           attemptDone=true;
           clearAttempt();
           badVoices.add(v.name);
-          speechSynthesis.cancel();
+          cancelSpeech();
           setTimeout(()=>speakAt(idx+1),60);
         };
         u.onstart=()=>{
@@ -7359,12 +7480,15 @@ function ttsPlay(text,rate,playId){
           done(true);
         };
         u.onerror=fail;
-        speechSynthesis.cancel();
+        if(speechSynthesis.speaking||speechSynthesis.pending)cancelSpeech();
+        // cancel 后至少间隔 150ms 再 speak，避免 Chrome 截掉新句子的开头
+        const wait=Math.max(30,150-(Date.now()-lastSpeechCancelAt));
         setTimeout(()=>{
           if(attemptDone||resolved)return;
+          if(speechSynthesis.paused)speechSynthesis.resume();
           try{speechSynthesis.speak(u);}catch(e){fail();}
-        },60);
-        startTimer=setTimeout(fail,3000);
+        },wait);
+        startTimer=setTimeout(fail,3000+wait);
       };
       speakAt(0);
     });
@@ -7503,7 +7627,7 @@ function testVoice(){
   const myId=++speakSeq;
   const out=document.getElementById('voice-test-result');
   if(out)out.textContent='测试中…';
-  ttsChain('Testing one two three',audioSettings.rate,myId,testVoice).then(ok=>{
+  warmAudioOutput().then(()=>myId===speakSeq?ttsChain('Testing one two three',audioSettings.rate,myId,testVoice):false).then(ok=>{
     if(myId!==speakSeq)return;
     if(out)out.textContent=ok?'✓ 发音正常':'✗ 发音失败，请查看底部提示';
   });
@@ -7579,7 +7703,7 @@ function flashRow(i,on){
 function stopSpeech(){
   speakSeq++;
   if(activeSpeechCancel){const cancel=activeSpeechCancel;activeSpeechCancel=null;cancel();}
-  if('speechSynthesis'in window)speechSynthesis.cancel();
+  cancelSpeech();
   if(activeAudioCancel){const cancel=activeAudioCancel;activeAudioCancel=null;cancel();}
   else if(audioEl){try{audioEl.pause();}catch(e){}audioEl=null;}
   clearAudioStatus();
@@ -7636,7 +7760,7 @@ function speakRowWord(i,onDone){
       }
     });
   };
-  step();
+  warmAudioOutput().then(step);
 }
 
 function playRow(i){
@@ -7723,9 +7847,452 @@ document.addEventListener('click',e=>{
   }
 });
 
+// ── 数据页（同步 / 备份 / 导入）──
+function toImport(){
+  stopBlock();
+  renderSyncPanel();
+  renderDataInfo();
+  showScreen('import');
+  activateTab('import');
+}
+
+function renderDataInfo(){
+  const el=document.getElementById('current-data-info');
+  if(!el)return;
+  const h=getHist(),wb=getWb();
+  const chaps=Object.keys(h).filter(k=>(h[k]||[]).length);
+  const sessions=chaps.reduce((a,k)=>a+h[k].length,0);
+  el.textContent=sessions||Object.keys(wb).length
+    ?`听写记录 ${sessions} 次（${chaps.length} 个章节）· 错词本 ${Object.keys(wb).length} 词`
+    :'暂无数据';
+}
+
+function exportData(){
+  const text=JSON.stringify({app:'wanglu-dictation',v:1,hist:getHist(),wb:getWb()});
+  const msg=document.getElementById('export-msg');
+  const ok=()=>{if(msg){msg.className='sync-msg ok';msg.textContent='✓ 已复制，到另一台设备粘贴到下方导入框';}};
+  const fallback=()=>{
+    const ta=document.getElementById('import-input');
+    if(ta){ta.value=text;ta.select();}
+    if(msg){msg.className='sync-msg';msg.textContent='已填入下方输入框，请手动全选复制';}
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok,fallback);
+  }else fallback();
+}
+
+function doImport(){
+  const out=document.getElementById('import-result');
+  const raw=(document.getElementById('import-input').value||'').trim();
+  const say=(t,cls)=>{if(out){out.textContent=t;out.style.color=cls==='err'?'var(--rb)':'var(--gb)';}};
+  if(!raw){say('请先粘贴数据','err');return;}
+  let data;
+  try{data=JSON.parse(raw);}catch(e){say('格式不对，无法解析 JSON','err');return;}
+  if(!data||typeof data!=='object'||(!data.hist&&!data.wb)){say('没有找到 hist / wb 数据','err');return;}
+  const before=countSessions(getHist());
+  if(data.hist&&typeof data.hist==='object'){
+    setLS('wl3_hist',mergeHist(getHist(),unpackHist(data.hist)));
+  }
+  if(data.wb&&typeof data.wb==='object'){
+    const wb=getWb();
+    Object.keys(data.wb).forEach(k=>{
+      const r=data.wb[k];
+      if(!r||!r.word)return;
+      const n=r.c?sumCounts(r.c):(parseInt(r.n,10)||0);
+      const key=String(r.word).toLowerCase();
+      const cur=wb[key];
+      if(!cur){wb[key]={word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n,d:r.d||''};}
+      else{cur.n=Math.max(cur.n||0,n);if(wbDateNum(r.d)>wbDateNum(cur.d))cur.d=r.d;}
+    });
+    setLS('wl3_wb',wb);
+  }
+  markSyncDirty();
+  say(`✓ 导入完成，新增 ${countSessions(getHist())-before} 条听写记录`);
+  renderDataInfo();
+}
+
+function clearAllData(){
+  const msg=syncCfg().token
+    ?'确定清空本设备的听写记录和错词本？\n\n注意：已开启云同步，下次同步会把云端数据拉回来。如需彻底清空，请先「断开本设备」，再到 GitHub 删除名为 wanglu-dictation-sync.json 的 Gist。'
+    :'确定清空所有听写记录和错词本？此操作不可撤销。';
+  if(!confirm(msg))return;
+  localStorage.removeItem('wl3_hist');
+  localStorage.removeItem('wl3_wb');
+  localStorage.removeItem(SYNC_WBC_KEY);
+  renderDataInfo();
+}
+
+function countSessions(h){return Object.keys(h||{}).reduce((a,k)=>a+((h[k]||[]).length),0);}
+
+// ── 云同步（GitHub 私密 Gist）──
+// 合并规则：听写记录按时间戳取并集；错词次数按设备分别计数（每台设备只增不减），总数=各设备之和。
+// 所以多台设备离线各练各的，同步后既不会丢记录，也不会重复计数。
+const SYNC_KEY='wl3_sync',SYNC_WBC_KEY='wl3_sync_wbc',SYNC_DEV_KEY='wl3_dev';
+const SYNC_FILE='wanglu-dictation-sync.json';
+const GH_API='https://api.github.com';
+let syncRunning=null,syncQueued=false,syncTimer=null,syncState={s:'off',text:''};
+
+function syncCfg(){return getLS(SYNC_KEY);}
+function saveSyncCfg(c){setLS(SYNC_KEY,c);}
+function deviceId(){
+  let id=localStorage.getItem(SYNC_DEV_KEY);
+  if(!id){
+    id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    localStorage.setItem(SYNC_DEV_KEY,id);
+  }
+  return id;
+}
+
+function sumCounts(c){return Object.values(c||{}).reduce((a,b)=>a+(parseInt(b,10)||0),0);}
+function wbDateNum(d){
+  const m=String(d||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m?(+m[1])*10000+(+m[2])*100+(+m[3]):0;
+}
+
+function sessKey(s){return s.date||('legacy_'+s.n+'_'+s.pct+'_'+(s.correct??'')+'_'+(s.total??''));}
+function mergeHist(a,b){
+  const out={};
+  const chaps=new Set([...Object.keys(a||{}),...Object.keys(b||{})]);
+  chaps.forEach(ch=>{
+    const map=new Map();
+    [...((a&&a[ch])||[]),...((b&&b[ch])||[])].forEach(s=>{
+      if(s&&typeof s==='object'&&!map.has(sessKey(s)))map.set(sessKey(s),s);
+    });
+    const list=[...map.values()].sort((x,y)=>(Date.parse(x.date)||0)-(Date.parse(y.date)||0));
+    out[ch]=list.map((s,i)=>Object.assign({},s,{n:i+1}));
+  });
+  return out;
+}
+
+// 上传时省略能从词库里查到的音标/释义，减小云端文件体积
+const vocabIdx={};
+function vocabLookup(ch,w){
+  if(!VOCAB[ch])return null;
+  if(!vocabIdx[ch]){vocabIdx[ch]=new Map();VOCAB[ch].forEach(x=>vocabIdx[ch].set(x.w,x));}
+  return vocabIdx[ch].get(w)||null;
+}
+function packHist(h){
+  const out={};
+  Object.keys(h).forEach(ch=>{
+    out[ch]=h[ch].map(s=>{
+      const pk=r=>{
+        const v=vocabLookup(ch,r.w),o=Object.assign({},r);
+        if(v&&o.p===v.p&&o.m===v.m){delete o.p;delete o.m;}
+        return o;
+      };
+      const o=Object.assign({},s);
+      if(Array.isArray(s.wrong))o.wrong=s.wrong.map(pk);
+      if(Array.isArray(s.all))o.all=s.all.map(pk);
+      return o;
+    });
+  });
+  return out;
+}
+function unpackHist(h){
+  const out={};
+  Object.keys(h||{}).forEach(ch=>{
+    if(!Array.isArray(h[ch]))return;
+    out[ch]=h[ch].map(s=>{
+      const up=r=>{
+        if(!r||r.p!==undefined)return r;
+        const v=vocabLookup(ch,r.w);
+        return Object.assign({},r,{p:v?v.p:'',m:v?v.m:''});
+      };
+      const o=Object.assign({},s);
+      if(Array.isArray(s.wrong))o.wrong=s.wrong.map(up);
+      if(Array.isArray(s.all))o.all=s.all.map(up);
+      return o;
+    });
+  });
+  return out;
+}
+
+// 本地错词本 → 带设备计数的云端格式
+function localWbDoc(){
+  const wb=getWb(),others=getLS(SYNC_WBC_KEY),dev=deviceId(),out={};
+  Object.keys(wb).forEach(k=>{
+    const r=wb[k],oc=others[k]||{};
+    const c=Object.assign({},oc);
+    delete c[dev];
+    c[dev]=Math.max(0,(parseInt(r.n,10)||0)-sumCounts(c));
+    out[k]={word:r.word,phon:r.phon,mean:r.mean,chap:r.chap,d:r.d||'',c};
+  });
+  return out;
+}
+function mergeWbDocs(a,b){
+  const out={};
+  new Set([...Object.keys(a||{}),...Object.keys(b||{})]).forEach(k=>{
+    const x=a&&a[k],y=b&&b[k];
+    if(!x||!y){out[k]=JSON.parse(JSON.stringify(x||y));return;}
+    const newer=wbDateNum(y.d)>wbDateNum(x.d)?y:x;
+    const c={};
+    new Set([...Object.keys(x.c||{}),...Object.keys(y.c||{})]).forEach(d=>{
+      c[d]=Math.max(parseInt((x.c||{})[d],10)||0,parseInt((y.c||{})[d],10)||0);
+    });
+    out[k]={word:newer.word||x.word,phon:newer.phon||x.phon,mean:newer.mean||x.mean,chap:newer.chap||x.chap,d:newer.d||'',c};
+  });
+  return out;
+}
+function applyWbDoc(doc){
+  const dev=deviceId(),wb={},others={};
+  Object.keys(doc).forEach(k=>{
+    const r=doc[k];
+    wb[k]={word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n:sumCounts(r.c),d:r.d||''};
+    const oc=Object.assign({},r.c);delete oc[dev];
+    others[k]=oc;
+  });
+  setLS('wl3_wb',wb);
+  setLS(SYNC_WBC_KEY,others);
+}
+
+function stableStringify(v){
+  if(Array.isArray(v))return '['+v.map(stableStringify).join(',')+']';
+  if(v&&typeof v==='object')return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+stableStringify(v[k])).join(',')+'}';
+  return JSON.stringify(v===undefined?null:v);
+}
+
+class SyncError extends Error{constructor(msg,code){super(msg);this.code=code;}}
+
+async function gh(path,opts){
+  const token=syncCfg().token;
+  const o=opts||{};
+  let res;
+  try{
+    res=await fetch(GH_API+path,{
+      method:o.method||'GET',
+      cache:'no-store',
+      headers:Object.assign({
+        'Accept':'application/vnd.github+json',
+        'Authorization':'Bearer '+(o.token||token)
+      },o.body?{'Content-Type':'application/json'}:{}),
+      body:o.body?JSON.stringify(o.body):undefined
+    });
+  }catch(e){throw new SyncError('网络连接失败，请检查网络（国内网络访问 GitHub 可能需要代理）','net');}
+  if(res.status===401)throw new SyncError('令牌无效或已过期，请重新生成并粘贴','auth');
+  if(res.status===403||res.status===429){
+    const left=res.headers.get('x-ratelimit-remaining');
+    throw new SyncError(left==='0'?'GitHub 请求次数超限，请稍后再试':'令牌没有 gist 权限，请重新生成并勾选 gist','perm');
+  }
+  if(res.status===404)throw new SyncError('未找到同步数据','notfound');
+  if(!res.ok)throw new SyncError('GitHub 返回错误 '+res.status,'http');
+  return res.status===204?null:res.json();
+}
+
+async function findSyncGist(token){
+  for(let page=1;page<=10;page++){
+    const list=await gh(`/gists?per_page=100&page=${page}`,{token});
+    const g=(list||[]).find(x=>x.files&&x.files[SYNC_FILE]);
+    if(g)return g.id;
+    if(!list||list.length<100)break;
+  }
+  return null;
+}
+
+async function createSyncGist(doc){
+  const g=await gh('/gists',{method:'POST',body:{
+    description:'王陆语料库听写 · 跨设备同步数据（由听写页面自动维护，请勿手动编辑）',
+    public:false,
+    files:{[SYNC_FILE]:{content:JSON.stringify(doc)}}
+  }});
+  return g.id;
+}
+
+async function readSyncGist(id){
+  const g=await gh('/gists/'+id);
+  const f=g.files&&g.files[SYNC_FILE];
+  if(!f)return null;
+  let text=f.content;
+  if(f.truncated&&f.raw_url){
+    try{
+      const r=await fetch(f.raw_url,{cache:'no-store'});
+      if(!r.ok)throw 0;
+      text=await r.text();
+    }catch(e){throw new SyncError('云端数据较大，下载失败，请稍后重试','net');}
+  }
+  try{return JSON.parse(text||'null');}catch(e){throw new SyncError('云端数据已损坏（不是有效 JSON）','bad');}
+}
+
+function buildMergedDoc(remote){
+  const hist=mergeHist(getHist(),unpackHist(remote&&remote.hist));
+  const wb=mergeWbDocs(localWbDoc(),(remote&&remote.wb)||{});
+  return {hist,wb};
+}
+
+function setSyncState(s,text){
+  syncState={s,text:text||''};
+  const b=document.getElementById('sync-badge');
+  if(b){
+    b.className='sync-badge'+(s==='ok'?' ok':s==='busy'?' busy':s==='err'?' err':'');
+    b.textContent=s==='off'?'☁ 未开启同步':s==='busy'?'⟳ 同步中…':s==='err'?'⚠ 同步失败':'☁ 已同步';
+    b.title=text||'跨设备同步状态，点击查看';
+  }
+  const m=document.getElementById('sync-msg');
+  if(m){
+    m.className='sync-msg'+(s==='ok'?' ok':s==='err'?' err':'');
+    m.textContent=s==='busy'?'同步中…':(text||'');
+  }
+  renderSyncInfo();
+}
+
+function fmtTime(ts){
+  if(!ts)return '—';
+  const d=new Date(ts);
+  return d.toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' '+d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+}
+
+function renderSyncInfo(){
+  const el=document.getElementById('sync-info');
+  const c=syncCfg();
+  if(!el||!c.token)return;
+  el.innerHTML=`GitHub 账号：<strong>${escHtml(c.login||'—')}</strong><br>`+
+    `上次同步：<strong>${fmtTime(c.lastSync)}</strong>`+
+    (c.gistId?` · <a href="https://gist.github.com/${encodeURIComponent(c.login||'')}/${encodeURIComponent(c.gistId)}" target="_blank" rel="noopener" style="color:var(--accent)">查看云端文件</a>`:'');
+}
+
+function escHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+
+function renderSyncPanel(){
+  const on=!!syncCfg().token;
+  const off=document.getElementById('sync-off'),onEl=document.getElementById('sync-on');
+  if(off)off.style.display=on?'none':'';
+  if(onEl)onEl.style.display=on?'':'none';
+  renderSyncInfo();
+}
+
+function refreshAfterSync(){
+  const cur=document.querySelector('.screen.on');
+  const id=cur?cur.id:'';
+  if(id==='sc-home')renderHome();
+  else if(id==='sc-wb')renderWb();
+  else if(id==='sc-import')renderDataInfo();
+  else if(id==='sc-stats'&&lastStatsChap)openStats(lastStatsChap);
+}
+
+async function syncOnce(){
+  const cfg=syncCfg();
+  if(!cfg.gistId)cfg.gistId=await findSyncGist(cfg.token);
+  let remote=null;
+  if(cfg.gistId){
+    try{remote=await readSyncGist(cfg.gistId);}
+    catch(e){
+      if(e.code!=='notfound')throw e;
+      cfg.gistId=await findSyncGist(cfg.token);   // Gist 被删了：重新查找，找不到就新建
+      if(cfg.gistId)remote=await readSyncGist(cfg.gistId);
+    }
+  }
+  if(!syncCfg().token)return false;                 // 同步途中被断开
+  // 拿到云端数据后，同步地读本地→合并→写回，中间不 await，避免覆盖刚产生的新记录
+  const merged=buildMergedDoc(remote);
+  const before=stableStringify({h:getHist(),w:getWb()});
+  setLS('wl3_hist',merged.hist);
+  applyWbDoc(merged.wb);
+  const changedLocal=before!==stableStringify({h:getHist(),w:getWb()});
+
+  const doc={app:'wanglu-dictation',v:1,hist:packHist(merged.hist),wb:merged.wb};
+  const same=remote&&stableStringify({h:remote.hist,w:remote.wb})===stableStringify({h:doc.hist,w:doc.wb});
+  if(!same){
+    doc.updatedAt=new Date().toISOString();
+    doc.updatedBy=deviceId();
+    if(cfg.gistId){
+      await gh('/gists/'+cfg.gistId,{method:'PATCH',body:{files:{[SYNC_FILE]:{content:JSON.stringify(doc)}}}});
+    }else{
+      cfg.gistId=await createSyncGist(doc);
+    }
+  }
+  const latest=syncCfg();
+  if(!latest.token)return changedLocal;
+  latest.gistId=cfg.gistId;
+  latest.lastSync=Date.now();
+  latest.dirty=false;
+  saveSyncCfg(latest);
+  return changedLocal;
+}
+
+function syncNow(opts){
+  const o=opts||{};
+  if(!syncCfg().token)return Promise.resolve(false);
+  if(syncRunning){syncQueued=true;return syncRunning;}
+  if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}
+  setSyncState('busy');
+  syncRunning=(async()=>{
+    try{
+      const changed=await syncOnce();
+      setSyncState('ok',o.manual?(changed?'✓ 已同步，拉取到新数据':'✓ 已同步，数据已是最新'):'');
+      if(changed)refreshAfterSync();
+      return true;
+    }catch(e){
+      setSyncState('err',e.message||'同步失败');
+      return false;
+    }finally{
+      syncRunning=null;
+      if(syncQueued){syncQueued=false;scheduleSync(500);}
+    }
+  })();
+  return syncRunning;
+}
+
+function scheduleSync(ms){
+  if(!syncCfg().token)return;
+  if(syncTimer)clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>{syncTimer=null;syncNow();},ms);
+}
+
+function markSyncDirty(){
+  const c=syncCfg();
+  if(!c.token)return;
+  if(!c.dirty){c.dirty=true;saveSyncCfg(c);}
+  scheduleSync(2000);
+}
+
+async function connectSync(){
+  const inp=document.getElementById('sync-token');
+  const msg=document.getElementById('sync-connect-msg');
+  const token=(inp.value||'').trim();
+  const say=(t,cls)=>{msg.className='sync-msg'+(cls?' '+cls:'');msg.textContent=t;};
+  if(!token){say('请先粘贴令牌','err');return;}
+  say('正在验证令牌…');
+  try{
+    const user=await gh('/user',{token});
+    say('正在查找云端数据…');
+    const gistId=await findSyncGist(token);
+    saveSyncCfg({token,login:user&&user.login||'',gistId:gistId||'',lastSync:0,dirty:true});
+    inp.value='';
+    say('');
+    renderSyncPanel();
+    const ok=await syncNow({manual:true});
+    if(ok&&gistId)setSyncState('ok','✓ 已连接，并合并了云端已有的数据');
+    else if(ok)setSyncState('ok','✓ 已开启同步，在其他设备粘贴同一个令牌即可');
+  }catch(e){
+    say(e.message||'连接失败','err');
+  }
+}
+
+function disconnectSync(){
+  if(!confirm('断开后本设备不再同步（本地数据和云端数据都会保留）。确定断开？'))return;
+  localStorage.removeItem(SYNC_KEY);   // 保留各设备计数（wl3_sync_wbc），重新连接时错词次数不会重复累加
+  setSyncState('off');
+  renderSyncPanel();
+}
+
+function initSync(){
+  if(syncCfg().token){setSyncState('ok');syncNow();}
+  else setSyncState('off');
+  document.addEventListener('visibilitychange',()=>{
+    if(!syncCfg().token)return;
+    const cfg=syncCfg();
+    if(document.visibilityState==='visible'){
+      if(Date.now()-(cfg.lastSync||0)>30000)syncNow();
+    }else if(cfg.dirty){
+      syncNow();
+    }
+  });
+  window.addEventListener('online',()=>{if(syncCfg().dirty)syncNow();});
+}
+
 // ── INIT ──
 initAudioSettingsUI();
 renderHome();
+initSync();
 </script>
 </body>
 </html>

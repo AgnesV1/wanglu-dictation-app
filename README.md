@@ -2,12 +2,12 @@
 
 一个为雅思听力备考设计的单词听写练习网页，基于王陆语料库（剑桥雅思真题词汇）。
 
-**在线使用** → [点击这里](https://pipitang233.github.io/wanglu-dictation-app/)
+**在线使用** → [点击这里](https://agnesv1.github.io/wanglu-dictation-app/)
 
-> 本项目 fork 自 [zyxlele/wanglu-dictation](https://github.com/zyxlele/wanglu-dictation)，在原版基础上新增内置发音模块与乱序测试。词汇数据版权归原作者（王陆老师/出版社）所有，工具仅限个人学习、非商用。
+> 本项目 fork 自 [PipiTang233/wanglu-dictation-app](https://github.com/PipiTang233/wanglu-dictation-app)（其上游为 [zyxlele/wanglu-dictation](https://github.com/zyxlele/wanglu-dictation)），在原版基础上新增内置发音模块、乱序测试与跨设备云同步。词汇数据版权归原作者（王陆老师/出版社）所有，工具仅限个人学习、非商用。
 
-[![在线使用](https://img.shields.io/badge/GitHub%20Pages-在线使用-2ea043)](https://pipitang233.github.io/wanglu-dictation-app/)
-[![版本](https://img.shields.io/badge/version-v1.2-4493f8)]()
+[![在线使用](https://img.shields.io/badge/GitHub%20Pages-在线使用-2ea043)](https://agnesv1.github.io/wanglu-dictation-app/)
+[![版本](https://img.shields.io/badge/version-v1.5-4493f8)]()
 [![IELTS](https://img.shields.io/badge/IELTS-听力备考-bc8cff)]()
 [![语言](https://img.shields.io/badge/language-HTML%2FJS-d29922)]()
 
@@ -25,7 +25,8 @@
 - 📈 **历史记录**：记录每次听写的日期、第几次、正确率，折线图展示进步趋势
 - 🔍 **历史详情**：可回看每次听写的错词和全部答题情况
 - 📒 **错词本**：按章节分组，自动收录所有历史错词，支持针对单章节或全部错词重练
-- 💾 **本地存储**：数据保存在浏览器 localStorage，无需账号，无需联网
+- 💾 **本地存储**：数据保存在浏览器 localStorage，不开同步时无需账号、无需联网
+- ☁ **跨设备同步**（可选）：用自己的 GitHub 令牌把记录同步到私密 Gist，电脑 / 手机 / 平板自动合并
 
 ---
 
@@ -68,26 +69,48 @@
 1. 进入仓库 → **Settings** → 左侧 **Pages**
 2. Source 选 **Deploy from a branch**
 3. Branch 选 **main**，文件夹选 **/ (root)**
-4. 点 **Save**，等 1-2 分钟，访问 `https://pipitang233.github.io/wanglu-dictation/` 即可
+4. 点 **Save**，等 1-2 分钟，访问 `https://agnesv1.github.io/wanglu-dictation-app/` 即可
 
 ---
 
 ## 数据说明
 
 所有词汇数据来源于王陆老师的雅思语料库，版权归原作者所有，本工具仅供个人学习使用。
-用户的听写记录保存在**本地浏览器**的 localStorage 中，不会上传至任何服务器。
+用户的听写记录保存在**本地浏览器**的 localStorage 中。只有在你主动开启「云同步」后，记录才会上传到**你自己 GitHub 账号下的私密 Gist**，不经过任何第三方服务器。
+
+---
+
+## 跨设备同步
+
+1. 打开听写页，点顶栏 **「同步 / 数据」**
+2. 点页面里的链接去 GitHub 新建令牌（已预选 `gist` 权限，只需这一项），Expiration 建议选 No expiration，生成后复制 `ghp_…` 令牌
+3. 粘贴令牌，点 **「开启同步」**；在其他设备上粘贴**同一个令牌**即可自动找到同一份数据
+
+- 完成听写后自动上传；打开页面、从后台切回页面时自动拉取；也可以手动「立即同步」
+- 合并规则：听写记录按时间取并集；错词次数按设备分别累计后求和，多台设备离线各练各的也不会丢记录或重复计数
+- 令牌只保存在当前设备的浏览器里；云端文件名为 `wanglu-dictation-sync.json`，可在 gist.github.com 查看或删除
+- 国内网络访问 GitHub 不稳定时同步可能失败，顶栏会显示「⚠ 同步失败」，网络恢复后会自动重试
+- 不想用 GitHub：在「同步 / 数据」页点「导出备份」，到另一台设备粘贴导入即可（同样是合并，重复导入不会重复计数）
 
 ---
 
 ## 版本迁移
 
-如果你有旧版本的听写记录想迁移到新版，打开网页后点导航栏的**「导入数据」**按照提示操作。
+如果你有旧版本的听写记录想迁移到新版，打开网页后点导航栏的**「同步 / 数据」**，按页面下方「导入 v2 旧版数据」的提示操作。
 
 ---
 
 ## 更新记录
 
-### v1.4（最新）
+### v1.5（最新）
+
+**跨设备同步 + 修复首音被吞**
+
+- 新增「同步 / 数据」页：用 GitHub 私密 Gist 在多台设备间自动同步听写记录和错词本
+- 新增手动「导出备份」，修复原「导入数据」页按钮无响应（缺少 doImport / clearAllData 等函数）的问题
+- 修复发音第一个音经常听不到、需要反复点击的问题：听写页打开期间保持音频输出设备唤醒（蓝牙耳机 / 省电声卡休眠导致开头被截），设备刚唤醒时额外等待 350ms；同时避免 Chrome 在取消上一句后立即朗读导致的开头截断
+
+### v1.4
 
 **发音修复与数据清理**
 
