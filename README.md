@@ -81,7 +81,8 @@ Click **Check** and the cursor jumps to the first mistake. Press a number to tag
 
 How it works:
 
-- Uploads after every dictation; pulls when you open or return to the page; or click **Sync now**
+- Uploads about 15 seconds after your last change (so a burst of tagging is one upload), and right away when you leave the page; pulls when you open or return to the page; or click **Sync now**
+- If GitHub rate-limits the account, sync pauses until the time GitHub gives (shown on the badge and in **Sync / Data**) and then resumes by itself — your practice stays saved on the device meanwhile. The Sync panel shows how many GitHub requests this device made in the last hour
 - Merging: history is a union by timestamp; mistake counts are tracked per device and summed, so practising offline on several devices never loses or double-counts anything
 - The token is stored only in each device's browser. The cloud file is `wanglu-dictation-sync.json` in a secret Gist — view or delete it at gist.github.com
 - The sync link contains your token after `#sync=` (that part is never sent to any server). Keep it private. If it leaks, delete the token on GitHub and make a new one.
@@ -109,6 +110,7 @@ Recommended browsers: Chrome / Edge / Safari.
 - Tags are single-choice with emoji: ❓ Unknown · ✏️ Spell · 👂 Voice · 🔚 Form (older multi-tags keep the first one)
 - Fixed the top bar jumping on every sync (the sync badge now has a fixed width)
 - Tags sit on the same line as the word (check view, results, mistake list); on phones they wrap below
+- Sync: uploads wait 15 s after the last change instead of 2 s; on a GitHub rate limit, sync pauses until GitHub's reset time and resumes automatically instead of retrying; request count shown in the Sync panel; no more empty per-device counters in the cloud file
 
 ### v1.8
 - Tag mistakes during **Check** with keys 1–4, Space = other, Enter = next mistake; "Other" tag removed

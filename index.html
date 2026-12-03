@@ -8608,7 +8608,8 @@ function localWbDoc(){
     const r=wb[k],oc=others[k]||{};
     const c=Object.assign({},oc);
     delete c[dev];
-    c[dev]=Math.max(0,(parseInt(r.n,10)||0)-sumCounts(c));
+    const mine=Math.max(0,(parseInt(r.n,10)||0)-sumCounts(c));
+    if(mine>0)c[dev]=mine;
     out[k]=mergeWbMeta({word:r.word,phon:r.phon,mean:r.mean,chap:r.chap,d:r.d||'',c},r);
   });
   return out;
@@ -8660,10 +8661,28 @@ function stableStringify(v){
 
 class SyncError extends Error{constructor(msg,code){super(msg);this.code=code;}}
 
+// 记录本设备最近一小时的 GitHub 请求（只存时间戳），方便排查限流
+const SYNC_LOG_KEY='wl3_sync_log';
+function logGhRequest(method){
+  const now=Date.now();
+  let a=[];try{a=JSON.parse(localStorage.getItem(SYNC_LOG_KEY)||'[]');}catch(e){}
+  a=a.filter(x=>now-x[0]<3600000);a.push([now,method==='GET'?0:1]);
+  try{localStorage.setItem(SYNC_LOG_KEY,JSON.stringify(a.slice(-2000)));}catch(e){}
+}
+function ghRequestStats(){
+  const now=Date.now();
+  let a=[];try{a=JSON.parse(localStorage.getItem(SYNC_LOG_KEY)||'[]');}catch(e){}
+  a=a.filter(x=>now-x[0]<3600000);
+  return {total:a.length,writes:a.filter(x=>x[1]).length};
+}
+function fmtClock(ts){return new Date(ts).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+function syncPausedUntil(){const u=syncCfg().pausedUntil||0;return u>Date.now()?u:0;}
+
 async function gh(path,opts){
   const token=syncCfg().token;
   const o=opts||{};
   let res;
+  logGhRequest(o.method||'GET');
   try{
     res=await fetch(GH_API+path,{
       method:o.method||'GET',
@@ -8678,7 +8697,21 @@ async function gh(path,opts){
   if(res.status===401)throw new SyncError('Invalid or expired token — generate a new one and paste it','auth');
   if(res.status===403||res.status===429){
     const left=res.headers.get('x-ratelimit-remaining');
-    throw new SyncError(left==='0'?'GitHub rate limit reached — try again later':'This token has no gist permission — generate one with the gist scope','perm');
+    const after=parseInt(res.headers.get('retry-after'),10);
+    const reset=parseInt(res.headers.get('x-ratelimit-reset'),10);
+    let body='';try{body=(await res.json()).message||'';}catch(e){}
+    if(res.status===429||left==='0'||/rate limit/i.test(body)||after>0){
+      // 限流：按 GitHub 给的时间暂停自动同步，不再反复请求（否则会越等越久）
+      const secondary=/secondary/i.test(body);
+      let until=after>0?Date.now()+after*1000:(left==='0'&&reset>0)?reset*1000:0;
+      if(!until){const prev=syncCfg().pauseStep||0;until=Date.now()+Math.min(60,2**prev)*60000;}
+      until+=5000;
+      const c=syncCfg();
+      if(c.token){c.pausedUntil=until;c.pauseStep=Math.min((c.pauseStep||0)+1,6);c.pauseKind=secondary?'secondary':left==='0'?'hourly':'other';saveSyncCfg(c);}
+      throw new SyncError((secondary?'GitHub is limiting how often this app can save':'GitHub rate limit reached')+
+        ` — sync paused until ${fmtClock(until)}. Your practice is saved on this device and will upload then.`,'rate');
+    }
+    throw new SyncError('This token has no gist permission — generate one with the gist scope','perm');
   }
   if(res.status===404)throw new SyncError('Sync data not found','notfound');
   if(!res.ok)throw new SyncError('GitHub error '+res.status,'http');
@@ -8731,7 +8764,7 @@ function setSyncState(s,text){
   const b=document.getElementById('sync-badge');
   if(b){
     b.className='sync-badge'+(s==='ok'?' ok':s==='busy'?' busy':s==='err'?' err':'');
-    b.textContent=s==='off'?'☁ Sync off':s==='busy'?'⟳ Syncing…':s==='err'?'⚠ Sync failed':'☁ Synced';
+    b.textContent=s==='off'?'☁ Sync off':s==='busy'?'⟳ Syncing…':s==='err'?(syncPausedUntil()?'⏸ Sync paused':'⚠ Sync failed'):'☁ Synced';
     b.title=text||'Sync status — click for details';
   }
   const m=document.getElementById('sync-msg');
@@ -8754,6 +8787,8 @@ function renderSyncInfo(){
   if(!el||!c.token)return;
   el.innerHTML=`GitHub account: <strong>${escHtml(c.login||'—')}</strong><br>`+
     `Last synced: <strong>${fmtTime(c.lastSync)}</strong>`+
+    (()=>{const st=ghRequestStats();return `<br>GitHub requests from this device in the last hour: <strong>${st.total}</strong> (${st.writes} uploads)`;})()+
+    (syncPausedUntil()?`<br>⏸ Paused until <strong>${fmtClock(syncPausedUntil())}</strong> (GitHub rate limit)`:'')+
     (c.gistId?` · <a href="https://gist.github.com/${encodeURIComponent(c.login||'')}/${encodeURIComponent(c.gistId)}" target="_blank" rel="noopener" style="color:var(--accent)">View cloud file</a>`:'');
 }
 
@@ -8810,6 +8845,7 @@ async function syncOnce(){
   latest.gistId=cfg.gistId;
   latest.lastSync=Date.now();
   latest.dirty=false;
+  delete latest.pausedUntil;delete latest.pauseStep;delete latest.pauseKind;
   saveSyncCfg(latest);
   return changedLocal;
 }
@@ -8819,6 +8855,12 @@ function syncNow(opts){
   if(!syncCfg().token)return Promise.resolve(false);
   if(syncRunning){syncQueued=true;return syncRunning;}
   if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}
+  const paused=syncPausedUntil();
+  if(paused){
+    setSyncState('err',`GitHub rate limit — sync paused until ${fmtClock(paused)}. Your practice is saved on this device and will upload then.`);
+    scheduleSync(paused-Date.now()+1000);
+    return Promise.resolve(false);
+  }
   setSyncState('busy');
   syncRunning=(async()=>{
     try{
@@ -8828,6 +8870,7 @@ function syncNow(opts){
       return true;
     }catch(e){
       setSyncState('err',e.message||'Sync failed');
+      if(e.code==='rate'){const u=syncPausedUntil();if(u)scheduleSync(u-Date.now()+1000);}
       return false;
     }finally{
       syncRunning=null;
@@ -8840,14 +8883,15 @@ function syncNow(opts){
 function scheduleSync(ms){
   if(!syncCfg().token)return;
   if(syncTimer)clearTimeout(syncTimer);
-  syncTimer=setTimeout(()=>{syncTimer=null;syncNow();},ms);
+  syncTimer=setTimeout(()=>{syncTimer=null;syncNow();},Math.min(Math.max(ms,0),2147483000));
 }
 
+const SYNC_DEBOUNCE=15000;   // 改动后等 15 秒再上传；切走页面时会立刻上传
 function markSyncDirty(){
   const c=syncCfg();
   if(!c.token)return;
   if(!c.dirty){c.dirty=true;saveSyncCfg(c);}
-  scheduleSync(2000);
+  scheduleSync(SYNC_DEBOUNCE);
 }
 
 async function connectSync(tokenArg){
@@ -8926,6 +8970,7 @@ function initSync(){
     }
   });
   window.addEventListener('online',()=>{if(syncCfg().dirty)syncNow();});
+  window.addEventListener('pagehide',()=>{if(syncCfg().dirty&&!syncRunning)syncNow();});
 }
 
 // ── INIT ──
