@@ -108,6 +108,7 @@ Recommended browsers: Chrome / Edge / Safari.
 ### v1.9
 - Tags are single-choice with emoji: ❓ Unknown · ✏️ Spell · 👂 Voice · 🔚 Form (older multi-tags keep the first one)
 - Fixed the top bar jumping on every sync (the sync badge now has a fixed width)
+- Tags sit on the same line as the word (check view, results, mistake list); on phones they wrap below
 
 ### v1.8
 - Tag mistakes during **Check** with keys 1–4, Space = other, Enter = next mistake; "Other" tag removed
