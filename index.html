@@ -236,14 +236,17 @@ body.no-roundbar .roundbar{display:none;}
 .card.done{border-color:rgba(63,185,80,.35);}
 /* TAGS */
 .tags{display:inline-flex;gap:4px;flex-wrap:wrap;}
-.tagc{background:none;border:1px solid var(--border2);color:var(--dim);border-radius:9px;padding:1px 7px;
+.tagc{background:none;border:1px solid var(--border2);color:var(--dim);border-radius:9px;padding:1px 6px;
   font-size:10px;cursor:pointer;font-family:var(--sans);line-height:16px;}
 .tagc:hover{color:var(--text);}
+.tagc:not(.on):not(.tf){filter:grayscale(1);opacity:.55;}
+.tagc:not(.on):not(.tf):hover{filter:none;opacity:1;}
+.tags{gap:3px;}
 .tagc.on{color:#000;font-weight:700;}
-.tagc.t1.on{background:#f85149;border-color:#f85149;}
-.tagc.t2.on{background:#d29922;border-color:#d29922;}
-.tagc.t3.on{background:#bc8cff;border-color:#bc8cff;}
-.tagc.t4.on{background:#4493f8;border-color:#4493f8;}
+.tagc.t1.on{background:rgba(248,81,73,.25);border-color:#f85149;color:var(--text);}
+.tagc.t2.on{background:rgba(210,153,34,.25);border-color:#d29922;color:var(--text);}
+.tagc.t3.on{background:rgba(188,140,255,.25);border-color:#bc8cff;color:var(--text);}
+.tagc.t4.on{background:rgba(68,147,248,.25);border-color:#4493f8;color:var(--text);}
 .tagc.t5.on{background:#768390;border-color:#768390;}
 .tagc.t0.on{background:var(--text);border-color:var(--text);}
 .tf-lbl{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:1px;margin-right:2px;}
@@ -258,7 +261,8 @@ body.no-roundbar .roundbar{display:none;}
 .wrong-row.sel{border-color:var(--accent);}
 .row-tags{grid-column:3/-1;display:none;align-items:center;gap:8px;padding:2px 6px 6px;}
 .row-tags.on{display:flex;}
-.row-tags .rt-hint{font-size:10px;color:var(--dim);}
+.row-tags .rt-hint{font-size:10px;color:var(--dim);visibility:hidden;}
+.row:focus-within .row-tags .rt-hint{visibility:visible;}
 .tagc .k{opacity:.6;margin-right:3px;font-family:var(--mono);}
 .wb-group{margin-bottom:8px;}
 .wb-ghead{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--border);border-radius:8px;
@@ -277,7 +281,8 @@ body.no-roundbar .roundbar{display:none;}
 .rv-day-d{font-size:10px;color:var(--dim);margin-top:2px;}
 /* SYNC */
 .sync-badge{background:none;border:1px solid var(--border2);border-radius:10px;cursor:pointer;
-  font-family:var(--sans);font-size:11px;color:var(--dim);padding:2px 9px;white-space:nowrap;}
+  font-family:var(--sans);font-size:11px;color:var(--dim);padding:2px 0;white-space:nowrap;
+  width:98px;text-align:center;flex-shrink:0;transition:color .3s,border-color .3s;}
 .sync-badge.ok{color:var(--gb);border-color:rgba(63,185,80,.35);}
 .sync-badge.busy{color:var(--accent);border-color:rgba(68,147,248,.35);}
 .sync-badge.err{color:var(--rb);border-color:rgba(248,81,73,.35);}
@@ -7117,14 +7122,14 @@ function checkAll(){
     const el=document.getElementById('rtags-'+i);
     if(!el)return;
     if(misses.includes(i)&&tagsNow[w.w.toLowerCase()]){
-      el.innerHTML=tagChipsHtml(w.w,wordTags(tagsNow[w.w.toLowerCase()]),true)+'<span class="rt-hint">Space = other · Enter = next</span>';
+      el.innerHTML=tagChipsHtml(w.w,wordTags(tagsNow[w.w.toLowerCase()]),true)+'<span class="rt-hint">1 ❓Unknown · 2 ✏️Spell · 3 👂Voice · 4 🔚Form · Space other · Enter next</span>';
       el.classList.add('on');
     }else{el.innerHTML='';el.classList.remove('on');}
   });
   qs('#d-rail').style.width='100%';
   qs('#d-stat').textContent=`✓ ${correct} / ${total}`;
   qs('#d-footer-info').textContent=`Correct ${correct} / ${total} · ${Math.round(correct/total*100)}%`+
-    (misses.length?' — Tag mistakes: 1 Unknown · 2 Spelling · 3 Misheard · 4 Form · Space other · Enter next':'');
+    (misses.length?' — Tag each mistake: 1 ❓ 2 ✏️ 3 👂 4 🔚 · Space other · Enter next':'');
   if(misses.length)focusMistake(misses[0]);
 }
 
@@ -7229,7 +7234,7 @@ function renderResList(){
       return;
     }
     const wb=getWb();
-    let h=`<div class="wrong-head">Mistakes (${wrong.length})</div><div class="res-hint">Tag why you missed each word — click a tag, or select a row and press 1–4 (↑↓ to move)</div>`;
+    let h=`<div class="wrong-head">Mistakes (${wrong.length})</div><div class="res-hint">Why did you miss it? ❓ Unknown · ✏️ Spell (heard, can't spell) · 👂 Voice (didn't catch it) · 🔚 Form (wrong ending) — click, or select a row and press 1–4</div>`;
     wrong.forEach((w,i)=>{
       const e=wb[w.w.toLowerCase()];
       h+=`<div class="wrong-row" data-i="${i}" onclick="selectResRow(${i})">
@@ -8173,22 +8178,33 @@ function mergeRounds(a,b){
 }
 
 // ── TAGS（错因标签，可多选）──
-const TAGS=[[1,'Unknown','Unfamiliar word'],[2,'Spelling','Spelling'],[3,'Misheard','Misheard the syllables'],[4,'Form','Plural / word form']];
-function wordTags(e){return (e&&e.tags||[]).filter(t=>t>=1&&t<=4);}
+// 单选错因：
+//   ❓ Unknown = 没听出来也不会拼；✏️ Spell = 听出来了但不会拼；
+//   👂 Voice = 没听出来但会拼；🔚 Form = 都会，错在词尾（单复数 / 时态 / 词性）；不标 = 其他
+const TAGS=[
+  [1,'❓','Unknown','Unknown — couldn\'t hear it or spell it'],
+  [2,'✏️','Spell','Spell — heard it, couldn\'t spell it'],
+  [3,'👂','Voice','Voice — didn\'t catch the sound, can spell it'],
+  [4,'🔚','Form','Form — knew it, wrong ending (plural / tense / word form)'],
+];
+function wordTags(e){
+  const t=(e&&e.tags||[]).filter(x=>x>=1&&x<=4);
+  return t.length?[t[0]]:[];   // 旧的多选数据只保留第一个
+}
 
 function tagChipsHtml(word,tags,withKeys){
   const set=new Set(tags||[]);
   return `<span class="tags" data-k="${escHtml(String(word).toLowerCase())}">`+
-    TAGS.map(([id,short,full])=>`<button type="button" tabindex="-1" class="tagc t${id}${set.has(id)?' on':''}" data-tag="${id}" title="${full}">${withKeys?`<span class="k">${id}</span>`:''}${short}</button>`).join('')+
+    TAGS.map(([id,emo,short,full])=>`<button type="button" tabindex="-1" class="tagc t${id}${set.has(id)?' on':''}" data-tag="${id}" title="${withKeys?id+' · ':''}${full}">${withKeys?`<span class="k">${id}</span>`:''}${emo}</button>`).join('')+
     `</span>`;
 }
 
 function toggleTag(key,id){
   const wb=getWb(),e=wb[key];
   if(!e)return;
-  const set=new Set(wordTags(e));
-  if(set.has(id))set.delete(id);else set.add(id);
-  e.tags=[...set].sort();
+  const had=wordTags(e)[0]===id;
+  const set=new Set(had?[]:[id]);   // 单选：选另一个会替换，再按同一个取消
+  e.tags=[...set];
   e.tagAt=Date.now();
   saveWb(wb);
   document.querySelectorAll('.tags').forEach(t=>{
@@ -8211,8 +8227,8 @@ const tagFilters={wb:new Set(),rv:new Set()};
 function tagFilterHtml(which){
   const set=tagFilters[which];
   return `<span class="tf-lbl">Tags</span>`+
-    [...TAGS,[0,'Other','Other / not tagged']].map(([id,short,full])=>
-      `<button type="button" class="tagc t${id}${set.has(id)?' on':''}" title="${full}" onclick="toggleTagFilter('${which}',${id})">${short}</button>`).join('')+
+    [...TAGS,[0,'·','Other','Other — not tagged']].map(([id,emo,short,full])=>
+      `<button type="button" class="tagc tf t${id}${set.has(id)?' on':''}" title="${full}" onclick="toggleTagFilter('${which}',${id})">${emo} ${short}</button>`).join('')+
     (set.size?`<button type="button" class="tf-clear" onclick="clearTagFilter('${which}')">clear</button>`:'');
 }
 function toggleTagFilter(which,id){
