@@ -13,7 +13,10 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 
 ## Features
 
-- 📚 **8 chapters, 5,873 words** (Chapters 3, 4, 5 and 11 of the corpus); word meanings are in Chinese
+- 📚 **32 sections, 5,873 words** (Chapters 3, 4, 5 and 11 of the corpus); word meanings are in Chinese
+- 🔄 **Rounds**: one round = every section dictated once. The round bar at the top shows progress, average, the speeds you used, and a note; filter the home page and mistake list by round
+- 🏷️ **Mistake tags**: Unknown word / Spelling / Misheard / Plural & word form / Other — tag on the results page or in the mistake list, then filter and practise by tag
+- 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day
 - 🔊 **Built-in audio**: click the speaker on any row, press **F2**, or turn on Auto
 - ✍️ **Fluent dictation**: all words listed at once — type and press Enter to move on
 - 🎲 **Shuffled test**: dictate a chapter in random order so you can't rely on memorised order
@@ -32,6 +35,28 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 - **Settings (⚙)**: speed, repeats per word (1–3), gap (1–3 s), and voice — *Synthesized* (browser English voice, falling back to online audio) or *Dictionary* (real recordings for single words; phrases use the synthesized voice)
 
 While the dictation screen is open, the app keeps the audio output awake with an inaudible signal (−80 dB). This stops Bluetooth headphones and power-saving sound cards from swallowing the first syllable of each word.
+
+---
+
+## Rounds, tags and review
+
+**Rounds.** Everything you dictate counts toward the current (latest) round. Click **+ Round N** in the round bar when you want to start the next pass; earlier rounds stay as they are. Each dictation records the speed, repeats and gap you used. Pick a round in the bar (or **All**) to filter the home page and the mistake list.
+
+**Tags.** After a dictation, tag each missed word — click a tag, or select a row and press **1–5** (↑↓ to move). A word can have several tags. In **Mistakes**, filter by tag and status (Learning / Mastered / All) and click **Practice these**.
+
+**Today's review.** Every missed word goes into a spaced-repetition queue:
+
+| Event | Next review |
+|---|---|
+| Missed (in any dictation, or in review) | next day |
+| 1st correct review | 2 days later |
+| 2nd correct in a row | 4 days later |
+| 3rd correct in a row | **mastered** — leaves this round's mistake list |
+
+- Only your first answer of the day counts; **Retry misses now** lets you practise again without changing the schedule
+- Blank answers in review are skipped and stay due
+- Up to 200 reviews a day, most overdue first
+- A mastered word that you miss again in a later dictation comes back into review
 
 ---
 
@@ -67,6 +92,14 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.7
+- Rounds with a round bar (progress, average, speeds used, note) and round filter
+- Mistake tags (multi-select), tag and status filters in the mistake list
+- Today's review: spaced repetition (1 → 2 → 4 days, 3 correct in a row = mastered), 200 per day
+- Each dictation now records round, speed, repeats and gap; history table shows round and speed
+- A word is counted at most once per dictation (checking twice no longer double-counts)
+- Rounds, tags and review progress are included in sync and backups
 
 ### v1.6
 - English interface; the app is now `index.html` (the old Chinese file name redirects, keeping sync links working)

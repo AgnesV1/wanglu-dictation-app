@@ -197,7 +197,7 @@ canvas{display:block;}
 .sort-btn{font-size:11px;padding:4px 10px;border-radius:4px;border:1px solid var(--border);
   background:var(--panel);color:var(--dim);cursor:pointer;font-family:var(--sans);transition:all .15s;}
 .sort-btn.on{border-color:var(--accent);color:var(--accent);}
-.wb-item{display:grid;grid-template-columns:150px 1fr 50px 80px;gap:8px;align-items:center;
+.wb-item{display:grid;grid-template-columns:150px 1fr 50px 90px;gap:8px 8px;align-items:center;
   padding:10px 12px;background:var(--panel);border:1px solid var(--border);
   border-radius:6px;margin-bottom:6px;font-size:12px;}
 .wb-word{font-family:var(--mono);font-weight:700;color:var(--rb);}
@@ -210,13 +210,75 @@ canvas{display:block;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
 
+/* ROUND BAR */
+.roundbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 20px;background:var(--bg);
+  border-bottom:1px solid var(--border);flex-shrink:0;font-size:12px;}
+body.no-roundbar .roundbar{display:none;}
+.rb-lbl{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-right:4px;}
+.rb-chip{background:var(--panel);border:1px solid var(--border2);color:var(--dim);border-radius:14px;padding:3px 10px;
+  font-family:var(--mono);font-size:11px;cursor:pointer;}
+.rb-chip:hover{color:var(--text);border-color:var(--accent);}
+.rb-chip.on{background:rgba(68,147,248,.16);border-color:var(--accent);color:#fff;}
+.rb-prog{color:var(--dim);margin-left:3px;}
+.rb-prog.full{color:var(--gb);}
+.rb-cur{color:var(--accent);margin-left:4px;font-size:9px;}
+.rb-new{background:none;border:1px dashed var(--border2);color:var(--dim);border-radius:14px;padding:3px 10px;font-size:11px;cursor:pointer;font-family:var(--mono);}
+.rb-new:hover{color:var(--accent);border-color:var(--accent);}
+.rb-sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;color:var(--dim);font-size:11px;}
+.rb-sum b{color:var(--text);font-weight:600;}
+.rb-bar{width:80px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.rb-bar div{height:100%;background:var(--gb);}
+.rb-note{background:none;border:none;color:var(--purple);font-size:11px;cursor:pointer;max-width:260px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--sans);}
+.rb-note:hover{text-decoration:underline;}
+.tab-badge{display:inline-block;min-width:16px;padding:0 5px;margin-left:4px;border-radius:8px;background:var(--rb);
+  color:#fff;font-family:var(--mono);font-size:10px;line-height:15px;text-align:center;}
+.card.done{border-color:rgba(63,185,80,.35);}
+/* TAGS */
+.tags{display:inline-flex;gap:4px;flex-wrap:wrap;}
+.tagc{background:none;border:1px solid var(--border2);color:var(--dim);border-radius:9px;padding:1px 7px;
+  font-size:10px;cursor:pointer;font-family:var(--sans);line-height:16px;}
+.tagc:hover{color:var(--text);}
+.tagc.on{color:#000;font-weight:700;}
+.tagc.t1.on{background:#f85149;border-color:#f85149;}
+.tagc.t2.on{background:#d29922;border-color:#d29922;}
+.tagc.t3.on{background:#bc8cff;border-color:#bc8cff;}
+.tagc.t4.on{background:#4493f8;border-color:#4493f8;}
+.tagc.t5.on{background:#768390;border-color:#768390;}
+.tagc.t0.on{background:var(--text);border-color:var(--text);}
+.tf-lbl{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:1px;margin-right:2px;}
+.tf-clear{background:none;border:none;color:var(--dim);font-size:11px;cursor:pointer;text-decoration:underline;}
+.wb-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.wb-sub{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.srs{font-size:11px;color:var(--dim);margin-left:auto;}
+.srs.mast{color:var(--gb);}
+.srs-dots{color:var(--gb);letter-spacing:1px;}
+.wrong-row .wr-tags{grid-column:1/-1;}
+.wrong-row{cursor:pointer;}
+.wrong-row.sel{border-color:var(--accent);}
+.res-summary{font-size:12px;color:var(--purple);margin-top:6px;}
+.res-hint{font-size:11px;color:var(--dim);text-align:center;margin:-6px 0 12px;}
+/* REVIEW */
+.rv-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 14px;}
+.rv-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.rv-day{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 4px;text-align:center;}
+.rv-day-n{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--accent);}
+.rv-day-d{font-size:10px;color:var(--dim);margin-top:2px;}
 /* SYNC */
 .sync-badge{background:none;border:1px solid var(--border2);border-radius:10px;cursor:pointer;
   font-family:var(--sans);font-size:11px;color:var(--dim);padding:2px 9px;white-space:nowrap;}
 .sync-badge.ok{color:var(--gb);border-color:rgba(63,185,80,.35);}
 .sync-badge.busy{color:var(--accent);border-color:rgba(68,147,248,.35);}
 .sync-badge.err{color:var(--rb);border-color:rgba(248,81,73,.35);}
-@media (max-width:560px){.sync-badge{display:none;}}
+@media (max-width:560px){
+  .sync-badge{display:none;}
+  .topbar{gap:4px;padding:0 8px;overflow-x:auto;}
+  .topbar-logo{display:none;}
+  .tab{padding:4px 8px;white-space:nowrap;}
+  .roundbar{padding:6px 10px;}
+  .rb-sum{margin-left:0;gap:8px;}
+  .wb-item{grid-template-columns:minmax(90px,1.2fr) minmax(70px,1fr) 32px 80px;}
+}
 .sync-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px;}
 .sync-card-title{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px;letter-spacing:1px;}
 .sync-text{font-size:12px;color:var(--dim);line-height:1.9;}
@@ -277,10 +339,12 @@ canvas{display:block;}
     <div class="topbar-logo">IELTS · DICTATION</div>
     <div class="topbar-sep"></div>
     <button class="tab on" id="tab-home" onclick="toHome()">Chapters</button>
+    <button class="tab" id="tab-review" onclick="toReview()">Review<span class="tab-badge" id="rv-badge" style="display:none"></span></button>
     <button class="tab" id="tab-wb" onclick="toWb()">Mistakes</button>
     <button class="tab" id="tab-import" onclick="toImport()">Sync / Data</button>
     <button class="sync-badge" id="sync-badge" onclick="toImport()" title="Sync status — click for details">☁ Sync off</button>
   </div>
+  <div class="roundbar" id="roundbar"></div>
   <div class="main">
 
     <!-- HOME -->
@@ -288,7 +352,7 @@ canvas{display:block;}
       <div class="home-wrap">
         <div class="home-hero">
           <h1>Pick a chapter to start</h1>
-          <p>8 chapters · 5,873 words · Click a chapter to see your history and start a dictation</p>
+          <p>32 sections · 5,873 words · Click a section to see your history and start a dictation</p>
         </div>
         <div id="home-body"></div>
       </div>
@@ -387,7 +451,7 @@ canvas{display:block;}
           <div class="chart-section-title">History</div>
           <table class="history-table" id="hist-table">
             <thead><tr>
-              <th>Attempt</th><th>Date</th><th>Accuracy</th><th>Correct / Total</th><th>Details</th>
+              <th>Attempt</th><th>Round</th><th>Date</th><th>Accuracy</th><th>Correct / Total</th><th>Speed</th><th>Details</th>
             </tr></thead>
             <tbody id="hist-tbody"></tbody>
           </table>
@@ -469,6 +533,7 @@ canvas{display:block;}
           <div class="res-meta" id="r-meta"></div>
           <div class="res-pct" id="r-pct"></div>
           <div class="res-sub" id="r-sub"></div>
+          <div class="res-summary" id="r-summary"></div>
         </div>
         <div class="res-actions" id="r-actions"></div>
         <div class="res-tabs" id="res-tabs">
@@ -479,6 +544,25 @@ canvas{display:block;}
       </div>
     </div>
 
+    <!-- REVIEW -->
+    <div class="screen" id="sc-review">
+      <div class="wb-wrap">
+        <div class="wb-top"><div class="wb-title">🔁 Today's review</div></div>
+        <div class="stats-summary" id="rv-summary"></div>
+        <div class="rv-filter" id="rv-tags"></div>
+        <div class="sync-row" style="margin-bottom:22px;">
+          <button class="btn btn-primary" id="rv-start" onclick="startReview()">Start review</button>
+          <span class="sync-msg" id="rv-msg"></span>
+        </div>
+        <div class="chart-section" id="rv-upcoming"></div>
+        <div class="sync-text" style="font-size:11px;">
+          <strong>How it works:</strong> a missed word comes back the next day. Spell it right and it returns in 2 days, then 4 days.
+          <strong>3 correct in a row</strong> and it's mastered — it leaves this round's mistake list.
+          A miss sends it back to the next day. Only your first answer each day counts; blanks are skipped and stay due.
+          Up to 200 reviews per day.
+        </div>
+      </div>
+    </div>
     <!-- WORDBOOK -->
     <div class="screen" id="sc-wb">
       <div class="wb-wrap">
@@ -489,8 +573,9 @@ canvas{display:block;}
             <button class="sort-btn on" id="wbs-count" onclick="wbSort('count',this)">Most missed ↓</button>
             <button class="sort-btn" id="wbs-date" onclick="wbSort('date',this)">Most recent ↓</button>
           </div>
-          <button class="btn btn-ghost btn-sm" onclick="practiceWb()">Practice all mistakes</button>
+          <button class="btn btn-ghost btn-sm" id="wb-practice" onclick="practiceWb()">Practice these</button>
         </div>
+        <div class="wb-filters" id="wb-filters"></div>
         <div id="wb-body"></div>
       </div>
     </div>
@@ -6492,6 +6577,7 @@ function fmtDate(d){return d.toLocaleDateString('en-US',{month:'short',day:'nume
 function fmtDateFull(d){return d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});}
 
 // ── STATE ──
+let reviewMode=false,sessionMissed=new Set();
 let curChap=null,curWords=[],wbMode=false,curShuffle=false,wbSortBy='count',alignmentHistory=[],activeInputIndex=0;
 
 // ── STORAGE ──
@@ -6510,6 +6596,10 @@ function recordResult(chap,pct,correct,total,wrongWords,allResults,mode){
     correct,
     total,
     mode: mode||'normal',
+    round: curRound(),
+    rate: audioSettings.rate,
+    rep: audioSettings.rep,
+    gap: audioSettings.gap,
     date: new Date().toISOString(),
     wrong: wrongWords.map(w=>({w:w.w,p:w.p,m:w.m,typed:w.typed||''})),
     all: allResults.map(r=>({w:r.w,p:r.p,m:r.m,typed:r.typed||'',ok:r.ok}))
@@ -6527,16 +6617,26 @@ function lastScore(chap){
   return s.length?s[s.length-1].pct:null;
 }
 
+// 拼错一次：计数 +1，记到当前轮，复习进度清零（第 2 天复习；已掌握的词重新进入复习）
 function addToWb(word,phon,mean,chap){
-  const wb=getWb();const k=word.toLowerCase();
-  if(!wb[k])wb[k]={word,phon,mean,chap,n:0,d:''};
-  wb[k].n++;wb[k].d=new Date().toLocaleDateString('zh-CN');
+  const k=word.toLowerCase();
+  if(sessionMissed.has(k))return;   // 同一次听写里只记一次（批改后再完成不会重复计数）
+  sessionMissed.add(k);
+  const wb=getWb();
+  const isNew=!wb[k];
+  if(isNew)wb[k]={word,phon,mean,chap,n:0,d:''};
+  const e=wb[k];
+  e.n++;e.d=new Date().toLocaleDateString('zh-CN');
+  e.rounds=[...new Set([...(isNew?[]:wbRounds(e)),curRound()])].sort((a,b)=>a-b);
+  const s=srsOf(e);
+  e.srs={st:0,due:addDays(SRS_GAPS[0]),last:Date.now(),day:s.day||'',mast:0};
   saveWb(wb);
 }
 
 // ── NAVIGATION ──
 function showScreen(id){
   if(id!=='dict')sleepAudioOutput();
+  document.body.classList.toggle('no-roundbar',id==='dict'||id==='import');
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById('sc-'+id).classList.add('on');
 }
@@ -6546,8 +6646,8 @@ function activateTab(id){
   if(el)el.classList.add('on');
 }
 
-function toHome(){stopBlock();renderHome();showScreen('home');activateTab('home');}
-function toWb(){renderWb();showScreen('wb');activateTab('wb');}
+function toHome(){stopBlock();renderHome();renderRoundBar();updateReviewBadge();showScreen('home');activateTab('home');}
+function toWb(){stopBlock();renderWb();renderRoundBar();updateReviewBadge();showScreen('wb');activateTab('wb');}
 
 // ── HOME ──
 const GROUPS=[
@@ -6558,6 +6658,7 @@ const GROUPS=[
 ];
 
 function renderHome(){
+  const vr=viewRound();
   let html='';
   GROUPS.forEach(([label,fn])=>{
     const chs=Object.keys(VOCAB).filter(fn);
@@ -6565,18 +6666,22 @@ function renderHome(){
     html+=`<div class="group-label">${label}</div><div class="grid">`;
     chs.forEach(ch=>{
       const cnt=VOCAB[ch].length;
-      const sc=lastScore(ch);
       const sessions=chapSessions(ch);
+      const inRound=vr?sessions.filter(s=>sessRound(s)===vr):sessions;
+      const sc=vr?(inRound.length?Math.max(...inRound.map(s=>s.pct)):null):lastScore(ch);
       let badge='';
-      if(sc===null)badge=`<span class="badge n">New</span>`;
+      if(sc===null)badge=`<span class="badge n">${vr?'To do':'New'}</span>`;
       else if(sc>=80)badge=`<span class="badge g">${sc}%</span>`;
       else if(sc>=50)badge=`<span class="badge y">${sc}%</span>`;
       else badge=`<span class="badge r">${sc}%</span>`;
 
       const sparkId=`spark-${ch.replace(/\./g,'-')}`;
-      html+=`<div class="card" onclick="openStats('${ch}')">
+      const cntTxt=vr
+        ?`${cnt} words · R${vr}: ${inRound.length?inRound.length+(inRound.length===1?' attempt':' attempts')+' · best':'not done'}`
+        :`${cnt} words · ${sessions.length ? sessions.length+(sessions.length===1?' attempt':' attempts') : 'not started'}`;
+      html+=`<div class="card${vr&&inRound.length?' done':''}" onclick="openStats('${ch}')">
         <div class="card-name">${ch}</div>
-        <div class="card-cnt">${cnt} words · ${sessions.length ? sessions.length+(sessions.length===1?' attempt':' attempts') : 'not started'}</div>
+        <div class="card-cnt">${cntTxt}</div>
         ${badge}
         <div class="card-chart"><canvas id="${sparkId}" height="28" style="width:100%;"></canvas></div>
       </div>`;
@@ -6684,9 +6789,11 @@ function openStats(chap){
     const hasDetail=s.all&&s.all.length>0;
     rows+=`<tr>
       <td style="color:var(--purple)">#${s.n}${s.mode==='shuffle'?'<span class="tag-sm">shuffled</span>':''}</td>
+      <td style="color:var(--dim)">R${sessRound(s)}</td>
       <td style="color:var(--dim)">${fmtDateFull(d)}</td>
       <td class="pct-cell ${cls}">${s.pct}%</td>
       <td style="color:var(--dim)">${s.correct??'—'} / ${s.total??VOCAB[chap].length}</td>
+      <td style="color:var(--dim)">${rateShort(s.rate)}</td>
       <td><button class="sort-btn${hasDetail?' on':''}" style="padding:3px 8px;font-size:10px;"
         onclick="${hasDetail?`openSessionDetail('${chap}',${s.n})`:'void(0)'}"
         ${hasDetail?'':'disabled title="No details for old records"'}>
@@ -6694,7 +6801,7 @@ function openStats(chap){
       </button></td>
     </tr>`;
   });
-  qs('#hist-tbody').innerHTML=rows||`<tr><td colspan="5" style="color:var(--dim);text-align:center;padding:20px;">No attempts yet</td></tr>`;
+  qs('#hist-tbody').innerHTML=rows||`<tr><td colspan="7" style="color:var(--dim);text-align:center;padding:20px;">No attempts yet</td></tr>`;
 
   showScreen('stats');
   activateTab('home');
@@ -6782,6 +6889,8 @@ function startDict(chap,words,opts){
   activeInputIndex=0;
   curChap=chap;
   curShuffle=!!(opts&&opts.shuffle);
+  reviewMode=!!(opts&&opts.review);
+  sessionMissed=new Set();
   wbMode=!!words&&!curShuffle;
   curWords=words?[...words]:[...VOCAB[chap]];
   if(wbMode||curShuffle)curWords=shuffle(curWords);
@@ -6791,9 +6900,12 @@ function startDict(chap,words,opts){
   const sessionNum=sessions.length+1;
   const today=fmtDateFull(new Date());
 
-  qs('#d-chap').textContent=curShuffle?`Chapter ${chap} · Shuffled`:(wbMode?'Mistake practice':`Chapter ${chap}`);
-  qs('#d-meta').textContent=wbMode?today:(curShuffle?`Shuffled test · Attempt #${sessionNum} · ${today}`:`Attempt #${sessionNum} · ${today}`);
-  qs('#d-footer-info').textContent=curShuffle
+  const rTag=`R${curRound()}`;
+  qs('#d-chap').textContent=reviewMode?"Today's review":curShuffle?`Chapter ${chap} · Shuffled`:(wbMode?'Mistake practice':`Chapter ${chap}`);
+  qs('#d-meta').textContent=wbMode?today:(curShuffle?`${rTag} · Shuffled test · Attempt #${sessionNum} · ${today}`:`${rTag} · Attempt #${sessionNum} · ${today}`);
+  qs('#d-footer-info').textContent=reviewMode
+    ?'Review · Type the word, Enter for next · Blanks are skipped and stay due'
+    :curShuffle
     ?'Shuffled · Type the word, Enter for next · F2 to play the current word'
     :(wbMode?'Type the word, Enter for next · F2 to play the current word':'Type the word, Enter for next · F2 to play the current word · Turn on Auto to hear each word as you reach it');
 
@@ -6955,8 +7067,9 @@ function checkAll(){
     const icoEl=document.getElementById('ico-'+i);
     if(!val){
       inp.className='row-input skip';
-      ansEl.textContent=w.w;ansEl.className='row-answer reveal-err';
       icoEl.textContent='·';
+      if(reviewMode)return;   // 复习时留空 = 跳过，不揭晓答案、不算错
+      ansEl.textContent=w.w;ansEl.className='row-answer reveal-err';
       addToWb(w.w,w.p,w.m,curChap);
     } else if(isOk(val,w.w)){
       inp.className='row-input ok';
@@ -6966,7 +7079,7 @@ function checkAll(){
       inp.className='row-input err';
       ansEl.textContent=w.w;ansEl.className='row-answer reveal-err';
       icoEl.textContent='✗';
-      addToWb(w.w,w.p,w.m,curChap);
+      if(!reviewMode)addToWb(w.w,w.p,w.m,curChap);
     }
   });
   qs('#d-rail').style.width='100%';
@@ -6975,6 +7088,7 @@ function checkAll(){
 }
 
 function finishDict(){
+  if(reviewMode){finishReview();return;}
   let correct=0,total=curWords.length;
   const wrongWords=[],allResults=[];
   curWords.forEach((w,i)=>{
@@ -6993,21 +7107,30 @@ function finishDict(){
 }
 
 // ── RESULTS ──
-function showResults(pct,correct,total,wrongWords,allResults){
+function showResults(pct,correct,total,wrongWords,allResults,extra){
+  const ex=extra||{};
   const sessions=chapSessions(curChap||'__wb__');
   const sessionNum=wbMode?'—':sessions.length;
   const today=fmtDateFull(new Date());
   const cls=pct>=80?'g':pct>=50?'y':'r';
 
-  qs('#r-meta').textContent=wbMode
+  qs('#r-meta').textContent=ex.review
+    ?`Today's review · ${today}`
+    :wbMode
     ?`Mistake practice · ${today}`
     :(curShuffle?`Chapter ${curChap} · Shuffled · Attempt #${sessionNum} · ${today}`:`Chapter ${curChap} · Attempt #${sessionNum} · ${today}`);
   qs('#r-pct').textContent=pct+'%';
   qs('#r-pct').className='res-pct '+cls;
   qs('#r-sub').textContent=`Correct ${correct} / ${total}`;
+  qs('#r-summary').textContent=ex.summary||'';
 
   let acts=`<button class="btn btn-ghost" onclick="toHome()">← Chapters</button>`;
-  if(!wbMode&&curChap)
+  if(ex.review){
+    acts=`<button class="btn btn-ghost" onclick="toReview()">← Review</button>`;
+    if(wrongWords.length)acts+=`<button class="btn btn-ghost" onclick="startDict(null,[...lastWrong],{review:true})" title="Practice the misses again now (doesn't change their schedule)">Retry misses now (${wrongWords.length})</button>`;
+    if(reviewQueue().list.length)acts+=`<button class="btn btn-primary" onclick="startReview()">Next batch →</button>`;
+  }
+  else if(!wbMode&&curChap)
     acts+=`<button class="btn btn-ghost" onclick="openStats('${curChap}')">📊 History</button>`;
   if(wbMode)
     acts+=`<button class="btn btn-ghost" onclick="practiceWb()">Practice again</button>`;
@@ -7015,7 +7138,7 @@ function showResults(pct,correct,total,wrongWords,allResults){
     acts+=`<button class="btn btn-ghost" onclick="startDict('${curChap}',null,{shuffle:true})">Retake (shuffled)</button>`;
   else
     acts+=`<button class="btn btn-ghost" onclick="startDict('${curChap}')">Retake</button>`;
-  if(wrongWords.length)
+  if(wrongWords.length&&!ex.review)
     acts+=`<button class="btn btn-primary" onclick="startDict(null,[...lastWrong])">Practice mistakes (${wrongWords.length})</button>`;
   qs('#r-actions').innerHTML=acts;
 
@@ -7026,6 +7149,8 @@ function showResults(pct,correct,total,wrongWords,allResults){
   document.getElementById('rtab-all').classList.remove('on');
   renderResList();
   showScreen('res');
+  renderRoundBar();
+  updateReviewBadge();
 }
 
 let resViewMode='wrong';
@@ -7044,16 +7169,20 @@ function renderResList(){
       el.innerHTML='<div style="text-align:center;padding:40px;color:var(--gb);font-size:20px">🎉 All correct!</div>';
       return;
     }
-    let h=`<div class="wrong-head">Mistakes (${wrong.length})</div>`;
-    wrong.forEach(w=>{
-      h+=`<div class="wrong-row">
+    const wb=getWb();
+    let h=`<div class="wrong-head">Mistakes (${wrong.length})</div><div class="res-hint">Tag why you missed each word — click a tag, or select a row and press 1–5 (↑↓ to move)</div>`;
+    wrong.forEach((w,i)=>{
+      const e=wb[w.w.toLowerCase()];
+      h+=`<div class="wrong-row" data-i="${i}" onclick="selectResRow(${i})">
         <span class="wr-correct">${w.w}</span>
         <span class="wr-typed">${w.typed||'(blank)'}</span>
         <span class="wr-mean">${w.m}</span>
         <span class="wr-icon err">✗</span>
+        ${e?`<span class="wr-tags">${tagChipsHtml(w.w,e.tags)}</span>`:''}
       </div>`;
     });
     el.innerHTML=h;
+    selectResRow(0);
   }else{
     const all=window.lastAll||[];
     if(!all.length){el.innerHTML='';return;}
@@ -7080,13 +7209,22 @@ function wbSort(by,btn){
 }
 
 function renderWb(){
-  const wb=getWb();
-  const items=Object.values(wb);
+  const v=viewRound();
+  const items=filteredWb();
   const total=items.length;
-  qs('#wb-cnt').textContent=`${total} word${total===1?'':'s'}`;
+  qs('#wb-cnt').textContent=`${total} word${total===1?'':'s'}${v?' · R'+v:''}`;
+  const pb=qs('#wb-practice');
+  pb.textContent=`Practice these (${total})`;
+  pb.disabled=!total;
+  const seg=[['active','Learning'],['mastered','Mastered'],['all','All']]
+    .map(([k,l])=>`<button type="button" class="sort-btn${wbStatus===k?' on':''}" onclick="setWbStatus('${k}')">${l}</button>`).join('');
+  qs('#wb-filters').innerHTML=`<span class="tf-lbl">Show</span>${seg}<span style="width:10px"></span>${tagFilterHtml('wb')}`;
 
   if(!total){
-    qs('#wb-body').innerHTML='<div class="wb-empty">No mistakes yet<br><span style="font-size:11px">Missed words are added here automatically after each dictation</span></div>';
+    const any=Object.keys(getWb()).length;
+    qs('#wb-body').innerHTML=any
+      ?'<div class="wb-empty">No words match these filters</div>'
+      :'<div class="wb-empty">No mistakes yet<br><span style="font-size:11px">Missed words are added here automatically after each dictation</span></div>';
     return;
   }
 
@@ -7099,13 +7237,11 @@ function renderWb(){
     groups[ch].push(w);
   });
 
-  // sort within each group
   const sortFn=wbSortBy==='count'
     ?(a,b)=>b.n-a.n
     :(a,b)=>wbDateNum(b.d)-wbDateNum(a.d);
   Object.values(groups).forEach(g=>g.sort(sortFn));
 
-  // render groups in chapter order, unknown at end
   const orderedChaps=[
     ...chapOrder.filter(ch=>groups[ch]),
     ...Object.keys(groups).filter(ch=>!chapOrder.includes(ch))
@@ -7129,6 +7265,7 @@ function renderWb(){
         <span class="wb-mean">${w.mean}</span>
         <span class="wb-cnt2">${w.n}×</span>
         <span class="wb-date">${wbDateDisp(w.d)}</span>
+        <div class="wb-sub">${tagChipsHtml(w.word,w.tags)}${srsStatusHtml(w)}</div>
       </div>`;
     });
     html+=`</div></div>`;
@@ -7137,14 +7274,13 @@ function renderWb(){
 }
 
 function practiceWb(){
-  const wb=getWb();const items=Object.values(wb);
+  const items=filteredWb();
   if(!items.length)return;
   startDict(null,items.map(w=>({w:w.word,p:w.phon,m:w.mean})));
 }
 
 function practiceChapWb(chap){
-  const wb=getWb();
-  const items=Object.values(wb).filter(w=>w.chap===chap);
+  const items=filteredWb().filter(w=>(w.chap||'Unknown chapter')===chap);
   if(!items.length)return;
   startDict(null,items.map(w=>({w:w.word,p:w.phon,m:w.mean})));
 }
@@ -7160,7 +7296,7 @@ function openSessionDetail(chap,n){
 
   const d=new Date(s.date);
   qs('#modal-title').textContent=`Chapter ${chap} · Attempt #${s.n}${s.mode==='shuffle'?' (shuffled)':''}`;
-  qs('#modal-meta').textContent=fmtDateFull(d);
+  qs('#modal-meta').textContent=`${fmtDateFull(d)} · R${sessRound(s)}${s.rate?' · '+rateLabel(s.rate):''}`;
 
   const cls=s.pct>=80?'g':s.pct>=50?'y':'r';
   qs('#modal-score').textContent=s.pct+'%';
@@ -7837,6 +7973,361 @@ document.addEventListener('click',e=>{
   }
 });
 
+// ── 日期工具（本地时区的 YYYY-MM-DD）──
+function dayStr(d){
+  d=d||new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return dayStr(d);}
+function dayDisp(s){
+  if(!s)return '';
+  const p=s.split('-').map(Number);
+  return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
+
+// ── ROUNDS（轮次）──
+// 一轮 = 8 个章节各听写一遍。手动开始下一轮；听写记录自动归到当前轮（最新一轮）。
+const ROUNDS_KEY='wl3_rounds',ROUND_VIEW_KEY='wl3_round_view';
+
+function earliestSessionDate(){
+  const h=getHist();let min=null;
+  Object.keys(h).forEach(ch=>(h[ch]||[]).forEach(s=>{if(s.date&&(!min||s.date<min))min=s.date;}));
+  return min;
+}
+function getRounds(){
+  const r=getLS(ROUNDS_KEY);
+  if(!Array.isArray(r.list)||!r.list.length){
+    const first={list:[{id:1,start:earliestSessionDate()||new Date().toISOString(),note:'',noteAt:0}]};
+    setLS(ROUNDS_KEY,first);
+    return first;
+  }
+  r.list.sort((a,b)=>a.id-b.id);
+  return r;
+}
+function saveRounds(r){setLS(ROUNDS_KEY,r);markSyncDirty();}
+function curRound(){const l=getRounds().list;return l[l.length-1].id;}
+function sessRound(s){return s.round||1;}
+function wbRounds(e){return Array.isArray(e.rounds)&&e.rounds.length?e.rounds:[1];}
+function viewRound(){
+  const raw=localStorage.getItem(ROUND_VIEW_KEY);
+  if(raw==='0')return 0;
+  const v=parseInt(raw,10);
+  return getRounds().list.some(x=>x.id===v)?v:curRound();
+}
+function setViewRound(v){
+  localStorage.setItem(ROUND_VIEW_KEY,String(v));
+  renderRoundBar();
+  refreshCurrentScreen();
+}
+
+function rateShort(r){return r?(+r)+'×':'—';}
+function rateLabel(r){
+  r=+r;
+  return r===0.75?'Slow 0.75×':r===1?'Normal 1×':r===1.25?'Fast 1.25×':r+'×';
+}
+
+function roundStats(id){
+  const h=getHist(),chaps=Object.keys(VOCAB);
+  let done=0,sum=0,cnt=0;const rates={},best={};
+  chaps.forEach(ch=>{
+    const ss=(h[ch]||[]).filter(s=>sessRound(s)===id);
+    if(ss.length){done++;best[ch]=Math.max(...ss.map(s=>s.pct));}
+    ss.forEach(s=>{sum+=s.pct;cnt++;if(s.rate)rates[s.rate]=(rates[s.rate]||0)+1;});
+  });
+  return {done,total:chaps.length,avg:cnt?Math.round(sum/cnt):null,attempts:cnt,rates,best};
+}
+
+function renderRoundBar(){
+  const el=document.getElementById('roundbar');
+  if(!el)return;
+  const r=getRounds(),cur=curRound(),v=viewRound();
+  let h='<span class="rb-lbl">Round</span>';
+  r.list.forEach(x=>{
+    const st=roundStats(x.id);
+    const full=st.done===st.total;
+    h+=`<button class="rb-chip${v===x.id?' on':''}" onclick="setViewRound(${x.id})" title="Round ${x.id}${x.id===cur?' (current)':''}">`+
+      `R${x.id} <span class="rb-prog${full?' full':''}">${st.done}/${st.total}${full?' ✓':''}</span>${x.id===cur?'<span class="rb-cur">●</span>':''}</button>`;
+  });
+  h+=`<button class="rb-chip${v===0?' on':''}" onclick="setViewRound(0)">All</button>`;
+  h+=`<button class="rb-new" onclick="startNewRound()" title="Start the next round">+ Round ${cur+1}</button>`;
+  if(v){
+    const x=r.list.find(y=>y.id===v),st=roundStats(v);
+    const keys=Object.keys(st.rates).sort((a,b)=>a-b);
+    const sp=keys.map(k=>rateLabel(k)+(keys.length>1?` (${st.rates[k]})`:'')).join(', ')||'—';
+    h+=`<div class="rb-sum">
+      <div class="rb-bar" title="${st.done} of ${st.total} sections done"><div style="width:${st.done/st.total*100}%"></div></div>
+      <span><b>${st.done}/${st.total}</b> sections${v===cur?'':' · ended'}</span>
+      <span>Avg <b>${st.avg===null?'—':st.avg+'%'}</b></span>
+      <span>Speed <b>${sp}</b></span>
+      <span>Since ${fmtDate(new Date(x.start))}</span>
+      <button class="rb-note" onclick="editRoundNote(${v})" title="Edit note">✎ ${x.note?escHtml(x.note):'Add note'}</button>
+    </div>`;
+  }
+  el.innerHTML=h;
+}
+
+function startNewRound(){
+  const cur=curRound(),st=roundStats(cur),next=cur+1;
+  if(!confirm(`Start Round ${next}?\n\nNew dictations will count toward Round ${next}. Round ${cur} stays as it is (${st.done}/${st.total} sections done).`))return;
+  const r=getRounds();
+  r.list.push({id:next,start:new Date().toISOString(),note:'',noteAt:0});
+  saveRounds(r);
+  setViewRound(next);
+}
+
+function editRoundNote(id){
+  const r=getRounds(),x=r.list.find(y=>y.id===id);
+  if(!x)return;
+  const t=prompt(`Note for Round ${id} (e.g. which speed you used):`,x.note||'');
+  if(t===null)return;
+  x.note=t.trim();x.noteAt=Date.now();
+  saveRounds(r);
+  renderRoundBar();
+}
+
+function mergeRounds(a,b){
+  const map=new Map();
+  [...((a&&a.list)||[]),...((b&&b.list)||[])].forEach(x=>{
+    if(!x||!x.id)return;
+    const y=map.get(x.id);
+    if(!y){map.set(x.id,Object.assign({note:'',noteAt:0},x));return;}
+    const start=(x.start&&(!y.start||x.start<y.start))?x.start:y.start;
+    const n=(x.noteAt||0)>(y.noteAt||0)?x:y;
+    map.set(x.id,{id:x.id,start,note:n.note||'',noteAt:n.noteAt||0});
+  });
+  const list=[...map.values()].sort((p,q)=>p.id-q.id);
+  return list.length?{list}:null;
+}
+
+// ── TAGS（错因标签，可多选）──
+const TAGS=[[1,'Unknown','Unknown word'],[2,'Spelling','Spelling'],[3,'Misheard','Misheard the sound'],[4,'Form','Plural / word form'],[5,'Other','Other']];
+
+function tagChipsHtml(word,tags){
+  const set=new Set(tags||[]);
+  return `<span class="tags" data-k="${escHtml(String(word).toLowerCase())}">`+
+    TAGS.map(([id,short,full])=>`<button type="button" class="tagc t${id}${set.has(id)?' on':''}" data-tag="${id}" title="${full}">${short}</button>`).join('')+
+    `</span>`;
+}
+
+function toggleTag(key,id){
+  const wb=getWb(),e=wb[key];
+  if(!e)return;
+  const set=new Set(e.tags||[]);
+  if(set.has(id))set.delete(id);else set.add(id);
+  e.tags=[...set].sort();
+  e.tagAt=Date.now();
+  saveWb(wb);
+  document.querySelectorAll('.tags').forEach(t=>{
+    if(t.dataset.k!==key)return;
+    t.querySelectorAll('.tagc').forEach(b=>b.classList.toggle('on',set.has(+b.dataset.tag)));
+  });
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.tagc');
+  if(!b)return;
+  const wrap=b.closest('.tags');
+  if(!wrap)return;
+  e.stopPropagation();
+  toggleTag(wrap.dataset.k,+b.dataset.tag);
+});
+
+// 标签筛选（0 = 未标注），用于错词本和今日复习
+const tagFilters={wb:new Set(),rv:new Set()};
+function tagFilterHtml(which){
+  const set=tagFilters[which];
+  return `<span class="tf-lbl">Tags</span>`+
+    [...TAGS,[0,'Untagged','Untagged']].map(([id,short,full])=>
+      `<button type="button" class="tagc t${id}${set.has(id)?' on':''}" title="${full}" onclick="toggleTagFilter('${which}',${id})">${short}</button>`).join('')+
+    (set.size?`<button type="button" class="tf-clear" onclick="clearTagFilter('${which}')">clear</button>`:'');
+}
+function toggleTagFilter(which,id){
+  const set=tagFilters[which];
+  if(set.has(id))set.delete(id);else set.add(id);
+  which==='wb'?renderWb():renderReview();
+}
+function clearTagFilter(which){tagFilters[which].clear();which==='wb'?renderWb():renderReview();}
+function matchTags(e,set){
+  if(!set.size)return true;
+  const t=e.tags||[];
+  return t.some(x=>set.has(x))||(set.has(0)&&!t.length);
+}
+
+// ── 记忆曲线复习 ──
+// 拼错 → 第 2 天复习；复习对 1 次 → 2 天后；连对 2 次 → 4 天后；连对 3 次 → 本轮已掌握。
+// 复习中拼错 → 回到第 2 天。当天只有第一次作答计入进度（重练不算）。每天最多复习 200 个。
+const SRS_GAPS=[1,2,4],SRS_GOAL=3,DAILY_LIMIT=200;
+
+function srsOf(e){return Object.assign({st:0,due:'',last:0,day:'',mast:0},e.srs||{});}
+function isMastered(e){return !!(e.srs&&e.srs.mast);}
+function isDue(e,today){const s=srsOf(e);return !s.mast&&(!s.due||s.due<=today)&&s.day!==today;}
+function doneToday(wb,today){return Object.values(wb).filter(e=>e.srs&&e.srs.day===today).length;}
+
+function reviewQueue(){
+  const wb=getWb(),today=dayStr();
+  const done=doneToday(wb,today);
+  const left=Math.max(0,DAILY_LIMIT-done);
+  const all=Object.values(wb).filter(e=>isDue(e,today));
+  const due=all.filter(e=>matchTags(e,tagFilters.rv));
+  due.sort((a,b)=>(srsOf(a).due||'').localeCompare(srsOf(b).due||'')||(b.n||0)-(a.n||0));
+  return {list:due.slice(0,left),due:due.length,allDue:all.length,left,done};
+}
+
+function srsAnswer(word,ok){
+  const wb=getWb(),k=String(word).toLowerCase(),e=wb[k];
+  if(!e)return null;
+  const s=srsOf(e),today=dayStr();
+  if(s.day===today)return 'again';
+  s.day=today;s.last=Date.now();
+  let res;
+  if(ok){
+    s.st=(s.st||0)+1;
+    if(s.st>=SRS_GOAL){s.mast=curRound();s.due='';res='mastered';}
+    else{s.due=addDays(SRS_GAPS[s.st]);res='up';}
+  }else{
+    s.st=0;s.mast=0;s.due=addDays(SRS_GAPS[0]);res='reset';
+    e.n=(e.n||0)+1;
+    e.d=new Date().toLocaleDateString('zh-CN');
+    e.rounds=[...new Set([...wbRounds(e),curRound()])].sort((a,b)=>a-b);
+  }
+  e.srs=s;
+  saveWb(wb);
+  return res;
+}
+
+function srsStatusHtml(e){
+  const s=srsOf(e),today=dayStr();
+  if(s.mast)return `<span class="srs mast">★ Mastered · R${s.mast}</span>`;
+  const dots='●'.repeat(s.st||0)+'○'.repeat(SRS_GOAL-(s.st||0));
+  let when;
+  if(s.day===today)when=`reviewed today · next ${dayDisp(s.due)}`;
+  else if(!s.due||s.due<=today)when='due today';
+  else when='next '+dayDisp(s.due);
+  return `<span class="srs"><span class="srs-dots" title="${s.st||0} of ${SRS_GOAL} correct in a row">${dots}</span> ${when}</span>`;
+}
+
+function updateReviewBadge(){
+  const b=document.getElementById('rv-badge');
+  if(!b)return;
+  const wb=getWb(),today=dayStr();
+  const left=Math.max(0,DAILY_LIMIT-doneToday(wb,today));
+  const n=Math.min(left,Object.values(wb).filter(e=>isDue(e,today)).length);
+  b.textContent=n?String(n):'';
+  b.style.display=n?'':'none';
+}
+
+function toReview(){stopBlock();renderReview();showScreen('review');activateTab('review');}
+
+function renderReview(){
+  const q=reviewQueue(),wb=getWb(),items=Object.values(wb);
+  const active=items.filter(e=>!isMastered(e)).length;
+  const mastered=items.length-active;
+  const cur=curRound();
+  const masteredCur=items.filter(e=>srsOf(e).mast===cur).length;
+  qs('#rv-summary').innerHTML=`
+    <div class="stat-box"><div class="stat-box-val">${q.list.length}</div><div class="stat-box-lbl">To review now</div></div>
+    <div class="stat-box"><div class="stat-box-val" style="color:var(--purple)">${q.done} / ${DAILY_LIMIT}</div><div class="stat-box-lbl">Done today</div></div>
+    <div class="stat-box"><div class="stat-box-val y">${active}</div><div class="stat-box-lbl">Still learning</div></div>
+    <div class="stat-box"><div class="stat-box-val g">${masteredCur}</div><div class="stat-box-lbl">Mastered in R${cur}</div></div>
+    <div class="stat-box"><div class="stat-box-val g">${mastered}</div><div class="stat-box-lbl">Mastered (all)</div></div>`;
+  qs('#rv-tags').innerHTML=tagFilterHtml('rv');
+  const btn=qs('#rv-start');
+  btn.disabled=!q.list.length;
+  btn.textContent=q.list.length?`Start review (${q.list.length}) →`:'Nothing to review';
+  let msg='';
+  if(!q.left)msg=`You've reached today's limit of ${DAILY_LIMIT}. 🎉 See you tomorrow.`;
+  else if(!q.list.length&&q.allDue)msg='No due words match these tags.';
+  else if(!q.list.length)msg='All caught up for today. 🎉';
+  else if(q.due>q.list.length)msg=`${q.due-q.list.length} more are due but over today's limit — they'll come up tomorrow.`;
+  qs('#rv-msg').textContent=msg;
+  // 未来 7 天
+  const days=[];
+  for(let i=1;i<=7;i++){
+    const d=addDays(i);
+    days.push([d,items.filter(e=>!isMastered(e)&&srsOf(e).due===d).length]);
+  }
+  qs('#rv-upcoming').innerHTML='<div class="chart-section-title" style="margin:0 0 10px;">Coming up</div><div class="rv-days">'+
+    days.map(([d,n])=>`<div class="rv-day"><div class="rv-day-n">${n}</div><div class="rv-day-d">${dayDisp(d)}</div></div>`).join('')+'</div>';
+  updateReviewBadge();
+}
+
+function startReview(){
+  const q=reviewQueue();
+  if(!q.list.length)return;
+  startDict(null,q.list.map(e=>({w:e.word,p:e.phon,m:e.mean})),{review:true});
+}
+
+function finishReview(){
+  const res={up:0,mastered:0,reset:0,again:0,skipped:0};
+  const wrongWords=[],allResults=[];
+  let correct=0,answered=0;
+  curWords.forEach((w,i)=>{
+    const val=document.getElementById('inp-'+i).value.trim();
+    if(!val){res.skipped++;return;}
+    answered++;
+    const ok=isOk(val,w.w);
+    if(ok)correct++;else wrongWords.push({...w,typed:val});
+    allResults.push({...w,typed:val,ok});
+    const r=srsAnswer(w.w,ok);
+    if(r)res[r]++;
+  });
+  const parts=[];
+  if(res.mastered)parts.push(`★ ${res.mastered} mastered`);
+  if(res.up)parts.push(`↑ ${res.up} moved up`);
+  if(res.reset)parts.push(`↺ ${res.reset} back to tomorrow`);
+  if(res.again)parts.push(`${res.again} practice only (already reviewed today)`);
+  if(res.skipped)parts.push(`${res.skipped} skipped — still due`);
+  const pct=answered?Math.round(correct/answered*100):0;
+  showResults(pct,correct,answered,wrongWords,allResults,{review:true,summary:parts.join(' · ')});
+}
+
+// ── 错词本筛选 ──
+let wbStatus='active';
+function setWbStatus(s){wbStatus=s;renderWb();}
+function filteredWb(){
+  const v=viewRound();
+  return Object.values(getWb()).filter(e=>{
+    if(v&&!wbRounds(e).includes(v))return false;
+    if(wbStatus==='active'&&isMastered(e))return false;
+    if(wbStatus==='mastered'&&!isMastered(e))return false;
+    return matchTags(e,tagFilters.wb);
+  });
+}
+
+function refreshCurrentScreen(){
+  const cur=document.querySelector('.screen.on');
+  const id=cur?cur.id:'';
+  if(id==='sc-home')renderHome();
+  else if(id==='sc-wb')renderWb();
+  else if(id==='sc-review')renderReview();
+  else if(id==='sc-import')renderDataInfo();
+  else if(id==='sc-stats'&&lastStatsChap)openStats(lastStatsChap);
+  renderRoundBar();
+  updateReviewBadge();
+}
+
+// 结果页：点选错词行，按 1-5 标注，↑↓ 切换
+let resSel=-1;
+function selectResRow(i){
+  const rows=[...document.querySelectorAll('#r-wrong .wrong-row[data-i]')];
+  if(!rows.length){resSel=-1;return;}
+  resSel=Math.max(0,Math.min(rows.length-1,i));
+  rows.forEach((r,j)=>r.classList.toggle('sel',j===resSel));
+  rows[resSel].scrollIntoView({block:'nearest'});
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('sc-res').classList.contains('on'))return;
+  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const rows=[...document.querySelectorAll('#r-wrong .wrong-row[data-i]')];
+  if(!rows.length)return;
+  if(e.key==='ArrowDown'){e.preventDefault();selectResRow(resSel+1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();selectResRow(resSel-1);}
+  else if(/^[1-5]$/.test(e.key)&&resSel>=0){
+    const t=rows[resSel].querySelector('.tags');
+    if(t)toggleTag(t.dataset.k,+e.key);
+  }
+});
+
 // ── 数据页（同步 / 备份 / 导入）──
 function toImport(){
   stopBlock();
@@ -7858,7 +8349,7 @@ function renderDataInfo(){
 }
 
 function exportData(){
-  const text=JSON.stringify({app:'wanglu-dictation',v:1,hist:getHist(),wb:getWb()});
+  const text=JSON.stringify({app:'wanglu-dictation',v:2,hist:getHist(),wb:getWb(),rounds:getRounds()});
   const msg=document.getElementById('export-msg');
   const ok=()=>{if(msg){msg.className='sync-msg ok';msg.textContent='✓ Copied — paste it into the Import box on your other device';}};
   const fallback=()=>{
@@ -7891,10 +8382,14 @@ function doImport(){
       const n=r.c?sumCounts(r.c):(parseInt(r.n,10)||0);
       const key=String(r.word).toLowerCase();
       const cur=wb[key];
-      if(!cur){wb[key]={word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n,d:r.d||''};}
-      else{cur.n=Math.max(cur.n||0,n);if(wbDateNum(r.d)>wbDateNum(cur.d))cur.d=r.d;}
+      if(!cur){wb[key]=mergeWbMeta({word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n,d:r.d||''},r);}
+      else{cur.n=Math.max(cur.n||0,n);if(wbDateNum(r.d)>wbDateNum(cur.d))cur.d=r.d;mergeWbMeta(cur,r);}
     });
     setLS('wl3_wb',wb);
+  }
+  if(data.rounds){
+    const m=mergeRounds(getRounds(),data.rounds);
+    if(m)setLS(ROUNDS_KEY,m);
   }
   markSyncDirty();
   say(`✓ Imported — ${countSessions(getHist())-before} new dictation record(s)`);
@@ -7909,7 +8404,11 @@ function clearAllData(){
   localStorage.removeItem('wl3_hist');
   localStorage.removeItem('wl3_wb');
   localStorage.removeItem(SYNC_WBC_KEY);
+  localStorage.removeItem(ROUNDS_KEY);
+  localStorage.removeItem(ROUND_VIEW_KEY);
   renderDataInfo();
+  renderRoundBar();
+  updateReviewBadge();
 }
 
 function countSessions(h){return Object.keys(h||{}).reduce((a,k)=>a+((h[k]||[]).length),0);}
@@ -8009,9 +8508,22 @@ function localWbDoc(){
     const c=Object.assign({},oc);
     delete c[dev];
     c[dev]=Math.max(0,(parseInt(r.n,10)||0)-sumCounts(c));
-    out[k]={word:r.word,phon:r.phon,mean:r.mean,chap:r.chap,d:r.d||'',c};
+    out[k]=mergeWbMeta({word:r.word,phon:r.phon,mean:r.mean,chap:r.chap,d:r.d||'',c},r);
   });
   return out;
+}
+
+// 标签按 tagAt 取最新，复习进度按 srs.last 取最新，所在轮次取并集
+function mergeWbMeta(target,src){
+  if(!src)return target;
+  if(src.tags&&(src.tagAt||0)>=(target.tagAt||0)){
+    target.tags=[...src.tags];target.tagAt=src.tagAt||0;
+  }
+  if(src.srs&&(!target.srs||(src.srs.last||0)>(target.srs.last||0)))target.srs=Object.assign({},src.srs);
+  if(src.rounds||target.rounds){
+    target.rounds=[...new Set([...(target.rounds||[]),...(src.rounds||[])])].sort((a,b)=>a-b);
+  }
+  return target;
 }
 function mergeWbDocs(a,b){
   const out={};
@@ -8023,7 +8535,7 @@ function mergeWbDocs(a,b){
     new Set([...Object.keys(x.c||{}),...Object.keys(y.c||{})]).forEach(d=>{
       c[d]=Math.max(parseInt((x.c||{})[d],10)||0,parseInt((y.c||{})[d],10)||0);
     });
-    out[k]={word:newer.word||x.word,phon:newer.phon||x.phon,mean:newer.mean||x.mean,chap:newer.chap||x.chap,d:newer.d||'',c};
+    out[k]=mergeWbMeta(mergeWbMeta({word:newer.word||x.word,phon:newer.phon||x.phon,mean:newer.mean||x.mean,chap:newer.chap||x.chap,d:newer.d||'',c},x),y);
   });
   return out;
 }
@@ -8031,7 +8543,7 @@ function applyWbDoc(doc){
   const dev=deviceId(),wb={},others={};
   Object.keys(doc).forEach(k=>{
     const r=doc[k];
-    wb[k]={word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n:sumCounts(r.c),d:r.d||''};
+    wb[k]=mergeWbMeta({word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n:sumCounts(r.c),d:r.d||''},r);
     const oc=Object.assign({},r.c);delete oc[dev];
     others[k]=oc;
   });
@@ -8109,7 +8621,8 @@ async function readSyncGist(id){
 function buildMergedDoc(remote){
   const hist=mergeHist(getHist(),unpackHist(remote&&remote.hist));
   const wb=mergeWbDocs(localWbDoc(),(remote&&remote.wb)||{});
-  return {hist,wb};
+  const rounds=mergeRounds(getRounds(),remote&&remote.rounds);
+  return {hist,wb,rounds};
 }
 
 function setSyncState(s,text){
@@ -8154,12 +8667,9 @@ function renderSyncPanel(){
 }
 
 function refreshAfterSync(){
-  const cur=document.querySelector('.screen.on');
-  const id=cur?cur.id:'';
-  if(id==='sc-home')renderHome();
-  else if(id==='sc-wb')renderWb();
-  else if(id==='sc-import')renderDataInfo();
-  else if(id==='sc-stats'&&lastStatsChap)openStats(lastStatsChap);
+  // 听写中不刷新，避免打断
+  if(document.getElementById('sc-dict').classList.contains('on')){renderRoundBar();updateReviewBadge();return;}
+  refreshCurrentScreen();
 }
 
 async function syncOnce(){
@@ -8177,13 +8687,14 @@ async function syncOnce(){
   if(!syncCfg().token)return false;                 // 同步途中被断开
   // 拿到云端数据后，同步地读本地→合并→写回，中间不 await，避免覆盖刚产生的新记录
   const merged=buildMergedDoc(remote);
-  const before=stableStringify({h:getHist(),w:getWb()});
+  const before=stableStringify({h:getHist(),w:getWb(),r:getRounds()});
   setLS('wl3_hist',merged.hist);
   applyWbDoc(merged.wb);
-  const changedLocal=before!==stableStringify({h:getHist(),w:getWb()});
+  if(merged.rounds)setLS(ROUNDS_KEY,merged.rounds);
+  const changedLocal=before!==stableStringify({h:getHist(),w:getWb(),r:getRounds()});
 
-  const doc={app:'wanglu-dictation',v:1,hist:packHist(merged.hist),wb:merged.wb};
-  const same=remote&&stableStringify({h:remote.hist,w:remote.wb})===stableStringify({h:doc.hist,w:doc.wb});
+  const doc={app:'wanglu-dictation',v:2,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds};
+  const same=remote&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null});
   if(!same){
     doc.updatedAt=new Date().toISOString();
     doc.updatedBy=deviceId();
@@ -8319,6 +8830,8 @@ function initSync(){
 // ── INIT ──
 initAudioSettingsUI();
 renderHome();
+renderRoundBar();
+updateReviewBadge();
 initSync();
 </script>
 </body>
