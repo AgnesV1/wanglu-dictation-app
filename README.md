@@ -15,7 +15,7 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 
 - 📚 **32 sections, 5,873 words** (Chapters 3, 4, 5 and 11 of the corpus); word meanings are in Chinese
 - 🔄 **Rounds**: one round = every section dictated once. The round bar at the top shows progress, average, the speeds you used, and a note; filter the home page and mistake list by round
-- 🏷️ **Mistake tags**: Unknown word / Spelling / Misheard / Plural & word form / Other — tag on the results page or in the mistake list, then filter and practise by tag
+- 🏷️ **Mistake tags**: Unknown (unfamiliar word) / Spelling / Misheard (syllables) / Form (plural, word form) — tag right after **Check** with keys 1–4, then filter and practise by tag
 - 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day
 - 🔊 **Built-in audio**: click the speaker on any row, press **F2**, or turn on Auto
 - ✍️ **Fluent dictation**: all words listed at once — type and press Enter to move on
@@ -42,7 +42,9 @@ While the dictation screen is open, the app keeps the audio output awake with an
 
 **Rounds.** Everything you dictate counts toward the current (latest) round. Click **+ Round N** in the round bar when you want to start the next pass; earlier rounds stay as they are. Each dictation records the speed, repeats and gap you used. Pick a round in the bar (or **All**) to filter the home page and the mistake list.
 
-**Tags.** After a dictation, tag each missed word — click a tag, or select a row and press **1–5** (↑↓ to move). A word can have several tags. In **Mistakes**, filter by tag and status (Learning / Mastered / All) and click **Practice these**.
+**Tags.** Click **Check** and the cursor jumps to the first mistake. Press **1** Unknown · **2** Spelling · **3** Misheard · **4** Form (press again to remove), **Space** for "other" (no tag) and move on, **Enter** for the next mistake. A word can have several tags. You can also tag on the results page (select a row, keys 1–4) or in the mistake list.
+
+**Mistake list.** Sections start collapsed — click one to open it. `missed 7×` is how many times you've missed that word in total (all dictations and reviews). Filter by status (Learning / Mastered / All) and tag ("Other" = no tag), then click **Practice these**.
 
 **Today's review.** Every missed word goes into a spaced-repetition queue:
 
@@ -92,6 +94,11 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.8
+- Tag mistakes during **Check** with keys 1–4, Space = other, Enter = next mistake; "Other" tag removed
+- Mistake list sections collapsed by default; count shown as "missed N×"
+- Much faster: Check on a large mistake list went from ~5 s to ~0.2 s; mistake list renders only opened sections
 
 ### v1.7
 - Rounds with a round bar (progress, average, speeds used, note) and round filter

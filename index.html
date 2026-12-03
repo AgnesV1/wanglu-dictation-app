@@ -197,12 +197,12 @@ canvas{display:block;}
 .sort-btn{font-size:11px;padding:4px 10px;border-radius:4px;border:1px solid var(--border);
   background:var(--panel);color:var(--dim);cursor:pointer;font-family:var(--sans);transition:all .15s;}
 .sort-btn.on{border-color:var(--accent);color:var(--accent);}
-.wb-item{display:grid;grid-template-columns:150px 1fr 50px 90px;gap:8px 8px;align-items:center;
+.wb-item{display:grid;grid-template-columns:150px 1fr 80px 90px;gap:8px 8px;align-items:center;
   padding:10px 12px;background:var(--panel);border:1px solid var(--border);
   border-radius:6px;margin-bottom:6px;font-size:12px;}
 .wb-word{font-family:var(--mono);font-weight:700;color:var(--rb);}
 .wb-mean{color:var(--text);}
-.wb-cnt2{font-family:var(--mono);color:var(--yellow);text-align:center;}
+.wb-cnt2{font-family:var(--mono);color:var(--yellow);text-align:center;font-size:11px;}
 .wb-date{color:var(--dim);font-size:11px;text-align:right;}
 .wb-empty{text-align:center;padding:60px 0;color:var(--dim);line-height:2;}
 
@@ -256,6 +256,17 @@ body.no-roundbar .roundbar{display:none;}
 .wrong-row .wr-tags{grid-column:1/-1;}
 .wrong-row{cursor:pointer;}
 .wrong-row.sel{border-color:var(--accent);}
+.row-tags{grid-column:3/-1;display:none;align-items:center;gap:8px;padding:2px 6px 6px;}
+.row-tags.on{display:flex;}
+.row-tags .rt-hint{font-size:10px;color:var(--dim);}
+.tagc .k{opacity:.6;margin-right:3px;font-family:var(--mono);}
+.wb-group{margin-bottom:8px;}
+.wb-ghead{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--border);border-radius:8px;
+  background:var(--panel);cursor:pointer;user-select:none;}
+.wb-ghead:hover{border-color:var(--accent);}
+.wb-ghead .caret{color:var(--dim);font-size:10px;width:10px;}
+.wb-gbody{padding:8px 0 6px;}
+.wb-tools{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px;}
 .res-summary{font-size:12px;color:var(--purple);margin-top:6px;}
 .res-hint{font-size:11px;color:var(--dim);text-align:center;margin:-6px 0 12px;}
 /* REVIEW */
@@ -277,7 +288,7 @@ body.no-roundbar .roundbar{display:none;}
   .tab{padding:4px 8px;white-space:nowrap;}
   .roundbar{padding:6px 10px;}
   .rb-sum{margin-left:0;gap:8px;}
-  .wb-item{grid-template-columns:minmax(90px,1.2fr) minmax(70px,1fr) 32px 80px;}
+  .wb-item{grid-template-columns:minmax(90px,1.2fr) minmax(70px,1fr) 64px 76px;}
 }
 .sync-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px;}
 .sync-card-title{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px;letter-spacing:1px;}
@@ -521,7 +532,7 @@ body.no-roundbar .roundbar{display:none;}
             <button class="btn btn-ghost btn-sm" type="button" onclick="undoAlignment()" id="btn-align-undo" title="Undo last alignment" disabled>Undo align</button>
           </div>
           <button class="btn btn-ghost btn-sm" onclick="checkAll()" id="btn-check">Check</button>
-          <button class="btn btn-primary btn-sm" onclick="finishDict()">Finish →</button>
+          <button class="btn btn-primary btn-sm" id="btn-finish" onclick="finishDict()">Finish →</button>
         </div>
       </div>
     </div>
@@ -6618,11 +6629,11 @@ function lastScore(chap){
 }
 
 // 拼错一次：计数 +1，记到当前轮，复习进度清零（第 2 天复习；已掌握的词重新进入复习）
-function addToWb(word,phon,mean,chap){
+// 传入已读出的 wb 对象批量修改，最后只存一次（逐个读写整本错词本会让 Check 卡好几秒）
+function missWord(wb,word,phon,mean,chap){
   const k=word.toLowerCase();
-  if(sessionMissed.has(k))return;   // 同一次听写里只记一次（批改后再完成不会重复计数）
+  if(sessionMissed.has(k))return;   // 同一次听写里只记一次
   sessionMissed.add(k);
-  const wb=getWb();
   const isNew=!wb[k];
   if(isNew)wb[k]={word,phon,mean,chap,n:0,d:''};
   const e=wb[k];
@@ -6630,6 +6641,10 @@ function addToWb(word,phon,mean,chap){
   e.rounds=[...new Set([...(isNew?[]:wbRounds(e)),curRound()])].sort((a,b)=>a-b);
   const s=srsOf(e);
   e.srs={st:0,due:addDays(SRS_GAPS[0]),last:Date.now(),day:s.day||'',mast:0};
+}
+function addToWb(word,phon,mean,chap){
+  const wb=getWb();
+  missWord(wb,word,phon,mean,chap);
   saveWb(wb);
 }
 
@@ -6927,6 +6942,7 @@ function buildRows(){
         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="">
       <div class="row-answer" id="ans-${i}"></div>
       <div class="row-icon" id="ico-${i}"></div>
+      <div class="row-tags" id="rtags-${i}"></div>
     </div>`;
   });
   scroll.innerHTML=html;
@@ -6934,6 +6950,11 @@ function buildRows(){
   curWords.forEach((_,i)=>{
     const inp=document.getElementById('inp-'+i);
     inp.addEventListener('keydown',(e)=>{
+      // 批改后停在错词行：1-4 标错因，空格 = 其他（不标，直接下一个），回车 = 下一个错词
+      if(isMistakeRow(i)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+        if(/^[1-4]$/.test(e.key)){e.preventDefault();toggleTag(curWords[i].w.toLowerCase(),+e.key);return;}
+        if(e.key===' '||e.key==='Enter'){e.preventDefault();nextMistake(i);return;}
+      }
       if(e.key==='Enter'){e.preventDefault();advanceFrom(i);}
     });
     inp.addEventListener('focus',()=>{
@@ -6950,11 +6971,13 @@ function buildRows(){
     });
     inp.addEventListener('input',()=>{
       const inp2=document.getElementById('inp-'+i);
-      if(inp2.classList.contains('ok')||inp2.classList.contains('err')){
+      if(inp2.classList.contains('ok')||inp2.classList.contains('err')||inp2.classList.contains('skip')){
         inp2.className='row-input';
         document.getElementById('ans-'+i).textContent='';
         document.getElementById('ans-'+i).className='row-answer';
         document.getElementById('ico-'+i).textContent='';
+        const rt=document.getElementById('rtags-'+i);
+        if(rt){rt.innerHTML='';rt.classList.remove('on');}
       }
     });
   });
@@ -6996,6 +7019,7 @@ function clearGradingState(){
     el.className='row-answer';
   });
   document.querySelectorAll('.row-icon').forEach(el=>{el.textContent='';});
+  document.querySelectorAll('.row-tags').forEach(el=>{el.innerHTML='';el.classList.remove('on');});
 }
 
 function applyAlignmentValues(values,focusIdx){
@@ -7060,6 +7084,8 @@ function undoAlignment(){
 
 function checkAll(){
   let correct=0,total=curWords.length;
+  const wb=getWb();
+  const misses=[];
   curWords.forEach((w,i)=>{
     const inp=document.getElementById('inp-'+i);
     const val=inp.value.trim();
@@ -7070,7 +7096,8 @@ function checkAll(){
       icoEl.textContent='·';
       if(reviewMode)return;   // 复习时留空 = 跳过，不揭晓答案、不算错
       ansEl.textContent=w.w;ansEl.className='row-answer reveal-err';
-      addToWb(w.w,w.p,w.m,curChap);
+      missWord(wb,w.w,w.p,w.m,curChap);
+      misses.push(i);
     } else if(isOk(val,w.w)){
       inp.className='row-input ok';
       ansEl.textContent='';ansEl.className='row-answer';
@@ -7079,28 +7106,60 @@ function checkAll(){
       inp.className='row-input err';
       ansEl.textContent=w.w;ansEl.className='row-answer reveal-err';
       icoEl.textContent='✗';
-      if(!reviewMode)addToWb(w.w,w.p,w.m,curChap);
+      if(!reviewMode)missWord(wb,w.w,w.p,w.m,curChap);
+      misses.push(i);
     }
+  });
+  if(!reviewMode)saveWb(wb);
+  // 错词行下方显示错因按钮
+  const tagsNow=reviewMode?getWb():wb;
+  curWords.forEach((w,i)=>{
+    const el=document.getElementById('rtags-'+i);
+    if(!el)return;
+    if(misses.includes(i)&&tagsNow[w.w.toLowerCase()]){
+      el.innerHTML=tagChipsHtml(w.w,wordTags(tagsNow[w.w.toLowerCase()]),true)+'<span class="rt-hint">Space = other · Enter = next</span>';
+      el.classList.add('on');
+    }else{el.innerHTML='';el.classList.remove('on');}
   });
   qs('#d-rail').style.width='100%';
   qs('#d-stat').textContent=`✓ ${correct} / ${total}`;
-  qs('#d-footer-info').textContent=`Correct ${correct} / ${total} · ${Math.round(correct/total*100)}%`;
+  qs('#d-footer-info').textContent=`Correct ${correct} / ${total} · ${Math.round(correct/total*100)}%`+
+    (misses.length?' — Tag mistakes: 1 Unknown · 2 Spelling · 3 Misheard · 4 Form · Space other · Enter next':'');
+  if(misses.length)focusMistake(misses[0]);
+}
+
+function isMistakeRow(i){
+  const el=document.getElementById('rtags-'+i);
+  return !!(el&&el.classList.contains('on'));
+}
+function focusMistake(i){
+  const inp=document.getElementById('inp-'+i);
+  if(!inp)return;
+  inp.focus();
+  inp.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function nextMistake(i){
+  for(let j=i+1;j<curWords.length;j++)if(isMistakeRow(j)){focusMistake(j);return;}
+  const f=document.getElementById('btn-finish');
+  if(f)f.focus();
 }
 
 function finishDict(){
   if(reviewMode){finishReview();return;}
   let correct=0,total=curWords.length;
   const wrongWords=[],allResults=[];
+  const wb=getWb();
   curWords.forEach((w,i)=>{
     const inp=document.getElementById('inp-'+i);
     const val=inp.value.trim();
     const already=inp.classList.contains('ok')||inp.classList.contains('err')||inp.classList.contains('skip');
     let ok=false;
     if(already){ok=inp.classList.contains('ok');}
-    else{ok=val&&isOk(val,w.w);if(!val||!ok)addToWb(w.w,w.p,w.m,curChap);}
+    else{ok=val&&isOk(val,w.w);if(!val||!ok)missWord(wb,w.w,w.p,w.m,curChap);}
     if(ok)correct++;else wrongWords.push({...w,typed:val});
     allResults.push({...w,typed:val,ok});
   });
+  saveWb(wb);
   const pct=Math.round(correct/total*100);
   if(!wbMode&&curChap)recordResult(curChap,pct,correct,total,wrongWords,allResults,curShuffle?'shuffle':'normal');
   showResults(pct,correct,total,wrongWords,allResults);
@@ -7170,7 +7229,7 @@ function renderResList(){
       return;
     }
     const wb=getWb();
-    let h=`<div class="wrong-head">Mistakes (${wrong.length})</div><div class="res-hint">Tag why you missed each word — click a tag, or select a row and press 1–5 (↑↓ to move)</div>`;
+    let h=`<div class="wrong-head">Mistakes (${wrong.length})</div><div class="res-hint">Tag why you missed each word — click a tag, or select a row and press 1–4 (↑↓ to move)</div>`;
     wrong.forEach((w,i)=>{
       const e=wb[w.w.toLowerCase()];
       h+=`<div class="wrong-row" data-i="${i}" onclick="selectResRow(${i})">
@@ -7247,30 +7306,44 @@ function renderWb(){
     ...Object.keys(groups).filter(ch=>!chapOrder.includes(ch))
   ];
 
-  let html='';
+  const allOpen=orderedChaps.every(ch=>wbOpen.has(ch));
+  let html=`<div class="wb-tools"><button class="sort-btn" onclick="toggleAllWb(${allOpen?0:1})">${allOpen?'Collapse all':'Expand all'}</button></div>`;
   orderedChaps.forEach(ch=>{
-    const g=groups[ch];
+    const g=groups[ch],open=wbOpen.has(ch);
+    const due=g.filter(e=>isDue(e,dayStr())).length;
     html+=`
-      <div style="margin-bottom:20px;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
-          <span style="font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:1px;">${ch}</span>
-          <span style="font-size:11px;color:var(--dim);">${g.length} word${g.length===1?'':'s'}</span>
+      <div class="wb-group">
+        <div class="wb-ghead" onclick="toggleWbGroup('${ch}')">
+          <span class="caret">${open?'▾':'▸'}</span>
+          <span style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:1px;">${ch}</span>
+          <span style="font-size:11px;color:var(--dim);">${g.length} word${g.length===1?'':'s'}${due?` · ${due} due`:''}</span>
           <button class="sort-btn" style="margin-left:auto;padding:3px 10px;font-size:10px;"
-            onclick="practiceChapWb('${ch}')">Practice this chapter</button>
-        </div>
-        <div>`;
-    g.forEach(w=>{
-      html+=`<div class="wb-item">
-        <span class="wb-word">${w.word}</span>
-        <span class="wb-mean">${w.mean}</span>
-        <span class="wb-cnt2">${w.n}×</span>
-        <span class="wb-date">${wbDateDisp(w.d)}</span>
-        <div class="wb-sub">${tagChipsHtml(w.word,w.tags)}${srsStatusHtml(w)}</div>
-      </div>`;
-    });
-    html+=`</div></div>`;
+            onclick="event.stopPropagation();practiceChapWb('${ch}')">Practice this section</button>
+        </div>`;
+    if(open){
+      html+='<div class="wb-gbody">';
+      g.forEach(w=>{
+        html+=`<div class="wb-item">
+          <span class="wb-word">${w.word}</span>
+          <span class="wb-mean">${w.mean}</span>
+          <span class="wb-cnt2" title="Missed ${w.n} time${w.n===1?'':'s'} in total (all dictations and reviews)">missed ${w.n}×</span>
+          <span class="wb-date" title="Last missed">${wbDateDisp(w.d)}</span>
+          <div class="wb-sub">${tagChipsHtml(w.word,wordTags(w))}${srsStatusHtml(w)}</div>
+        </div>`;
+      });
+      html+='</div>';
+    }
+    html+='</div>';
   });
   qs('#wb-body').innerHTML=html;
+}
+
+const wbOpen=new Set();
+function toggleWbGroup(ch){if(wbOpen.has(ch))wbOpen.delete(ch);else wbOpen.add(ch);renderWb();}
+function toggleAllWb(open){
+  wbOpen.clear();
+  if(open)filteredWb().forEach(e=>wbOpen.add(e.chap||'Unknown chapter'));
+  renderWb();
 }
 
 function practiceWb(){
@@ -8100,19 +8173,20 @@ function mergeRounds(a,b){
 }
 
 // ── TAGS（错因标签，可多选）──
-const TAGS=[[1,'Unknown','Unknown word'],[2,'Spelling','Spelling'],[3,'Misheard','Misheard the sound'],[4,'Form','Plural / word form'],[5,'Other','Other']];
+const TAGS=[[1,'Unknown','Unfamiliar word'],[2,'Spelling','Spelling'],[3,'Misheard','Misheard the syllables'],[4,'Form','Plural / word form']];
+function wordTags(e){return (e&&e.tags||[]).filter(t=>t>=1&&t<=4);}
 
-function tagChipsHtml(word,tags){
+function tagChipsHtml(word,tags,withKeys){
   const set=new Set(tags||[]);
   return `<span class="tags" data-k="${escHtml(String(word).toLowerCase())}">`+
-    TAGS.map(([id,short,full])=>`<button type="button" class="tagc t${id}${set.has(id)?' on':''}" data-tag="${id}" title="${full}">${short}</button>`).join('')+
+    TAGS.map(([id,short,full])=>`<button type="button" tabindex="-1" class="tagc t${id}${set.has(id)?' on':''}" data-tag="${id}" title="${full}">${withKeys?`<span class="k">${id}</span>`:''}${short}</button>`).join('')+
     `</span>`;
 }
 
 function toggleTag(key,id){
   const wb=getWb(),e=wb[key];
   if(!e)return;
-  const set=new Set(e.tags||[]);
+  const set=new Set(wordTags(e));
   if(set.has(id))set.delete(id);else set.add(id);
   e.tags=[...set].sort();
   e.tagAt=Date.now();
@@ -8137,7 +8211,7 @@ const tagFilters={wb:new Set(),rv:new Set()};
 function tagFilterHtml(which){
   const set=tagFilters[which];
   return `<span class="tf-lbl">Tags</span>`+
-    [...TAGS,[0,'Untagged','Untagged']].map(([id,short,full])=>
+    [...TAGS,[0,'Other','Other / not tagged']].map(([id,short,full])=>
       `<button type="button" class="tagc t${id}${set.has(id)?' on':''}" title="${full}" onclick="toggleTagFilter('${which}',${id})">${short}</button>`).join('')+
     (set.size?`<button type="button" class="tf-clear" onclick="clearTagFilter('${which}')">clear</button>`:'');
 }
@@ -8149,7 +8223,7 @@ function toggleTagFilter(which,id){
 function clearTagFilter(which){tagFilters[which].clear();which==='wb'?renderWb():renderReview();}
 function matchTags(e,set){
   if(!set.size)return true;
-  const t=e.tags||[];
+  const t=wordTags(e);
   return t.some(x=>set.has(x))||(set.has(0)&&!t.length);
 }
 
@@ -8322,7 +8396,7 @@ document.addEventListener('keydown',e=>{
   if(!rows.length)return;
   if(e.key==='ArrowDown'){e.preventDefault();selectResRow(resSel+1);}
   else if(e.key==='ArrowUp'){e.preventDefault();selectResRow(resSel-1);}
-  else if(/^[1-5]$/.test(e.key)&&resSel>=0){
+  else if(/^[1-4]$/.test(e.key)&&resSel>=0){
     const t=rows[resSel].querySelector('.tags');
     if(t)toggleTag(t.dataset.k,+e.key);
   }
