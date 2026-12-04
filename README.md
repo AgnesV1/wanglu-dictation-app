@@ -14,11 +14,13 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 ## Features
 
 - 📚 **32 sections, 5,873 words** (Chapters 3, 4, 5 and 11 of the corpus); word meanings are in Chinese
-- 🔄 **Rounds**: one round = every section dictated once. The round bar at the top shows progress, average, the speeds you used, and a note; filter the home page and mistake list by round
+- 🔄 **Rounds**: one round = every section dictated once. The round bar at the top shows words and sections done, time to go, average, the speeds you used, and a note; filter the home page and mistake list by round
 - 🏷️ **Mistake tags** (one per word): ❓ Unknown / ✏️ Spell / 👂 Voice / 🔚 Form — tag right after **Check** with keys 1–4, then filter and practise by tag
 - 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day
 - 🔊 **Built-in audio**: click the speaker on any row, press **F2**, or turn on Auto
 - ✍️ **Fluent dictation**: all words listed at once — type and press Enter to move on
+- 💾 **Saved progress**: leave a chapter half-way (Back, switch tab, close the page) and your answers are kept — open the chapter and click **Resume**. Saved progress syncs, so you can start at the office and finish at home
+- ⏱️ **Time estimates**: each chapter shows roughly how long it takes, and the dictation bar shows the time left — based on your own pace once you've done a few chapters
 - 🎲 **Shuffled test**: dictate a chapter in random order so you can't rely on memorised order
 - 📈 **History**: date and accuracy of every attempt, with a trend chart
 - 🔍 **Attempt details**: review mistakes and all answers of any past attempt
@@ -105,6 +107,11 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.10
+- Save and resume a chapter dictation (normal or shuffled); saved progress syncs between devices; **Start over** discards it
+- Round bar shows words done (e.g. 1,234 / 5,873) and the estimated time to finish the round
+- Time estimate for every chapter and "time left" while dictating, from your own pace (active time is now recorded with each dictation)
 
 ### v1.9
 - Tags are single-choice with emoji: ❓ Unknown · ✏️ Spell · 👂 Voice · 🔚 Form (older multi-tags keep the first one)

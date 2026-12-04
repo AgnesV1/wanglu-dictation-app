@@ -46,6 +46,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:h
 .card:hover{border-color:var(--accent);transform:translateY(-1px);}
 .card-name{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent);}
 .card-cnt{font-size:11px;color:var(--dim);margin-top:3px;}
+.card-draft{font-size:11px;color:var(--yellow);margin-top:3px;font-family:var(--mono);}
+.st-restart{background:none;border:none;color:var(--dim);font-size:11px;cursor:pointer;text-decoration:underline;align-self:center;}
 .badge{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10px;
   padding:1px 6px;border-radius:10px;}
 .badge.g{background:rgba(63,185,80,.15);color:var(--gb);}
@@ -6628,6 +6630,7 @@ function recordResult(chap,pct,correct,total,wrongWords,allResults,mode){
     rep: audioSettings.rep,
     gap: audioSettings.gap,
     date: new Date().toISOString(),
+    dur: dictSeconds(),
     wrong: wrongWords.map(w=>({w:w.w,p:w.p,m:w.m,typed:w.typed||''})),
     all: allResults.map(r=>({w:r.w,p:r.p,m:r.m,typed:r.typed||'',ok:r.ok}))
   });
@@ -6666,7 +6669,10 @@ function addToWb(word,phon,mean,chap){
 
 // ── NAVIGATION ──
 function showScreen(id){
-  if(id!=='dict')sleepAudioOutput();
+  if(id!=='dict'){
+    leaveDict();
+    sleepAudioOutput();
+  }
   document.body.classList.toggle('no-roundbar',id==='dict'||id==='import');
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById('sc-'+id).classList.add('on');
@@ -6677,8 +6683,8 @@ function activateTab(id){
   if(el)el.classList.add('on');
 }
 
-function toHome(){stopBlock();renderHome();renderRoundBar();updateReviewBadge();showScreen('home');activateTab('home');}
-function toWb(){stopBlock();renderWb();renderRoundBar();updateReviewBadge();showScreen('wb');activateTab('wb');}
+function toHome(){leaveDict();stopBlock();renderHome();renderRoundBar();updateReviewBadge();showScreen('home');activateTab('home');}
+function toWb(){leaveDict();stopBlock();renderWb();renderRoundBar();updateReviewBadge();showScreen('wb');activateTab('wb');}
 
 // ── HOME ──
 const GROUPS=[
@@ -6707,12 +6713,16 @@ function renderHome(){
       else badge=`<span class="badge r">${sc}%</span>`;
 
       const sparkId=`spark-${ch.replace(/\./g,'-')}`;
+      const est=`~${fmtMins(cnt*secPerWord())}`;
       const cntTxt=vr
-        ?`${cnt} words · R${vr}: ${inRound.length?inRound.length+(inRound.length===1?' attempt':' attempts')+' · best':'not done'}`
-        :`${cnt} words · ${sessions.length ? sessions.length+(sessions.length===1?' attempt':' attempts') : 'not started'}`;
+        ?`${cnt} words · ${est} · R${vr}: ${inRound.length?inRound.length+(inRound.length===1?' attempt':' attempts')+' · best':'not done'}`
+        :`${cnt} words · ${est} · ${sessions.length ? sessions.length+(sessions.length===1?' attempt':' attempts') : 'not started'}`;
+      const dr=chapDraft(ch);
+      const drTxt=dr?`<div class="card-draft" title="Saved progress — open to resume">Saved ${draftFilled(dr)}/${cnt} · ~${fmtMins((cnt-draftFilled(dr))*secPerWord())} left</div>`:'';
       html+=`<div class="card${vr&&inRound.length?' done':''}" onclick="openStats('${ch}')">
         <div class="card-name">${ch}</div>
         <div class="card-cnt">${cntTxt}</div>
+        ${drTxt}
         ${badge}
         <div class="card-chart"><canvas id="${sparkId}" height="28" style="width:100%;"></canvas></div>
       </div>`;
@@ -6787,9 +6797,28 @@ function openStats(chap){
   lastStatsChap=chap;
   const sessions=chapSessions(chap);
   qs('#st-title').textContent=`Chapter ${chap}`;
-  qs('#st-subtitle').textContent=`${VOCAB[chap].length} words · ${sessions.length} attempt${sessions.length===1?'':'s'}`;
-  qs('#st-start-btn').onclick=()=>startDict(chap);
-  qs('#st-shuffle-btn').onclick=()=>startDict(chap,null,{shuffle:true});
+  const total=VOCAB[chap].length,pace=secPerWord();
+  const dN=getDrafts()['ch:'+chap],dS=getDrafts()['sh:'+chap];
+  const dn=dN&&!dN.gone?dN:null,ds=dS&&!dS.gone?dS:null;
+  const saved=dn||ds;
+  qs('#st-subtitle').textContent=`${total} words · about ${fmtMins(total*pace)} · ${sessions.length} attempt${sessions.length===1?'':'s'}`+
+    (saved?` · saved ${draftFilled(saved)}/${total} (${fmtDate(new Date(saved.at))}) — about ${fmtMins((total-draftFilled(saved))*pace)} left`:'');
+  const sb=qs('#st-start-btn'),hb=qs('#st-shuffle-btn');
+  sb.textContent=dn?`Resume (${draftFilled(dn)}/${total}) →`:'Start dictation →';
+  sb.onclick=()=>dn?startDict(chap,null,{resume:dn}):startDict(chap);
+  hb.textContent=ds?`Resume shuffled (${draftFilled(ds)}/${total}) →`:'Shuffled test →';
+  hb.onclick=()=>ds?startDict(chap,null,{shuffle:true,resume:ds}):startDict(chap,null,{shuffle:true});
+  let rb=document.getElementById('st-restart-btn');
+  if(!rb){rb=document.createElement('button');rb.id='st-restart-btn';rb.className='st-restart';sb.parentNode.insertBefore(rb,hb);}
+  rb.style.display=saved?'':'none';
+  rb.textContent='Start over';
+  rb.title='Discard the saved progress and start from word 1';
+  rb.onclick=()=>{
+    if(!confirm(`Discard your saved progress (${draftFilled(saved)}/${total}) and start this chapter from the beginning?`))return;
+    const sh=!dn;
+    dropDraft((sh?'sh:':'ch:')+chap);
+    startDict(chap,null,sh?{shuffle:true}:undefined);
+  };
 
   // summary boxes
   if(sessions.length===0){
@@ -6924,7 +6953,15 @@ function startDict(chap,words,opts){
   sessionMissed=new Set();
   wbMode=!!words&&!curShuffle;
   curWords=words?[...words]:[...VOCAB[chap]];
-  if(wbMode||curShuffle)curWords=shuffle(curWords);
+  const resume=opts&&opts.resume;
+  if(resume&&Array.isArray(resume.order)&&resume.order.length===curWords.length&&resume.order.every(i=>curWords[i]))
+    curWords=resume.order.map(i=>VOCAB[chap][i]);
+  else if(wbMode||curShuffle)curWords=shuffle(curWords);
+  // 章节听写（含乱序）会自动保存进度；错词练习和复习不保存
+  curDraftKey=(!words&&chap)?(curShuffle?'sh:':'ch:')+chap:null;
+  curDraftOrder=curShuffle?curWords.map(w=>VOCAB[chap].indexOf(w)):null;
+  dictActiveMs=resume?(resume.ms||0):0;dictLastAct=Date.now();draftTouched=false;unsavedEdits=false;lastDraftAt=resume?(resume.at||0):0;
+  if(resume&&Array.isArray(resume.missed))resume.missed.forEach(k=>sessionMissed.add(k));
 
   // session number
   const sessions=chapSessions(chap||'__wb__');
@@ -6943,6 +6980,15 @@ function startDict(chap,words,opts){
   buildRows();
   showScreen('dict');
   activateTab('home');
+  if(resume&&Array.isArray(resume.vals)){
+    resume.vals.forEach((v,i)=>{const el=document.getElementById('inp-'+i);if(el&&v)el.value=v;});
+    const at=Math.min(Math.max(0,resume.idx|0),curWords.length-1);
+    const el=document.getElementById('inp-'+at);
+    updateStrip(at);
+    if(el){el.focus();el.scrollIntoView({block:'center'});}
+    qs('#d-footer-info').textContent=`Resumed — ${draftFilled(resume)} of ${curWords.length} answered. Your progress is saved automatically when you leave.`;
+    return;
+  }
   const first=document.querySelector('.row-input');
   if(first)first.focus();
 }
@@ -6986,6 +7032,7 @@ function buildRows(){
       }
     });
     inp.addEventListener('input',()=>{
+      noteActivity();draftTouched=true;unsavedEdits=true;scheduleDraftSave();
       const inp2=document.getElementById('inp-'+i);
       if(inp2.classList.contains('ok')||inp2.classList.contains('err')||inp2.classList.contains('skip')){
         inp2.className='row-input';
@@ -7015,7 +7062,9 @@ function advanceFrom(i){
 
 function updateStrip(idx){
   const filled=[...document.querySelectorAll('.row-input')].filter(i=>i.value.trim()).length;
-  qs('#d-stat').textContent=`${filled} / ${curWords.length}`;
+  const left=curWords.length-filled;
+  qs('#d-stat').textContent=`${filled} / ${curWords.length}`+(left>0?` · ~${fmtMins(left*secPerWord())} left`:'');
+  scheduleDraftSave();
   qs('#d-rail').style.width=(filled/curWords.length*100)+'%';
 }
 
@@ -7039,6 +7088,7 @@ function clearGradingState(){
 }
 
 function applyAlignmentValues(values,focusIdx){
+  draftTouched=true;unsavedEdits=true;
   values.forEach((value,i)=>{
     const inp=document.getElementById('inp-'+i);
     if(inp)inp.value=value||'';
@@ -7099,6 +7149,7 @@ function undoAlignment(){
 }
 
 function checkAll(){
+  draftTouched=true;unsavedEdits=true;
   let correct=0,total=curWords.length;
   const wb=getWb();
   const misses=[];
@@ -7178,6 +7229,7 @@ function finishDict(){
   saveWb(wb);
   const pct=Math.round(correct/total*100);
   if(!wbMode&&curChap)recordResult(curChap,pct,correct,total,wrongWords,allResults,curShuffle?'shuffle':'normal');
+  if(curDraftKey){dropDraft(curDraftKey);curDraftKey=null;}
   showResults(pct,correct,total,wrongWords,allResults);
 }
 
@@ -8140,12 +8192,13 @@ function renderRoundBar(){
   h+=`<button class="rb-chip${v===0?' on':''}" onclick="setViewRound(0)">All</button>`;
   h+=`<button class="rb-new" onclick="startNewRound()" title="Start the next round">+ Round ${cur+1}</button>`;
   if(v){
-    const x=r.list.find(y=>y.id===v),st=roundStats(v);
+    const x=r.list.find(y=>y.id===v),st=roundStats(v),ws=roundWords(v);
     const keys=Object.keys(st.rates).sort((a,b)=>a-b);
     const sp=keys.map(k=>rateLabel(k)+(keys.length>1?` (${st.rates[k]})`:'')).join(', ')||'—';
     h+=`<div class="rb-sum">
-      <div class="rb-bar" title="${st.done} of ${st.total} sections done"><div style="width:${st.done/st.total*100}%"></div></div>
-      <span><b>${st.done}/${st.total}</b> sections${v===cur?'':' · ended'}</span>
+      <div class="rb-bar" title="${ws.done.toLocaleString('en-US')} of ${ws.total.toLocaleString('en-US')} words"><div style="width:${ws.done/ws.total*100}%"></div></div>
+      <span><b>${ws.done.toLocaleString('en-US')}/${ws.total.toLocaleString('en-US')}</b> words · <b>${st.done}/${st.total}</b> sections${v===cur?'':' · ended'}</span>
+      ${v===cur&&ws.done<ws.total?`<span title="Estimated from your own pace">~${fmtMins((ws.total-ws.done)*secPerWord())} to go</span>`:''}
       <span>Avg <b>${st.avg===null?'—':st.avg+'%'}</b></span>
       <span>Speed <b>${sp}</b></span>
       <span>Since ${fmtDate(new Date(x.start))}</span>
@@ -8317,7 +8370,7 @@ function updateReviewBadge(){
   b.style.display=n?'':'none';
 }
 
-function toReview(){stopBlock();renderReview();showScreen('review');activateTab('review');}
+function toReview(){leaveDict();stopBlock();renderReview();showScreen('review');activateTab('review');}
 
 function renderReview(){
   const q=reviewQueue(),wb=getWb(),items=Object.values(wb);
@@ -8756,7 +8809,8 @@ function buildMergedDoc(remote){
   const hist=mergeHist(getHist(),unpackHist(remote&&remote.hist));
   const wb=mergeWbDocs(localWbDoc(),(remote&&remote.wb)||{});
   const rounds=mergeRounds(getRounds(),remote&&remote.rounds);
-  return {hist,wb,rounds};
+  const drafts=mergeDrafts(getDrafts(),remote&&remote.drafts);
+  return {hist,wb,rounds,drafts};
 }
 
 function setSyncState(s,text){
@@ -8804,7 +8858,7 @@ function renderSyncPanel(){
 
 function refreshAfterSync(){
   // 听写中不刷新，避免打断
-  if(document.getElementById('sc-dict').classList.contains('on')){renderRoundBar();updateReviewBadge();return;}
+  if(document.getElementById('sc-dict').classList.contains('on')){checkDraftFromOtherDevice();renderRoundBar();updateReviewBadge();return;}
   refreshCurrentScreen();
 }
 
@@ -8823,14 +8877,15 @@ async function syncOnce(){
   if(!syncCfg().token)return false;                 // 同步途中被断开
   // 拿到云端数据后，同步地读本地→合并→写回，中间不 await，避免覆盖刚产生的新记录
   const merged=buildMergedDoc(remote);
-  const before=stableStringify({h:getHist(),w:getWb(),r:getRounds()});
+  const before=stableStringify({h:getHist(),w:getWb(),r:getRounds(),d:getDrafts()});
   setLS('wl3_hist',merged.hist);
   applyWbDoc(merged.wb);
   if(merged.rounds)setLS(ROUNDS_KEY,merged.rounds);
-  const changedLocal=before!==stableStringify({h:getHist(),w:getWb(),r:getRounds()});
+  setLS(DRAFT_KEY,merged.drafts);
+  const changedLocal=before!==stableStringify({h:getHist(),w:getWb(),r:getRounds(),d:getDrafts()});
 
-  const doc={app:'wanglu-dictation',v:2,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds};
-  const same=remote&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null});
+  const doc={app:'wanglu-dictation',v:2,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds,drafts:merged.drafts};
+  const same=remote&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null,d:remote.drafts||{}})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null,d:doc.drafts});
   if(!same){
     doc.updatedAt=new Date().toISOString();
     doc.updatedBy=deviceId();
@@ -8972,6 +9027,120 @@ function initSync(){
   window.addEventListener('online',()=>{if(syncCfg().dirty)syncNow();});
   window.addEventListener('pagehide',()=>{if(syncCfg().dirty&&!syncRunning)syncNow();});
 }
+
+// ── 进度保存（草稿）与用时预估 ──
+// 章节听写中途离开会自动保存答案；打开章节可继续。草稿也会同步到其他设备（按保存时间取最新）。
+const DRAFT_KEY='wl3_drafts';
+let curDraftKey=null,curDraftOrder=null,draftTimer=null,draftTouched=false,unsavedEdits=false,lastDraftAt=0,dictActiveMs=0,dictLastAct=0;
+function leaveDict(){if(document.getElementById('sc-dict').classList.contains('on'))flushDraft(true);}
+function getDrafts(){return getLS(DRAFT_KEY);}
+function chapDraft(ch){
+  const d=getDrafts(),a=d['ch:'+ch],b=d['sh:'+ch];
+  const x=[a,b].filter(y=>y&&!y.gone).sort((p,q)=>q.at-p.at);
+  return x[0]||null;
+}
+function draftFilled(d){return (d&&Array.isArray(d.vals)?d.vals:[]).filter(v=>v&&String(v).trim()).length;}
+function noteActivity(){
+  const now=Date.now();
+  dictActiveMs+=Math.min(Math.max(0,now-dictLastAct),60000);   // 超过 1 分钟没动静的部分不计
+  dictLastAct=now;
+}
+function dictSeconds(){noteActivity();return Math.round(dictActiveMs/1000);}
+function scheduleDraftSave(){
+  if(!curDraftKey)return;
+  if(draftTimer)clearTimeout(draftTimer);
+  draftTimer=setTimeout(()=>{draftTimer=null;saveDraftNow(false);},800);
+}
+function saveDraftNow(sync){
+  if(!curDraftKey||!draftTouched||!document.getElementById('inp-0'))return;   // 没动过就不存，免得覆盖已保存的进度
+  const vals=curWords.map((_,i)=>{const el=document.getElementById('inp-'+i);return el?el.value:'';});
+  const d=getDrafts();
+  if(!vals.some(v=>v.trim())){
+    if(d[curDraftKey]&&!d[curDraftKey].gone){d[curDraftKey]={gone:1,at:Date.now(),dev:deviceId()};lastDraftAt=d[curDraftKey].at;setLS(DRAFT_KEY,d);if(sync)markSyncDirty();}
+    unsavedEdits=false;
+    return;
+  }
+  while(vals.length&&!vals[vals.length-1])vals.pop();
+  const chap=curDraftKey.slice(3);
+  d[curDraftKey]={chap,mode:curShuffle?'shuffle':'normal',vals,idx:activeInputIndex,at:Date.now(),
+    ms:Math.round(dictActiveMs),round:curRound(),missed:[...sessionMissed],order:curDraftOrder||undefined,dev:deviceId()};
+  lastDraftAt=d[curDraftKey].at;unsavedEdits=false;
+  setLS(DRAFT_KEY,d);
+  if(sync)markSyncDirty();
+}
+function flushDraft(sync){
+  if(draftTimer){clearTimeout(draftTimer);draftTimer=null;}
+  if(document.getElementById('sc-dict').classList.contains('on'))noteActivity();
+  saveDraftNow(sync);
+}
+function dropDraft(key){
+  const d=getDrafts();
+  if(!d[key])return;
+  d[key]={gone:1,at:Date.now(),dev:deviceId()};   // 留个删除记号，免得其他设备又同步回来
+  setLS(DRAFT_KEY,d);markSyncDirty();
+}
+// 同步拉到了另一台设备更新的进度：本机没有未保存的输入时，换成新的进度；对方已做完 / 重来，则本页不再保存
+function checkDraftFromOtherDevice(){
+  if(!curDraftKey)return;
+  const d=getDrafts()[curDraftKey];
+  if(!d||(d.at||0)<=lastDraftAt||d.dev===deviceId())return;
+  if(unsavedEdits||draftTimer)return;   // 本机刚输入的内容更新，保存时会覆盖对方
+  if(d.gone){
+    curDraftKey=null;
+    qs('#d-footer-info').textContent='This chapter was finished or restarted on another device — this page is no longer saved. Go Back to see the latest.';
+    return;
+  }
+  const chap=curDraftKey.slice(3),f=draftFilled(d);
+  startDict(chap,null,d.mode==='shuffle'?{shuffle:true,resume:d}:{resume:d});
+  qs('#d-footer-info').textContent=`Updated with your progress from another device — ${f} of ${curWords.length} answered.`;
+}
+function mergeDrafts(a,b){
+  const out={},now=Date.now();
+  new Set([...Object.keys(a||{}),...Object.keys(b||{})]).forEach(k=>{
+    const x=(a||{})[k],y=(b||{})[k];
+    const w=!x?y:!y?x:((y.at||0)>(x.at||0)?y:x);
+    if(!w)return;
+    if(w.gone&&now-(w.at||0)>30*86400000)return;   // 删除记号保留 30 天
+    out[k]=w;
+  });
+  return out;
+}
+// 每个词平均用时（秒）：取最近 10 次有记录的听写；没有记录时按音频设置估算
+function secPerWord(){
+  const all=[];
+  const h=getHist();
+  Object.keys(h).forEach(ch=>(h[ch]||[]).forEach(x=>{if(x.dur>0&&x.total>=20)all.push(x);}));
+  all.sort((p,q)=>String(q.date).localeCompare(String(p.date)));
+  const use=all.slice(0,10);
+  const sd=use.reduce((a,x)=>a+x.dur,0),sw=use.reduce((a,x)=>a+x.total,0);
+  if(sw>=50)return Math.min(30,Math.max(2,sd/sw));
+  const a=audioSettings;
+  return Math.max(5,(+a.rep||1)*(1/(+a.rate||1)+(+a.gap||2))+2);
+}
+function fmtMins(sec){
+  const m=Math.max(1,Math.round(sec/60));
+  if(m<60)return m+' min';
+  const hh=Math.floor(m/60),mm=m%60;
+  return hh+' h'+(mm?' '+mm+' min':'');
+}
+// 本轮已练单词：做完的章节按全部词数，没做完的按已保存的进度
+function roundWords(id){
+  const h=getHist(),d=getDrafts();let done=0,total=0;
+  Object.keys(VOCAB).forEach(ch=>{
+    const n=VOCAB[ch].length;total+=n;
+    if((h[ch]||[]).some(s=>sessRound(s)===id)){done+=n;return;}
+    const dr=[d['ch:'+ch],d['sh:'+ch]].filter(x=>x&&!x.gone&&(x.round||1)===id);
+    if(dr.length)done+=Math.min(n,Math.max(...dr.map(draftFilled)));
+  });
+  return {done,total};
+}
+// 切走 / 关闭页面时保存（要在同步的监听之前注册，这样离开时能一起上传）
+document.addEventListener('visibilitychange',()=>{
+  if(!document.getElementById('sc-dict').classList.contains('on'))return;
+  if(document.visibilityState==='hidden')flushDraft(true);
+  else dictLastAct=Date.now();
+});
+window.addEventListener('pagehide',()=>{if(document.getElementById('sc-dict').classList.contains('on'))flushDraft(true);});
 
 // ── INIT ──
 initAudioSettingsUI();
