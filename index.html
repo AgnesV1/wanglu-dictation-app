@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IELTS Listening Dictation</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#080c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Dictation">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -230,6 +238,9 @@ body.no-roundbar .roundbar{display:none;}
 .rb-sum b{color:var(--text);font-weight:600;}
 .rb-bar{width:80px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
 .rb-bar div{height:100%;background:var(--gb);}
+.rb-speed{font-size:11px;color:var(--dim);}
+.rb-speed select{background:var(--panel);color:var(--text);border:1px solid var(--border2);border-radius:6px;font-size:11px;padding:1px 4px;font-family:var(--mono);}
+.rv-mode{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-6px 0 16px;font-size:12px;color:var(--dim);}
 .rb-note{background:none;border:none;color:var(--purple);font-size:11px;cursor:pointer;max-width:260px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--sans);}
 .rb-note:hover{text-decoration:underline;}
@@ -306,6 +317,13 @@ body.no-roundbar .roundbar{display:none;}
   .wrong-row .wr-icon{grid-column:3;}
   .wrong-row .wr-tags{grid-column:1/-1;grid-row:2;}
   .tagc .k{display:none;}
+  .row-input{font-size:16px;}
+  .dict-meta{display:none;}
+  .dict-strip{flex-wrap:wrap;row-gap:4px;}
+  .dict-footer{padding:8px 10px;gap:6px;}
+  .dict-footer-info{flex-basis:100%;font-size:11px;min-width:0;}
+  .dict-footer .btn-sm{padding:5px 9px;font-size:12px;}
+  .align-actions{gap:4px;}
   .row-tags{grid-column:3/-1;grid-row:2;padding-bottom:4px;}
 }
 .sync-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px;}
@@ -503,11 +521,13 @@ body.no-roundbar .roundbar{display:none;}
           <span class="strip-stat" id="d-stat"></span>
           <div class="settings-pop" id="settings-pop">
             <div class="set-row">
-              <span class="set-lbl">Speed</span>
+              <span class="set-lbl" title="Chapter dictations use the current round's speed — change it in the round bar">Speed</span>
               <div class="seg" id="seg-rate">
-                <button type="button" data-v="0.75">Slow</button>
-                <button type="button" data-v="1" class="on">Normal</button>
-                <button type="button" data-v="1.25">Fast</button>
+                <button type="button" data-v="0.75">0.75×</button>
+                <button type="button" data-v="1" class="on">1×</button>
+                <button type="button" data-v="1.2">1.2×</button>
+                <button type="button" data-v="1.4">1.4×</button>
+                <button type="button" data-v="1.6">1.6×</button>
               </div>
             </div>
             <div class="set-row">
@@ -578,6 +598,7 @@ body.no-roundbar .roundbar{display:none;}
       <div class="wb-wrap">
         <div class="wb-top"><div class="wb-title">🔁 Today's review</div></div>
         <div class="stats-summary" id="rv-summary"></div>
+        <div class="rv-mode" id="rv-mode"></div>
         <div class="rv-filter" id="rv-tags"></div>
         <div class="sync-row" style="margin-bottom:22px;">
           <button class="btn btn-primary" id="rv-start" onclick="startReview()">Start review</button>
@@ -585,7 +606,8 @@ body.no-roundbar .roundbar{display:none;}
         </div>
         <div class="chart-section" id="rv-upcoming"></div>
         <div class="sync-text" style="font-size:11px;">
-          <strong>How it works:</strong> a missed word comes back the next day. Spell it right and it returns in 2 days, then 4 days.
+          <strong>How it works:</strong> by default, mistakes wait until you finish the round (all sections, or you start the next round) — then they open for review.
+          Choose "the next day" above to review right away instead. Once open, a word comes back daily until you get it. Spell it right and it returns in 2 days, then 4 days.
           <strong>3 correct in a row</strong> and it's mastered — it leaves this round's mistake list.
           A miss sends it back to the next day. Only your first answer each day counts; blanks are skipped and stay due.
           Up to 200 reviews per day.
@@ -6959,6 +6981,7 @@ function startDict(chap,words,opts){
   else if(wbMode||curShuffle)curWords=shuffle(curWords);
   // 章节听写（含乱序）会自动保存进度；错词练习和复习不保存
   curDraftKey=(!words&&chap)?(curShuffle?'sh:':'ch:')+chap:null;
+  if(!words&&chap){const rr=roundRate(curRound());if(+audioSettings.rate!==rr){audioSettings.rate=rr;saveAudioSettings();setSeg('seg-rate',rr);}}
   curDraftOrder=curShuffle?curWords.map(w=>VOCAB[chap].indexOf(w)):null;
   dictActiveMs=resume?(resume.ms||0):0;dictLastAct=Date.now();draftTouched=false;unsavedEdits=false;lastDraftAt=resume?(resume.at||0):0;
   if(resume&&Array.isArray(resume.missed))resume.missed.forEach(k=>sessionMissed.add(k));
@@ -7001,7 +7024,7 @@ function buildRows(){
       <button class="row-play" id="play-${i}" onclick="playRow(${i})" title="Play this word (F2)">🔊</button>
       <div class="row-num">${i+1}</div>
       <input class="row-input" id="inp-${i}" data-idx="${i}"
-        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="">
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="">
       <div class="row-answer" id="ans-${i}"></div>
       <div class="row-icon" id="ico-${i}"></div>
       <div class="row-tags" id="rtags-${i}"></div>
@@ -7032,7 +7055,8 @@ function buildRows(){
       }
     });
     inp.addEventListener('input',()=>{
-      noteActivity();draftTouched=true;unsavedEdits=true;scheduleDraftSave();
+      noteActivity();draftTouched=true;unsavedEdits=true;
+      if(!stripTimer)stripTimer=setTimeout(()=>{stripTimer=null;updateStrip(activeInputIndex);},300);
       const inp2=document.getElementById('inp-'+i);
       if(inp2.classList.contains('ok')||inp2.classList.contains('err')||inp2.classList.contains('skip')){
         inp2.className='row-input';
@@ -7512,6 +7536,7 @@ function closeModal(){
 const AUD_KEY='wl3_audio';
 const AURL_KEY='wl3_audio_urls';
 let audioSettings=Object.assign({auto:false,rate:1,rep:1,gap:2,voice:'tts'},getLS(AUD_KEY));
+if(+audioSettings.rate===1.25)audioSettings.rate=1.2;   // 旧的"快速 1.25×"改成 1.2×
 let audioUrls=getLS(AURL_KEY);
 let voices=[],voicesLoaded=false,badVoices=new Set();
 let blockTimer=null,blockRunning=false,speakingRow=-1,audioEl=null,speakSeq=0;
@@ -8147,6 +8172,26 @@ function getRounds(){
 }
 function saveRounds(r){setLS(ROUNDS_KEY,r);markSyncDirty();}
 function curRound(){const l=getRounds().list;return l[l.length-1].id;}
+const RATES=[0.75,1,1.2,1.4,1.6];
+// 每轮计划速度：自己设过就用设的；第 1 轮默认 1×（或本轮用得最多的速度），之后每轮 +0.2，最高 1.6×
+function roundRate(id){
+  const list=getRounds().list,x=list.find(y=>y.id===id);
+  if(x&&x.rate)return +x.rate;
+  if(id<=1){
+    const st=roundStats(1),ks=Object.keys(st.rates);
+    if(ks.length)return +ks.sort((a,b)=>st.rates[b]-st.rates[a])[0];
+    return 1;
+  }
+  return Math.min(1.6,Math.round((roundRate(id-1)+0.2)*10)/10);
+}
+function setRoundRate(id,v){
+  const r=getRounds(),x=r.list.find(y=>y.id===id);
+  if(!x)return;
+  x.rate=+v;x.rateAt=Date.now();
+  saveRounds(r);
+  if(id===curRound()){audioSettings.rate=+v;saveAudioSettings();setSeg('seg-rate',audioSettings.rate);}
+  renderRoundBar();
+}
 function sessRound(s){return s.round||1;}
 function wbRounds(e){return Array.isArray(e.rounds)&&e.rounds.length?e.rounds:[1];}
 function viewRound(){
@@ -8162,10 +8207,7 @@ function setViewRound(v){
 }
 
 function rateShort(r){return r?(+r)+'×':'—';}
-function rateLabel(r){
-  r=+r;
-  return r===0.75?'Slow 0.75×':r===1?'Normal 1×':r===1.25?'Fast 1.25×':r+'×';
-}
+function rateLabel(r){return (+r)+'×';}
 
 function roundStats(id){
   const h=getHist(),chaps=Object.keys(VOCAB);
@@ -8195,12 +8237,17 @@ function renderRoundBar(){
     const x=r.list.find(y=>y.id===v),st=roundStats(v),ws=roundWords(v);
     const keys=Object.keys(st.rates).sort((a,b)=>a-b);
     const sp=keys.map(k=>rateLabel(k)+(keys.length>1?` (${st.rates[k]})`:'')).join(', ')||'—';
+    const rr=roundRate(v);
+    const spHtml=v===cur
+      ?`<label class="rb-speed" title="Speed for this round's chapter dictations${keys.length?' · used so far: '+sp:''}">Speed <select onchange="setRoundRate(${v},this.value)">${
+          [...new Set([...RATES,rr])].sort((a,b)=>a-b).map(x=>`<option value="${x}"${x===rr?' selected':''}>${x}×</option>`).join('')}</select></label>`
+      :`<span>Speed <b>${sp}</b></span>`;
     h+=`<div class="rb-sum">
       <div class="rb-bar" title="${ws.done.toLocaleString('en-US')} of ${ws.total.toLocaleString('en-US')} words"><div style="width:${ws.done/ws.total*100}%"></div></div>
       <span><b>${ws.done.toLocaleString('en-US')}/${ws.total.toLocaleString('en-US')}</b> words · <b>${st.done}/${st.total}</b> sections${v===cur?'':' · ended'}</span>
       ${v===cur&&ws.done<ws.total?`<span title="Estimated from your own pace">~${fmtMins((ws.total-ws.done)*secPerWord())} to go</span>`:''}
       <span>Avg <b>${st.avg===null?'—':st.avg+'%'}</b></span>
-      <span>Speed <b>${sp}</b></span>
+      ${spHtml}
       <span>Since ${fmtDate(new Date(x.start))}</span>
       <button class="rb-note" onclick="editRoundNote(${v})" title="Edit note">✎ ${x.note?escHtml(x.note):'Add note'}</button>
     </div>`;
@@ -8210,9 +8257,11 @@ function renderRoundBar(){
 
 function startNewRound(){
   const cur=curRound(),st=roundStats(cur),next=cur+1;
-  if(!confirm(`Start Round ${next}?\n\nNew dictations will count toward Round ${next}. Round ${cur} stays as it is (${st.done}/${st.total} sections done).`))return;
+  const rate=Math.min(1.6,Math.round((roundRate(cur)+0.2)*10)/10);
+  if(!confirm(`Start Round ${next} at ${rate}×?\n\nNew dictations will count toward Round ${next}. Round ${cur} stays as it is (${st.done}/${st.total} sections done).`+
+    (reviewAfterRound()?`\n\nRound ${cur}'s mistakes will open for review.`:'')+`\n\nYou can change the speed in the round bar.`))return;
   const r=getRounds();
-  r.list.push({id:next,start:new Date().toISOString(),note:'',noteAt:0});
+  r.list.push({id:next,start:new Date().toISOString(),note:'',noteAt:0,rate,rateAt:Date.now()});
   saveRounds(r);
   setViewRound(next);
 }
@@ -8235,10 +8284,16 @@ function mergeRounds(a,b){
     if(!y){map.set(x.id,Object.assign({note:'',noteAt:0},x));return;}
     const start=(x.start&&(!y.start||x.start<y.start))?x.start:y.start;
     const n=(x.noteAt||0)>(y.noteAt||0)?x:y;
-    map.set(x.id,{id:x.id,start,note:n.note||'',noteAt:n.noteAt||0});
+    const rt=(x.rateAt||0)>(y.rateAt||0)?x:y;
+    const o={id:x.id,start,note:n.note||'',noteAt:n.noteAt||0};
+    if(rt.rate){o.rate=rt.rate;o.rateAt=rt.rateAt||0;}
+    map.set(x.id,o);
   });
   const list=[...map.values()].sort((p,q)=>p.id-q.id);
-  return list.length?{list}:null;
+  if(!list.length)return null;
+  const oa=a&&a.opt,ob=b&&b.opt;
+  const opt=!oa?ob:!ob?oa:((ob.at||0)>(oa.at||0)?ob:oa);
+  return opt?{list,opt}:{list};
 }
 
 // ── TAGS（错因标签，可多选）──
@@ -8317,11 +8372,24 @@ function isMastered(e){return !!(e.srs&&e.srs.mast);}
 function isDue(e,today){const s=srsOf(e);return !s.mast&&(!s.due||s.due<=today)&&s.day!==today;}
 function doneToday(wb,today){return Object.values(wb).filter(e=>e.srs&&e.srs.day===today).length;}
 
+function reviewAfterRound(){const o=getRounds().opt;return !o||o.rvAfterRound!==false;}
+function setReviewAfterRound(v){
+  const r=getRounds();r.opt={rvAfterRound:!!v,at:Date.now()};saveRounds(r);
+  renderReview();
+}
+// 轮次已结束 = 32 节都做完，或者已经开始了下一轮
+function closedRounds(){
+  const cur=curRound(),set=new Set();
+  getRounds().list.forEach(x=>{if(x.id<cur||roundStats(x.id).done===Object.keys(VOCAB).length)set.add(x.id);});
+  return set;
+}
+function reviewOpen(e,closed){return !reviewAfterRound()||wbRounds(e).some(r=>closed.has(r));}
 function reviewQueue(){
   const wb=getWb(),today=dayStr();
   const done=doneToday(wb,today);
   const left=Math.max(0,DAILY_LIMIT-done);
-  const all=Object.values(wb).filter(e=>isDue(e,today));
+  const closed=closedRounds();
+  const all=Object.values(wb).filter(e=>isDue(e,today)&&reviewOpen(e,closed));
   const due=all.filter(e=>matchTags(e,tagFilters.rv));
   due.sort((a,b)=>(srsOf(a).due||'').localeCompare(srsOf(b).due||'')||(b.n||0)-(a.n||0));
   return {list:due.slice(0,left),due:due.length,allDue:all.length,left,done};
@@ -8365,7 +8433,8 @@ function updateReviewBadge(){
   if(!b)return;
   const wb=getWb(),today=dayStr();
   const left=Math.max(0,DAILY_LIMIT-doneToday(wb,today));
-  const n=Math.min(left,Object.values(wb).filter(e=>isDue(e,today)).length);
+  const closed=closedRounds();
+  const n=Math.min(left,Object.values(wb).filter(e=>isDue(e,today)&&reviewOpen(e,closed)).length);
   b.textContent=n?String(n):'';
   b.style.display=n?'':'none';
 }
@@ -8378,10 +8447,16 @@ function renderReview(){
   const mastered=items.length-active;
   const cur=curRound();
   const masteredCur=items.filter(e=>srsOf(e).mast===cur).length;
+  const closed=closedRounds(),waiting=items.filter(e=>!isMastered(e)&&!reviewOpen(e,closed)).length;
+  const after=reviewAfterRound(),rs=roundStats(cur);
+  qs('#rv-mode').innerHTML=`Start reviewing a mistake:
+    <button class="sort-btn${after?' on':''}" onclick="setReviewAfterRound(true)" title="Do a full round first; that round's mistakes open for review when you finish all ${rs.total} sections or start the next round">after the round is done</button>
+    <button class="sort-btn${after?'':' on'}" onclick="setReviewAfterRound(false)" title="Every missed word comes back the next day">the next day</button>`;
   qs('#rv-summary').innerHTML=`
     <div class="stat-box"><div class="stat-box-val">${q.list.length}</div><div class="stat-box-lbl">To review now</div></div>
     <div class="stat-box"><div class="stat-box-val" style="color:var(--purple)">${q.done} / ${DAILY_LIMIT}</div><div class="stat-box-lbl">Done today</div></div>
     <div class="stat-box"><div class="stat-box-val y">${active}</div><div class="stat-box-lbl">Still learning</div></div>
+    ${waiting?`<div class="stat-box"><div class="stat-box-val" style="color:var(--dim)">${waiting}</div><div class="stat-box-lbl">Waiting for R${cur} to finish</div></div>`:''}
     <div class="stat-box"><div class="stat-box-val g">${masteredCur}</div><div class="stat-box-lbl">Mastered in R${cur}</div></div>
     <div class="stat-box"><div class="stat-box-val g">${mastered}</div><div class="stat-box-lbl">Mastered (all)</div></div>`;
   qs('#rv-tags').innerHTML=tagFilterHtml('rv');
@@ -8389,7 +8464,8 @@ function renderReview(){
   btn.disabled=!q.list.length;
   btn.textContent=q.list.length?`Start review (${q.list.length}) →`:'Nothing to review';
   let msg='';
-  if(!q.left)msg=`You've reached today's limit of ${DAILY_LIMIT}. 🎉 See you tomorrow.`;
+  if(after&&waiting&&!q.list.length)msg=`${waiting} mistake${waiting===1?' is':'s are'} waiting for Round ${cur} to finish (${rs.done}/${rs.total} sections) — or start Round ${cur+1} to open them.`;
+  else if(!q.left)msg=`You've reached today's limit of ${DAILY_LIMIT}. 🎉 See you tomorrow.`;
   else if(!q.list.length&&q.allDue)msg='No due words match these tags.';
   else if(!q.list.length)msg='All caught up for today. 🎉';
   else if(q.due>q.list.length)msg=`${q.due-q.list.length} more are due but over today's limit — they'll come up tomorrow.`;
@@ -8952,7 +9028,9 @@ function markSyncDirty(){
 async function connectSync(tokenArg){
   const inp=document.getElementById('sync-token');
   const msg=document.getElementById('sync-connect-msg');
-  const token=(typeof tokenArg==='string'?tokenArg:(inp.value||'')).trim();
+  let token=(typeof tokenArg==='string'?tokenArg:(inp.value||'')).trim();
+  const lm=token.match(/[#&]sync=([^&\s]+)/);   // 粘贴的是整条同步链接（比如手机主屏 App 里）
+  if(lm){try{token=decodeURIComponent(lm[1]).trim();}catch(e){}}
   const say=(t,cls)=>{msg.className='sync-msg'+(cls?' '+cls:'');msg.textContent=t;};
   if(!token){say('Paste your token first','err');return;}
   say('Checking token…');
@@ -9031,6 +9109,7 @@ function initSync(){
 // ── 进度保存（草稿）与用时预估 ──
 // 章节听写中途离开会自动保存答案；打开章节可继续。草稿也会同步到其他设备（按保存时间取最新）。
 const DRAFT_KEY='wl3_drafts';
+let stripTimer=null;
 let curDraftKey=null,curDraftOrder=null,draftTimer=null,draftTouched=false,unsavedEdits=false,lastDraftAt=0,dictActiveMs=0,dictLastAct=0;
 function leaveDict(){if(document.getElementById('sc-dict').classList.contains('on'))flushDraft(true);}
 function getDrafts(){return getLS(DRAFT_KEY);}
@@ -9141,6 +9220,11 @@ document.addEventListener('visibilitychange',()=>{
   else dictLastAct=Date.now();
 });
 window.addEventListener('pagehide',()=>{if(document.getElementById('sc-dict').classList.contains('on'))flushDraft(true);});
+
+// 离线：注册 Service Worker（GitHub Pages 上生效；本地直接打开文件时跳过）
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 
 // ── INIT ──
 initAudioSettingsUI();

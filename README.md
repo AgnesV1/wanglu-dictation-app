@@ -16,7 +16,8 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 - 📚 **32 sections, 5,873 words** (Chapters 3, 4, 5 and 11 of the corpus); word meanings are in Chinese
 - 🔄 **Rounds**: one round = every section dictated once. The round bar at the top shows words and sections done, time to go, average, the speeds you used, and a note; filter the home page and mistake list by round
 - 🏷️ **Mistake tags** (one per word): ❓ Unknown / ✏️ Spell / 👂 Voice / 🔚 Form — tag right after **Check** with keys 1–4, then filter and practise by tag
-- 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day
+- 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day — by default it starts once you've finished a round
+- 📱 **Phone & offline**: add it to your home screen and it works without signal (subway); syncs when you're back online
 - 🔊 **Built-in audio**: click the speaker on any row, press **F2**, or turn on Auto
 - ✍️ **Fluent dictation**: all words listed at once — type and press Enter to move on
 - 💾 **Saved progress**: leave a chapter half-way (Back, switch tab, close the page) and your answers are kept — open the chapter and click **Resume**. Saved progress syncs, so you can start at the office and finish at home
@@ -42,7 +43,7 @@ While the dictation screen is open, the app keeps the audio output awake with an
 
 ## Rounds, tags and review
 
-**Rounds.** Everything you dictate counts toward the current (latest) round. Click **+ Round N** in the round bar when you want to start the next pass; earlier rounds stay as they are. Each dictation records the speed, repeats and gap you used. Pick a round in the bar (or **All**) to filter the home page and the mistake list.
+**Rounds.** Everything you dictate counts toward the current (latest) round. Click **+ Round N** in the round bar when you want to start the next pass; earlier rounds stay as they are. Each round has a speed — Round 1 at 1×, then each new round suggests 0.2× faster (1.2×, 1.4×, 1.6×) — and chapter dictations use it automatically; change it with the **Speed** menu in the round bar. Each dictation records the speed, repeats and gap you actually used. Pick a round in the bar (or **All**) to filter the home page and the mistake list.
 
 **Tags.** One reason per word:
 
@@ -58,7 +59,7 @@ Click **Check** and the cursor jumps to the first mistake. Press a number to tag
 
 **Mistake list.** Sections start collapsed — click one to open it. `missed 7×` is how many times you've missed that word in total (all dictations and reviews). Filter by status (Learning / Mastered / All) and tag ("Other" = no tag), then click **Practice these**.
 
-**Today's review.** Every missed word goes into a spaced-repetition queue:
+**Today's review.** By default a round is for getting through everything first: mistakes wait until you've finished that round (all 32 sections) or started the next one, then they open for review. Choose **the next day** on the review page to review right away instead. Once open, every missed word goes through this schedule:
 
 | Event | Next review |
 |---|---|
@@ -73,6 +74,19 @@ Click **Check** and the cursor jumps to the first mistake. Press a number to tag
 - A mastered word that you miss again in a later dictation comes back into review
 
 ---
+
+## Phone and offline
+
+Open the app on your phone and add it to the home screen:
+
+- **iPhone (Safari)**: Share → **Add to Home Screen**
+- **Android (Chrome)**: ⋮ menu → **Add to Home screen** / **Install app**
+
+It then opens like an app and works with no signal: dictation, checking, tags, review and saved progress all run on the phone. Changes upload by themselves the next time you're online.
+
+- Use the **Synthesized** voice offline (Settings ⚙). *Dictionary* audio needs the internet. On Android, make sure the English voice is downloaded (Settings → Text-to-speech) so it doesn't need a connection.
+- On iPhone the home-screen app has its own storage, separate from Safari: open **Sync / Data** in it once and paste your sync link (the whole link works) to connect.
+- The first time, open the app once while online so it can save itself for offline use.
 
 ## Cross-device sync
 
@@ -107,6 +121,12 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.11
+- Review timing: mistakes wait until the round is finished (or the next round starts) by default; "the next day" option keeps the old behaviour
+- Speeds 0.75× / 1× / 1.2× / 1.4× / 1.6×; each round has a planned speed (R1 1×, then +0.2× per round) used for chapter dictations
+- Installable on phones and works offline (home-screen app, offline cache); phone layout tweaks
+- The sync box accepts a whole sync link, not just the token
 
 ### v1.10
 - Save and resume a chapter dictation (normal or shuffled); saved progress syncs between devices; **Start over** discards it
