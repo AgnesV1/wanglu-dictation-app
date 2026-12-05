@@ -325,6 +325,67 @@ body.no-roundbar .roundbar{display:none;}
   .dict-footer .btn-sm{padding:5px 9px;font-size:12px;}
   .align-actions{gap:4px;}
   .row-tags{grid-column:3/-1;grid-row:2;padding-bottom:4px;}
+
+  /* ── 手机排版：少折行、按钮够大、信息一行看完 ── */
+  .topbar{height:46px;gap:0;padding:0 4px;}
+  .topbar-sep{display:none;}
+  .tab{flex:1;text-align:center;padding:7px 2px;font-size:13px;}
+  .tab-badge{margin-left:3px;}
+  .roundbar{padding:6px 12px;row-gap:6px;}
+  .rb-lbl,.rb-avg,.rb-since,.rb-note,.rb-secs{display:none;}
+  .rb-sum{flex-basis:100%;gap:10px;flex-wrap:nowrap;white-space:nowrap;}
+  .rb-bar{flex:1;width:auto;min-width:40px;}
+  .rb-speed select{font-size:13px;padding:2px 4px;}
+
+  .home-wrap,.stats-wrap,.wb-wrap,.res-wrap{padding:14px 12px 28px;}
+  .home-hero{margin-bottom:10px;}
+  .home-hero h1{font-size:16px;}
+  .home-hero p{display:none;}
+  .group-label{margin-top:14px;}
+  /* 章节：一行一个，名字 + 词数时间 + 状态 */
+  .grid{grid-template-columns:1fr;gap:6px;}
+  .card{padding:10px 12px;min-height:0;}
+  .card:hover{transform:none;}
+  .card-chart{display:none;}
+  .card-name{font-size:15px;}
+  .card-cnt{font-size:12px;margin-top:2px;padding-right:56px;}
+  .badge{top:50%;transform:translateY(-50%);right:12px;font-size:11px;}
+
+  /* 章节页：标题在上，按钮整行 */
+  .stats-header{flex-direction:column;align-items:stretch!important;gap:10px!important;margin-bottom:14px;}
+  .stats-header>div:last-child{width:100%;flex-wrap:wrap;}
+  .stats-header>div:last-child .btn{flex:1;padding:11px 8px;font-size:14px;}
+  .st-restart{flex-basis:100%;order:3;padding:4px;}
+  .stats-title{font-size:17px;}
+  .stats-summary{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px;}
+  .stat-box{padding:9px 10px;}
+  .stat-box-val{font-size:19px;}
+  .stat-box-lbl{font-size:10px;}
+  .history-table{font-size:11px;}
+  .history-table th,.history-table td{padding:6px 4px;}
+
+  /* 听写：答案列按需变宽，输入框不再被挤窄 */
+  .dict-scroll{padding:8px 10px;}
+  .row{grid-template-columns:26px 20px minmax(0,1fr) 0 auto 18px;column-gap:5px;padding:2px 0;}
+  .row-input{min-width:0;width:100%;}
+  .row-answer{max-width:42vw;min-width:0;}
+  .row-num{font-size:10px;}
+  .tagc:not(.tf){padding:4px 10px;font-size:15px;}
+  .tags{gap:6px;}
+
+  /* 结果页 */
+  .res-top{margin-bottom:14px;}
+  .res-pct{font-size:52px;}
+  .res-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px;}
+  .res-actions .btn{padding:10px 4px;font-size:13px;}
+  .res-actions .btn-primary{grid-column:1/-1;}
+  .res-hint{font-size:11px;text-align:left;margin:-4px 0 10px;}
+
+  /* 复习 / 错词本 */
+  .wb-top{gap:8px;}
+  .wb-title{flex-basis:100%;}
+  .rv-mode{margin:-4px 0 12px;}
+  .wb-filters{gap:5px;}
 }
 .sync-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px;}
 .sync-card-title{font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:8px;letter-spacing:1px;}
@@ -441,7 +502,7 @@ body.no-roundbar .roundbar{display:none;}
             <span class="sync-msg" id="sync-msg"></span>
           </div>
           <div class="sync-row" style="margin-top:6px;"><span class="sync-msg" id="sync-link-msg"></span></div>
-          <div class="sync-text" style="font-size:11px;margin-top:10px;">Uploads automatically after each dictation; pulls when you open or return to the page. Records from all devices are merged, never overwritten.<br>The sync link contains your token — fine to keep in your email, just don't post it publicly.</div>
+          <div class="sync-text" style="font-size:11px;margin-top:10px;">Uploads automatically 2 minutes after your last change and when you leave the page; pulls when you open the app or come back after 5+ minutes. Tap <b>Sync now</b> any time. Records from all devices are merged, never overwritten.<br>The sync link contains your token — fine to keep in your email, just don't post it publicly.</div>
         </div>
 
         <!-- backup -->
@@ -8244,11 +8305,11 @@ function renderRoundBar(){
       :`<span>Speed <b>${sp}</b></span>`;
     h+=`<div class="rb-sum">
       <div class="rb-bar" title="${ws.done.toLocaleString('en-US')} of ${ws.total.toLocaleString('en-US')} words"><div style="width:${ws.done/ws.total*100}%"></div></div>
-      <span><b>${ws.done.toLocaleString('en-US')}/${ws.total.toLocaleString('en-US')}</b> words · <b>${st.done}/${st.total}</b> sections${v===cur?'':' · ended'}</span>
-      ${v===cur&&ws.done<ws.total?`<span title="Estimated from your own pace">~${fmtMins((ws.total-ws.done)*secPerWord())} to go</span>`:''}
-      <span>Avg <b>${st.avg===null?'—':st.avg+'%'}</b></span>
+      <span><b>${ws.done.toLocaleString('en-US')}/${ws.total.toLocaleString('en-US')}</b> words<span class="rb-secs"> · <b>${st.done}/${st.total}</b> sections</span>${v===cur?'':' · ended'}</span>
+      ${v===cur&&ws.done<ws.total?`<span class="rb-togo" title="Estimated from your own pace">~${fmtMins((ws.total-ws.done)*secPerWord())} to go</span>`:''}
+      <span class="rb-avg">Avg <b>${st.avg===null?'—':st.avg+'%'}</b></span>
       ${spHtml}
-      <span>Since ${fmtDate(new Date(x.start))}</span>
+      <span class="rb-since">Since ${fmtDate(new Date(x.start))}</span>
       <button class="rb-note" onclick="editRoundNote(${v})" title="Edit note">✎ ${x.note?escHtml(x.note):'Add note'}</button>
     </div>`;
   }
@@ -8993,6 +9054,7 @@ function syncNow(opts){
     return Promise.resolve(false);
   }
   setSyncState('busy');
+  lastSyncAttempt=Date.now();
   syncRunning=(async()=>{
     try{
       const changed=await syncOnce();
@@ -9017,7 +9079,9 @@ function scheduleSync(ms){
   syncTimer=setTimeout(()=>{syncTimer=null;syncNow();},Math.min(Math.max(ms,0),2147483000));
 }
 
-const SYNC_DEBOUNCE=15000;   // 改动后等 15 秒再上传；切走页面时会立刻上传
+// 同步节奏（不用太频繁）：改动后 2 分钟没新改动才上传；切走 / 关闭页面时上传（离上次同步至少隔 1 分钟）；
+// 回到页面时超过 5 分钟没同步才拉取
+let SYNC_DEBOUNCE=120000,SYNC_MIN_GAP=60000,SYNC_PULL_AFTER=300000,lastSyncAttempt=0;
 function markSyncDirty(){
   const c=syncCfg();
   if(!c.token)return;
@@ -9096,14 +9160,15 @@ function initSync(){
   document.addEventListener('visibilitychange',()=>{
     if(!syncCfg().token)return;
     const cfg=syncCfg();
+    const gap=Date.now()-lastSyncAttempt;
     if(document.visibilityState==='visible'){
-      if(Date.now()-(cfg.lastSync||0)>30000)syncNow();
+      if(Date.now()-(cfg.lastSync||0)>SYNC_PULL_AFTER&&gap>SYNC_MIN_GAP)syncNow();
     }else if(cfg.dirty){
-      syncNow();
+      if(gap>SYNC_MIN_GAP)syncNow();else scheduleSync(SYNC_MIN_GAP-gap);
     }
   });
-  window.addEventListener('online',()=>{if(syncCfg().dirty)syncNow();});
-  window.addEventListener('pagehide',()=>{if(syncCfg().dirty&&!syncRunning)syncNow();});
+  window.addEventListener('online',()=>{if(syncCfg().dirty)scheduleSync(5000);});
+  window.addEventListener('pagehide',()=>{if(syncCfg().dirty&&!syncRunning&&Date.now()-lastSyncAttempt>SYNC_MIN_GAP)syncNow();});
 }
 
 // ── 进度保存（草稿）与用时预估 ──

@@ -97,7 +97,7 @@ It then opens like an app and works with no signal: dictation, checking, tags, r
 
 How it works:
 
-- Uploads about 15 seconds after your last change (so a burst of tagging is one upload), and right away when you leave the page; pulls when you open or return to the page; or click **Sync now**
+- Uploads 2 minutes after your last change (so a whole practice session is a few uploads, not dozens) and when you leave the page; pulls when you open the app or come back after 5+ minutes; or tap **Sync now** any time
 - If GitHub rate-limits the account, sync pauses until the time GitHub gives (shown on the badge and in **Sync / Data**) and then resumes by itself — your practice stays saved on the device meanwhile. The Sync panel shows how many GitHub requests this device made in the last hour
 - Merging: history is a union by timestamp; mistake counts are tracked per device and summed, so practising offline on several devices never loses or double-counts anything
 - The token is stored only in each device's browser. The cloud file is `wanglu-dictation-sync.json` in a secret Gist — view or delete it at gist.github.com
@@ -121,6 +121,10 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.12
+- Phone layout: one chapter per row, compact round bar, full-width buttons, wider answer boxes, bigger tag buttons, smaller stat boxes
+- Calmer sync: uploads 2 minutes after the last change (was 15 s), at most once a minute when leaving the page, pulls on return only after 5+ minutes
 
 ### v1.11
 - Review timing: mistakes wait until the round is finished (or the next round starts) by default; "the next day" option keeps the old behaviour
