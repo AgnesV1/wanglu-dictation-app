@@ -122,6 +122,11 @@ Recommended browsers: Chrome / Edge / Safari.
 
 ## Changelog
 
+### v1.13
+- Phone feels like an app: tab bar at the bottom with icons, fixed frame (only the content scrolls — no more bouncing or jumping top bar), fits around the notch and home indicator
+- No accidental zoom: pinch / double-tap zoom off, all inputs 16px so iPhone doesn't zoom in when you tap them; the frame resizes with the keyboard
+- Chapters shown as a grouped list; section titles in plain sentence case; tap feedback on buttons; sync problems show as a dot on the Sync tab
+
 ### v1.12
 - Phone layout: one chapter per row, compact round bar, full-width buttons, wider answer boxes, bigger tag buttons, smaller stat boxes
 - Calmer sync: uploads 2 minutes after the last change (was 15 s), at most once a minute when leaving the page, pulls on return only after 5+ minutes
