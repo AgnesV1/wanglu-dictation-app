@@ -9586,7 +9586,8 @@ function classifyMiss(word,typed){
 function markDiff(a,b){
   const dm=diffMid(a,b);
   const one=(s,len)=>escHtml(s.slice(0,dm.p))+(len?'<mark>'+escHtml(s.slice(dm.p,s.length-dm.q))+'</mark>':'<mark>&nbsp;</mark>')+escHtml(s.slice(s.length-dm.q));
-  return {c:one(a,dm.exp.length),t:one(b,dm.got.length)};
+  // 正确答案那边只标出你漏掉/写错的字母；多写的字母只在你写的那边标出来
+  return {c:dm.exp.length?one(a,1):escHtml(a),t:one(b,dm.got.length)};
 }
 
 function analyzeMisses(){
