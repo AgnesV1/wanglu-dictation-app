@@ -139,7 +139,7 @@ canvas{display:block;}
 .rail-fill{height:2px;background:var(--accent);transition:width .2s;}
 
 .dict-scroll{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:0;}
-.row{display:grid;grid-template-columns:26px 32px 1fr auto 120px 28px;gap:6px;align-items:center;
+.row{display:grid;grid-template-columns:26px 32px 1fr auto 170px 28px;gap:6px;align-items:center;
   padding:4px 0;border-bottom:1px solid transparent;transition:background .1s;}
 .row.active-row{background:rgba(68,147,248,.05);border-radius:6px;}
 .row.speaking{background:rgba(188,140,255,.08);border-radius:6px;}
@@ -156,8 +156,9 @@ canvas{display:block;}
 .row-input.ok{color:var(--gb);}
 .row-input.err{color:var(--rb);}
 .row-input.skip{color:var(--dim);font-style:italic;}
-.row-answer{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.row-answer{font-family:var(--mono);font-size:12px;line-height:1.3;color:var(--dim);white-space:normal;overflow-wrap:anywhere;}
 .row-answer.reveal-err{color:var(--rb);}
+.row-answer.us-hint{color:var(--dim);font-size:11px;}
 .row-icon{font-size:13px;text-align:center;user-select:none;width:24px;}
 
 .dict-footer{border-top:1px solid var(--border);padding:12px 20px;
@@ -192,8 +193,8 @@ canvas{display:block;}
   text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
 .wrong-row{display:grid;grid-template-columns:140px 140px 1fr auto 24px;align-items:center;gap:10px;padding:9px 12px;
   background:var(--panel);border:1px solid var(--border);border-radius:6px;margin-bottom:6px;font-size:12px;}
-.wr-correct{font-family:var(--mono);color:var(--rb);font-weight:700;}
-.wr-typed{font-family:var(--mono);color:var(--dim);text-decoration:line-through;}
+.wr-correct{font-family:var(--mono);color:var(--rb);font-weight:700;overflow-wrap:anywhere;}
+.wr-typed{font-family:var(--mono);color:var(--dim);text-decoration:line-through;overflow-wrap:anywhere;}
 .wr-mean{color:var(--dim);}
 .wr-icon{font-family:var(--mono);text-align:center;font-weight:700;}
 .wr-icon.ok{color:var(--gb);}
@@ -6695,18 +6696,82 @@ const VOCAB = {
 };
 
 // ── HELPERS ──
-const VARIANTS=[['organise','organize'],['organisation','organization'],['colour','color'],
-['licence','license'],['practise','practice'],['defence','defense'],['offence','offense'],
-['labour','labor'],['behaviour','behavior'],['favourite','favorite'],['neighbour','neighbor'],
-['honour','honor'],['recognise','recognize'],['specialise','specialize'],['analyse','analyze'],
-['travelled','traveled'],['travelling','traveling'],['catalogue','catalog'],['programme','program']];
-
+// 英式 → 美式拼写。雅思两种都算对（同一份答卷里最好统一），这里统一显示美式，输入英式也判对。
+const US_SPELL=(()=>{
+  const m={};
+  const add=(uk,us)=>{m[uk]=us;};
+  // 不规则的单词
+  [['acknowledgement','acknowledgment'],['aeroplane','airplane'],['aluminium','aluminum'],['ageing','aging'],
+   ['catalogue','catalog'],['catalogues','catalogs'],['cheque','check'],['cheques','checks'],['chequebook','checkbook'],
+   ['cosy','cozy'],['defence','defense'],['offence','offense'],['pretence','pretense'],
+   ['enrol','enroll'],['enrols','enrolls'],['enrolment','enrollment'],['enrolments','enrollments'],
+   ['fulfil','fulfill'],['fulfilment','fulfillment'],['instalment','installment'],['skilful','skillful'],['wilful','willful'],
+   ['grey','gray'],['jewellery','jewelry'],['judgement','judgment'],['licence','license'],['licences','licenses'],
+   ['manoeuvre','maneuver'],['manoeuvres','maneuvers'],['mould','mold'],['mouldy','moldy'],['moustache','mustache'],
+   ['plough','plow'],['practise','practice'],['practised','practiced'],['practising','practicing'],
+   ['programme','program'],['programmes','programs'],['pyjamas','pajamas'],['sceptical','skeptical'],
+   ['storey','story'],['storeys','stories'],['tyre','tire'],['tyres','tires'],['sulphur','sulfur'],
+   ['mediaeval','medieval'],['paediatric','pediatric'],['encyclopaedia','encyclopedia'],['anaemia','anemia'],
+   ['haemoglobin','hemoglobin'],['leukaemia','leukemia'],['oesophagus','esophagus'],['foetus','fetus'],['oestrogen','estrogen'],
+  ].forEach(([a,b])=>add(a,b));
+  // -our → -or
+  ['behaviour','colour','favour','flavour','harbour','honour','humour','labour','neighbour','odour','rumour','vapour','vigour','saviour','endeavour','armour','parlour','splendour','tumour']
+    .forEach(w=>{const u=w.replace(/our$/,'or');
+      ['','s','ed','ing','ful','ite','ites','able','hood','hoods','ly','less','er','ers'].forEach(x=>add(w+x,u+x));});
+  add('favourite','favorite');add('favourites','favorites');add('neighbouring','neighboring');add('colourful','colorful');add('humourous','humorous');
+  // -tre → -ter
+  ['centre','theatre','metre','litre','fibre','calibre','lustre','meagre','sombre','spectre','kilometre','centimetre','millimetre']
+    .forEach(w=>{const u=w.replace(/tre$/,'ter');add(w,u);add(w+'s',u+'s');});
+  // -ise / -isation → -ize / -ization
+  ['organis','realis','recognis','apologis','criticis','emphasis','memoris','summaris','prioritis','minimis','maximis',
+   'categoris','customis','standardis','sterilis','specialis','socialis','synthesis','fertilis','tranquilis','modernis',
+   'urbanis','globalis','civilis','privatis','computeris','familiaris','finalis','hospitalis','immunis','industrialis',
+   'legalis','localis','mobilis','normalis','optimis','personalis','popularis','prioritis','publicis','revolutionis',
+   'stabilis','subsidis','symbolis','sympathis','utilis','visualis','authoris','capitalis','centralis','characteris',
+   'colonis','commercialis','democratis','digitis','energis','harmonis','idealis','itemis','jeopardis','legitimis',
+   'marginalis','maximis','moisturis','monopolis','motoris','neutralis','penalis','polaris','pressuris','rationalis',
+   'regularis','scrutinis','sensitis','terroris','theoris','trivialis','vandalis','vaporis','westernis','agonis','apologis','fantasis','harmonis','italicis','patronis']
+    .forEach(st=>{const u=st.replace(/is$/,'iz');
+      ['e','ed','es','ing','er','ers','ation','ations'].forEach(x=>add(st+x,u+x));});
+  add('appetising','appetizing');add('appetiser','appetizer');add('appetisers','appetizers');
+  // -yse → -yze
+  ['analys','paralys','catalys','breathalys','hydrolys','electrolys'].forEach(st=>{const u=st.replace(/ys$/,'yz');
+    ['e','ed','es','ing','er','ers'].forEach(x=>add(st+x,u+x));});
+  // 双写 l：travelled → traveled
+  ['travel','cancel','label','model','counsel','fuel','signal','level','marvel','channel','dial','total','equal','quarrel','tunnel','pedal','jewel','shovel','duel','refuel']
+    .forEach(w=>['ed','ing','er','ers'].forEach(x=>add(w+'l'+x,w+x)));
+  add('travellers','travelers');add('counsellor','counselor');add('counsellors','counselors');add('marvellous','marvelous');
+  return m;
+})();
+// 只用于判分的等价写法（显示时保留原样）
+const SPELL_ALIAS={archeology:'archaeology',archeological:'archaeological',archeologist:'archaeologist',archeologists:'archaeologists',
+  ax:'axe',dialog:'dialogue',dialogs:'dialogues',catalogue:'catalog',whilst:'while',amongst:'among'};
+function usTok(t){const l=t.toLowerCase();const r=US_SPELL[l];if(!r)return t;
+  return t===t.toUpperCase()&&t.length>1?r.toUpperCase():t[0]!==l[0]?r[0].toUpperCase()+r.slice(1):r;}
+// 显示用：英式改成美式；"a=b" 这种两种写法的只留不同的
+function usSpell(w){
+  if(!w)return w;
+  const parts=[...new Set(String(w).split('=').map(x=>x.replace(/[A-Za-z]+/g,usTok)))];
+  return parts.join(' / ');
+}
 function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ');}
+function canonAns(s){
+  return norm(s).replace(/[.]/g,'').replace(/\s*,\s*/g,',').replace(/\s*\(\s*/g,'(').replace(/\s*\)\s*/g,')')
+    .replace(/[’`]/g,"'").replace(/[a-z]+/g,t=>{const u=US_SPELL[t]||t;return SPELL_ALIAS[u]||u;});
+}
+// 一个词条可接受的写法：a=b 两种都行；RA(research assistant) 写 RA、全写或括号里的都行
+function ansForms(ans){
+  const out=new Set([canonAns(ans)]);
+  String(ans).split('=').forEach(f=>{
+    out.add(canonAns(f));
+    const m=f.match(/^(.*?)\((.*)\)\s*$/);
+    if(m){if(m[1].trim())out.add(canonAns(m[1]));if(m[2].trim())out.add(canonAns(m[2]));}
+  });
+  return out;
+}
 function isOk(inp,ans){
-  const a=norm(inp),b=norm(ans);
-  if(a===b)return true;
-  for(const[uk,us]of VARIANTS)if((a===uk&&b===us)||(a===us&&b===uk))return true;
-  return false;
+  if(!inp||!inp.trim())return false;
+  return ansForms(ans).has(canonAns(inp));
 }
 function qs(s){return document.querySelector(s);}
 function getLS(k){try{return JSON.parse(localStorage.getItem(k)||'{}');}catch(e){return{};}}
@@ -7274,16 +7339,18 @@ function checkAll(){
       inp.className='row-input skip';
       icoEl.textContent='·';
       if(reviewMode)return;   // 复习时留空 = 跳过，不揭晓答案、不算错
-      ansEl.textContent=w.w;ansEl.className='row-answer reveal-err';
+      ansEl.textContent=usSpell(w.w);ansEl.className='row-answer reveal-err';
       missWord(wb,w.w,w.p,w.m,curChap);
       misses.push(i);
     } else if(isOk(val,w.w)){
       inp.className='row-input ok';
-      ansEl.textContent='';ansEl.className='row-answer';
+      // 英式拼写也算对，旁边小字提示美式写法
+      const us=val.replace(/[A-Za-z]+/g,usTok);
+      ansEl.textContent=us!==val?'US: '+us:'';ansEl.className='row-answer us-hint';
       icoEl.textContent='✓';correct++;
     } else {
       inp.className='row-input err';
-      ansEl.textContent=w.w;ansEl.className='row-answer reveal-err';
+      ansEl.textContent=usSpell(w.w);ansEl.className='row-answer reveal-err';
       icoEl.textContent='✗';
       if(!reviewMode)missWord(wb,w.w,w.p,w.m,curChap);
       misses.push(i);
@@ -7413,7 +7480,7 @@ function renderResList(){
     wrong.forEach((w,i)=>{
       const e=wb[w.w.toLowerCase()];
       h+=`<div class="wrong-row" data-i="${i}" onclick="selectResRow(${i})">
-        <span class="wr-correct">${w.w}</span>
+        <span class="wr-correct">${usSpell(w.w)}</span>
         <span class="wr-typed">${w.typed||'(blank)'}</span>
         <span class="wr-mean">${w.m}</span>
         <span class="wr-icon err">✗</span>
@@ -7429,7 +7496,7 @@ function renderResList(){
     all.forEach(w=>{
       const ok=!!w.ok;
       h+=`<div class="wrong-row">
-        <span class="wr-correct ${ok?'ok':''}">${w.w}</span>
+        <span class="wr-correct ${ok?'ok':''}">${usSpell(w.w)}</span>
         <span class="wr-typed ${ok?'ok':''}">${w.typed||'(blank)'}</span>
         <span class="wr-mean">${w.m}</span>
         <span class="wr-icon ${ok?'ok':'err'}">${ok?'✓':'✗'}</span>
@@ -7504,7 +7571,7 @@ function renderWb(){
       html+='<div class="wb-gbody">';
       g.forEach(w=>{
         html+=`<div class="wb-item">
-          <span class="wb-word">${w.word}</span>
+          <span class="wb-word">${usSpell(w.word)}</span>
           <span class="wb-mean">${w.mean}</span>
           <span class="wb-cnt2" title="Missed ${w.n} time${w.n===1?'':'s'} in total (all dictations and reviews)">missed ${w.n}×</span>
           <span class="wb-date" title="Last missed">${wbDateDisp(w.d)}</span>
@@ -7601,7 +7668,7 @@ function renderModalList(mode){
   data.forEach(w=>{
     const isOkEntry=w.ok;
     html+=`<div class="modal-word-row ${isOkEntry?'right-entry':'wrong-entry'}">
-      <span class="mw-correct ${isOkEntry?'ok':'err'}">${w.w}</span>
+      <span class="mw-correct ${isOkEntry?'ok':'err'}">${usSpell(w.w)}</span>
       <span class="mw-typed ${isOkEntry?'ok':''}">${w.typed||'(blank)'}</span>
       <span class="mw-mean">${w.m}</span>
     </div>`;

@@ -17,6 +17,7 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 - 🔄 **Rounds**: one round = every section dictated once. The round bar at the top shows words and sections done, time to go, average, the speeds you used, and a note; filter the home page and mistake list by round
 - 🏷️ **Mistake tags** (one per word): ❓ Unknown / ✏️ Spell / 👂 Voice / 🔚 Form — tag right after **Check** with keys 1–4, then filter and practise by tag
 - 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day — by default it starts once you've finished a round
+- 🇺🇸 **American spelling**: answers are shown in US spelling (center, color, labor…); British spelling you type is still marked correct, with the US form shown next to it — IELTS accepts both
 - 📱 **Phone & offline**: add it to your home screen and it works without signal (subway); syncs when you're back online
 - 🔊 **Built-in audio**: click the speaker on any row, press **F2**, or turn on Auto
 - ✍️ **Fluent dictation**: all words listed at once — type and press Enter to move on
@@ -121,6 +122,12 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.14
+- Answers are shown in full after **Check** (long phrases wrap instead of being cut off with "…")
+- All answers shown in American spelling (community center, labor cost, color blind, analyze data…); the word list itself is unchanged so saved mistakes and history keep working
+- Marking accepts British or American spelling for every word (e.g. centre/center, -ise/-ize, travelled/traveled); a correct British answer shows a small "US: …" hint
+- Entries with two spellings (archaeologist=archeologist) or an abbreviation (RA(research assistant)) accept either form
 
 ### v1.13
 - Phone feels like an app: tab bar at the bottom with icons, fixed frame (only the content scrolls — no more bouncing or jumping top bar), fits around the notch and home indicator
