@@ -125,6 +125,12 @@ Recommended browsers: Chrome / Edge / Safari.
 
 ## Changelog
 
+### v1.16
+- After **Check**, each wrong answer shows the correct spelling with the part that didn't match highlighted, plus a short English note: "Double cc", "Vowel: a, not e", "Letter order: ei, not ie", "Plural: add -s", "Ending: add -ed", "Missing word: center", "Needs a hyphen", "\"carrot\" is a different word — listen again"…
+- The answer column is wider and wraps; on the phone the answer and note sit on their own line under your input
+- The results page shows the same highlight and note for every mistake
+- **Check** and **Finish** save your progress and upload it right away (instead of waiting 2 minutes) — at most one upload every 15 seconds
+
 ### v1.15
 - Mistakes tab now has three pages: **Words** (the list), **Patterns** and **Notes**
 - Patterns: works out what kind of mistake each one was by comparing what you typed with the answer — uses your whole history, so earlier dictations count too; follows the round filter; "Practice N words" for each type; letters you mix up most (e.g. `a → e`); your own tag counts; most-missed words

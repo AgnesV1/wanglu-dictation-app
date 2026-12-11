@@ -139,7 +139,7 @@ canvas{display:block;}
 .rail-fill{height:2px;background:var(--accent);transition:width .2s;}
 
 .dict-scroll{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:0;}
-.row{display:grid;grid-template-columns:26px 32px 1fr auto 170px 28px;gap:6px;align-items:center;
+.row{display:grid;grid-template-columns:26px 32px 1fr auto minmax(170px,32%) 28px;gap:6px;align-items:center;
   padding:4px 0;border-bottom:1px solid transparent;transition:background .1s;}
 .row.active-row{background:rgba(68,147,248,.05);border-radius:6px;}
 .row.speaking{background:rgba(188,140,255,.08);border-radius:6px;}
@@ -159,6 +159,12 @@ canvas{display:block;}
 .row-answer{font-family:var(--mono);font-size:12px;line-height:1.3;color:var(--dim);white-space:normal;overflow-wrap:anywhere;}
 .row-answer.reveal-err{color:var(--rb);}
 .row-answer.us-hint{color:var(--dim);font-size:11px;}
+.row-answer .aw,.wr-correct{color:var(--text);}
+.row-answer .aw{display:block;font-size:13px;}
+.row-answer .why{display:block;font-family:var(--sans);font-size:11.5px;color:var(--yellow);margin-top:1px;line-height:1.35;}
+.row-answer mark,.wr-correct mark{background:rgba(248,81,73,.3);color:var(--rb);border-radius:2px;padding:0 1px;font-weight:700;}
+.row-answer mark.gap,.wr-correct mark.gap{display:inline-block;width:3px;height:1em;padding:0;margin:0 1px;vertical-align:-2px;background:var(--rb);}
+.wr-why{grid-column:1/-1;grid-row:2;font-size:12px;color:var(--yellow);margin-top:-4px;}
 .row-icon{font-size:13px;text-align:center;user-select:none;width:24px;}
 
 .dict-footer{border-top:1px solid var(--border);padding:12px 20px;
@@ -364,7 +370,8 @@ body.no-roundbar .roundbar{display:none;}
   .wrong-row{grid-template-columns:1fr 1fr 24px;}
   .wrong-row .wr-mean{display:none;}
   .wrong-row .wr-icon{grid-column:3;}
-  .wrong-row .wr-tags{grid-column:1/-1;grid-row:2;}
+  .wrong-row .wr-why{grid-row:2;margin-top:-2px;}
+  .wrong-row .wr-tags{grid-column:1/-1;grid-row:3;}
   .tagc .k{display:none;}
   .row-input{font-size:16px;}
   .dict-meta{display:none;}
@@ -442,6 +449,11 @@ body.no-roundbar .roundbar{display:none;}
   .row{grid-template-columns:26px 20px minmax(0,1fr) 0 auto 18px;column-gap:5px;padding:2px 0;}
   .row-input{min-width:0;width:100%;}
   .row-answer{max-width:42vw;min-width:0;}
+  /* 错的答案放到输入框下面一整行，空间大、能换行 */
+  .row-answer.reveal-err{grid-column:3/-1;grid-row:2;max-width:none;padding:1px 0 3px;}
+  .row-answer.reveal-err .aw,.row-answer.reveal-err .why{display:inline;}
+  .row-answer.reveal-err .why::before{content:'  ·  ';color:var(--dim);white-space:pre;}
+  .row-tags{grid-row:3;}
   .row-num{font-size:10px;}
   .tagc:not(.tf){padding:4px 10px;font-size:15px;}
   .tags{gap:6px;}
@@ -7417,7 +7429,7 @@ function checkAll(){
       inp.className='row-input skip';
       icoEl.textContent='·';
       if(reviewMode)return;   // 复习时留空 = 跳过，不揭晓答案、不算错
-      ansEl.textContent=usSpell(w.w);ansEl.className='row-answer reveal-err';
+      ansEl.innerHTML=missHtml(w.w,'');ansEl.className='row-answer reveal-err';
       missWord(wb,w.w,w.p,w.m,curChap);
       misses.push(i);
     } else if(isOk(val,w.w)){
@@ -7428,7 +7440,7 @@ function checkAll(){
       icoEl.textContent='✓';correct++;
     } else {
       inp.className='row-input err';
-      ansEl.textContent=usSpell(w.w);ansEl.className='row-answer reveal-err';
+      ansEl.innerHTML=missHtml(w.w,val);ansEl.className='row-answer reveal-err';
       icoEl.textContent='✗';
       if(!reviewMode)missWord(wb,w.w,w.p,w.m,curChap);
       misses.push(i);
@@ -7447,7 +7459,8 @@ function checkAll(){
   });
   qs('#d-rail').style.width='100%';
   qs('#d-stat').textContent=`✓ ${correct} / ${total}`;
-  qs('#d-footer-info').textContent=`Correct ${correct} / ${total} · ${Math.round(correct/total*100)}%`+
+  flushDraft(true);syncSoon();
+  qs('#d-footer-info').textContent=`Correct ${correct} / ${total} · ${Math.round(correct/total*100)}% · ✓ Saved`+
     (misses.length?' — Tag each mistake: 1 ❓ 2 ✏️ 3 👂 4 🔚 · Space other · Enter next':'');
   if(misses.length)focusMistake(misses[0]);
 }
@@ -7489,6 +7502,7 @@ function finishDict(){
   else if(wbMode)logMisses(wrongWords,'practice');
   if(curDraftKey){dropDraft(curDraftKey);curDraftKey=null;}
   showResults(pct,correct,total,wrongWords,allResults);
+  syncSoon();
 }
 
 // ── RESULTS ──
@@ -7559,8 +7573,9 @@ function renderResList(){
     wrong.forEach((w,i)=>{
       const e=wb[w.w.toLowerCase()];
       h+=`<div class="wrong-row" data-i="${i}" onclick="selectResRow(${i})">
-        <span class="wr-correct">${usSpell(w.w)}</span>
-        <span class="wr-typed">${w.typed||'(blank)'}</span>
+        <span class="wr-correct">${explainMiss(w.w,w.typed).html}</span>
+        <span class="wr-typed">${escHtml(w.typed||'(blank)')}</span>
+        <span class="wr-why">${escHtml(explainMiss(w.w,w.typed).why)}</span>
         <span class="wr-mean">${w.m}</span>
         <span class="wr-icon err">✗</span>
         ${e?`<span class="wr-tags">${tagChipsHtml(w.w,e.tags)}</span>`:''}
@@ -7575,8 +7590,9 @@ function renderResList(){
     all.forEach(w=>{
       const ok=!!w.ok;
       h+=`<div class="wrong-row">
-        <span class="wr-correct ${ok?'ok':''}">${usSpell(w.w)}</span>
-        <span class="wr-typed ${ok?'ok':''}">${w.typed||'(blank)'}</span>
+        <span class="wr-correct ${ok?'ok':''}">${ok?escHtml(usSpell(w.w)):explainMiss(w.w,w.typed).html}</span>
+        <span class="wr-typed ${ok?'ok':''}">${escHtml(w.typed||'(blank)')}</span>
+        ${ok?'':`<span class="wr-why">${escHtml(explainMiss(w.w,w.typed).why)}</span>`}
         <span class="wr-mean">${w.m}</span>
         <span class="wr-icon ${ok?'ok':'err'}">${ok?'✓':'✗'}</span>
       </div>`;
@@ -8744,6 +8760,7 @@ function finishReview(){
   const pct=answered?Math.round(correct/answered*100):0;
   logMisses(wrongWords,'review');
   showResults(pct,correct,answered,wrongWords,allResults,{review:true,summary:parts.join(' · ')});
+  syncSoon();
 }
 
 // ── 错词本筛选 ──
@@ -9460,6 +9477,130 @@ function roundWords(id){
   });
   return {done,total};
 }
+// ── 错题解释：标出哪里没对上，并用一句简单英文说明 ──
+function explainWordKey(a,b){
+  if(a.replace(/-/g,'')===b.replace(/-/g,''))return 'hyphen';
+  const d=lev(a,b);
+  if(d>Math.max(2,Math.ceil(a.length*.5)))return 'diffword';
+  const pl=(x,y)=>x===y+'s'||x===y+'es'||(x.endsWith('ies')&&x.slice(0,-3)+'y'===y);
+  if(pl(a,b)||pl(b,a))return 'plural';
+  const und=x=>x.replace(/(.)\1+/g,'$1');
+  if(und(a)===und(b))return 'double';
+  if(a.length===b.length){
+    const idx=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])idx.push(i);
+    if(idx.length===2&&idx[1]===idx[0]+1&&a[idx[0]]===b[idx[1]]&&a[idx[1]]===b[idx[0]])return 'swap';
+  }
+  const cons=x=>x.replace(/[aeiouy]/g,'');
+  if(cons(a)===cons(b))return 'vowel';
+  const dm=diffMid(a,b);
+  if(dm.p>=3&&dm.q<=2&&dm.p>=a.length*.5&&a.length-dm.p<=5&&b.length-dm.p<=5&&Math.max(a.length,b.length)-dm.p>=2)return 'ending';
+  if(d===1)return 'oneletter';
+  return 'several';
+}
+function runs(s){const r=[];for(const ch of s){if(r.length&&r[r.length-1].c===ch)r[r.length-1].n++;else r.push({c:ch,n:1});}return r;}
+const q_=s=>'"'+s+'"';
+// 一个词：返回 {html: 标好的正确拼写, why: 说明}
+function explainWord(disp,a,b){
+  const esc=escHtml;
+  const k=explainWordKey(a,b);
+  if(k==='diffword')return {html:'<mark>'+esc(disp)+'</mark>',why:`${q_(b)} is a different word — listen again`};
+  const dm=diffMid(a,b);
+  // 正确拼写里没对上的那段标出来；你多写了字母时，在那个位置放一个小记号
+  let html=dm.exp.length
+    ?esc(disp.slice(0,dm.p))+'<mark>'+esc(disp.slice(dm.p,disp.length-dm.q))+'</mark>'+esc(disp.slice(disp.length-dm.q))
+    :esc(disp.slice(0,dm.p))+'<mark class="gap" title="extra letters in yours"></mark>'+esc(disp.slice(dm.p));
+  let why='';
+  if(k==='hyphen'){
+    why=a.includes('-')&&!b.includes('-')?'Needs a hyphen':!a.includes('-')&&b.includes('-')?'No hyphen':'Hyphen in a different place';
+  }else if(k==='plural'){
+    if(a.endsWith('ies')&&a.slice(0,-3)+'y'===b)why='Plural: y → ies';
+    else if(a===b+'es')why='Plural: add -es';
+    else if(a===b+'s')why='Plural: add -s';
+    else why='Singular here — no '+(b===a+'es'?'-es':b.endsWith('ies')?'-ies':'-s');
+  }else if(k==='double'){
+    const ra=runs(a),rb=runs(b),out=[];
+    for(let i=0;i<ra.length&&out.length<2;i++){
+      if(rb[i]&&ra[i].n!==rb[i].n){
+        const c=ra[i].c;
+        out.push(ra[i].n>rb[i].n?`double ${c.repeat(ra[i].n)}`:`single ${c}, not ${c.repeat(rb[i].n)}`);
+      }
+    }
+    // 标出所有单/双写不一样的字母
+    let pos=0;html='';
+    ra.forEach((r,i)=>{const seg=disp.slice(pos,pos+r.n);pos+=r.n;html+=rb[i]&&rb[i].n!==r.n?'<mark>'+esc(seg)+'</mark>':esc(seg);});
+    html+=esc(disp.slice(pos));
+    why=out.length?out.join('; ').replace(/^./,c=>c.toUpperCase()):'Double letters';
+  }else if(k==='swap'){
+    why=`Letter order: ${dm.exp}, not ${dm.got}`;
+  }else if(k==='vowel'){
+    why=dm.exp&&dm.got?`Vowel: ${dm.exp}, not ${dm.got}`:dm.exp?`Missing vowel: ${dm.exp}`:`Extra vowel: ${dm.got}`;
+  }else if(k==='ending'){
+    const sa=a.slice(dm.p),sb=b.slice(dm.p);
+    why=!sb?`Ending: add -${sa}`:!sa?`Ending: no -${sb}`:`Ending: -${sa}, not -${sb}`;
+    html=esc(disp.slice(0,dm.p))+(sa?'<mark>'+esc(disp.slice(dm.p))+'</mark>':'<mark class="gap"></mark>');
+  }else if(k==='oneletter'){
+    why=dm.exp&&dm.got?`Letter: ${dm.exp}, not ${dm.got}`:dm.exp?`Missing letter: ${dm.exp}`:`Extra letter: ${dm.got}`;
+  }else{
+    why=dm.exp?`Spelling: ${dm.exp}, not ${dm.got||'—'}`:`Extra letters: ${dm.got}`;
+  }
+  return {html,why};
+}
+// 整个答案：按词对齐（可以发现漏词、多词），每个错的词单独说明
+function explainMiss(word,typed){
+  const esc=escHtml;
+  const tl=String(typed||'').trim().toLowerCase().replace(/[’`]/g,"'").replace(/\.$/,'').replace(/\s+/g,' ')
+    .replace(/[a-z]+/g,t=>{const u=US_SPELL[t]||t;return u;});
+  const forms=String(word).split('=').map(f=>usSpell(f.trim())).filter(Boolean);
+  let disp=forms[0],bd=1e9;
+  forms.forEach(f=>{const d=lev(f.toLowerCase(),tl);if(d<bd){bd=d;disp=f;}});
+  if(!tl)return {html:esc(disp),why:'Left blank'};
+  const dl=disp.toLowerCase();
+  if(dl.replace(/[\s-]/g,'')===tl.replace(/[\s-]/g,'')){
+    const sp=dl.includes(' '),hy=dl.includes('-');
+    const why=sp&&!tl.includes(' ')?'Two words, with a space':hy&&!tl.includes('-')?'Needs a hyphen':!sp&&!hy?'One word — no space':'Check the spaces and hyphens';
+    return {html:esc(disp).replace(/([\s-])/g,'<mark>$1</mark>'),why};
+  }
+  const cw=disp.split(/\s+/),cl=cw.map(x=>x.toLowerCase()),tw=tl.split(' ');
+  // 词级别的编辑距离对齐
+  const n=cl.length,m=tw.length,INS=.7;
+  const cost=(i,j)=>cl[i]===tw[j]?0:Math.min(1,lev(cl[i],tw[j])/Math.max(cl[i].length,tw[j].length))*1.2;
+  const D=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>i===0?j*INS:j===0?i*INS:0));
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+INS,D[i][j-1]+INS,D[i-1][j-1]+cost(i-1,j-1));
+  const ops=[];let i=n,j=m;
+  while(i>0||j>0){
+    if(i>0&&j>0&&Math.abs(D[i][j]-(D[i-1][j-1]+cost(i-1,j-1)))<1e-9){ops.push(['sub',i-1,j-1]);i--;j--;}
+    else if(i>0&&Math.abs(D[i][j]-(D[i-1][j]+INS))<1e-9){ops.push(['miss',i-1]);i--;}
+    else{ops.push(['extra',null,j-1]);j--;}
+  }
+  ops.reverse();
+  const parts=[],whys=[],missing=[],extra=[];
+  ops.forEach(([op,a,b])=>{
+    if(op==='sub'){
+      if(cl[a]===tw[b])parts.push(esc(cw[a]));
+      else{const r=explainWord(cw[a],cl[a],tw[b]);parts.push(r.html);if(!whys.includes(r.why))whys.push(r.why);}
+    }else if(op==='miss'){parts.push('<mark>'+esc(cw[a])+'</mark>');missing.push(cw[a]);}
+    else extra.push(tw[b]);
+  });
+  if(missing.length)whys.unshift(`Missing word${missing.length>1?'s':''}: ${missing.join(', ')}`);
+  if(extra.length)whys.push(`Extra word${extra.length>1?'s':''}: ${extra.join(', ')}`);
+  if(cw.length>1&&!ops.some(([op,a,b])=>op==='sub'&&cl[a]===tw[b])&&whys.length>2)
+    return {html:'<mark>'+esc(disp)+'</mark>',why:'Different words — listen again'};
+  return {html:parts.join(' '),why:whys.slice(0,3).join(' · ')||'Check the spelling'};
+}
+function missHtml(word,typed,blank){
+  const r=explainMiss(word,typed);
+  return `<span class="aw">${r.html}</span><span class="why">${escHtml(r.why)}</span>`;
+}
+
+// Check / Finish 是关键时间点：马上保存并尽快上传（离上次同步不到 15 秒就稍等一下，避免撞上 GitHub 限流）
+const SYNC_SOON_GAP=15000;
+function syncSoon(){
+  const c=syncCfg();
+  if(!c.token||!c.dirty)return;
+  const gap=Date.now()-lastSyncAttempt;
+  if(gap>=SYNC_SOON_GAP)syncNow();else scheduleSync(SYNC_SOON_GAP-gap);
+}
+
 // ── 错题规律（Patterns）+ 错题笔记（Notes） ──
 // 错词页的三个板块
 let wbView=localStorage.getItem('wl3_wbview')||'words';
@@ -9578,7 +9719,7 @@ function classifyMiss(word,typed){
   if(cons(a)===cons(b))return {k:'vowel',pair};
   const dm=diffMid(a,b);
   // 只在词尾错（错的那段一直到最后 2 个字母以内）
-  if(dm.p>=3&&dm.q<=2&&dm.p>=a.length*.5&&a.length-dm.p<=5&&b.length-dm.p<=5)return {k:'ending',pair};
+  if(dm.p>=3&&dm.q<=2&&dm.p>=a.length*.5&&a.length-dm.p<=5&&b.length-dm.p<=5&&Math.max(a.length,b.length)-dm.p>=2)return {k:'ending',pair};
   if(d===1)return {k:'oneletter',pair};
   return {k:'several',pair};
 }
