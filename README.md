@@ -17,6 +17,8 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 - 🔄 **Rounds**: one round = every section dictated once. The round bar at the top shows words and sections done, time to go, average, the speeds you used, and a note; filter the home page and mistake list by round
 - 🏷️ **Mistake tags** (one per word): ❓ Unknown / ✏️ Spell / 👂 Voice / 🔚 Form — tag right after **Check** with keys 1–4, then filter and practise by tag
 - 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day — by default it starts once you've finished a round
+- 🔍 **Mistake patterns**: the Mistakes tab has a **Patterns** page that sorts every mistake you've ever typed (old ones too) into types — double letters, vowels, swapped letters, plural -s, endings, hyphens, misheard words, blanks — plus the letters you mix up most; practise each type in one tap
+- 📝 **Notes**: a Markdown notebook for your own rules ("-ance/-ence: check the root word"), synced across devices; **+ Note** on any pattern adds it there, and you can download it as a .md file
 - 🇺🇸 **American spelling**: answers are shown in US spelling (center, color, labor…); British spelling you type is still marked correct, with the US form shown next to it — IELTS accepts both
 - 📱 **Phone & offline**: add it to your home screen and it works without signal (subway); syncs when you're back online
 - 🔊 **Built-in audio**: click the speaker on any row, press **F2**, or turn on Auto
@@ -122,6 +124,12 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.15
+- Mistakes tab now has three pages: **Words** (the list), **Patterns** and **Notes**
+- Patterns: works out what kind of mistake each one was by comparing what you typed with the answer — uses your whole history, so earlier dictations count too; follows the round filter; "Practice N words" for each type; letters you mix up most (e.g. `a → e`); your own tag counts; most-missed words
+- Mistakes in mistake practice and review are now kept too, so they show up in Patterns
+- Notes: Markdown with preview (headings, lists, to-dos, bold, code), autosave, sync, **+ Note** from Patterns, download as .md; if two devices edit the notes offline, the one that loses can restore its version (both are kept)
 
 ### v1.14
 - Answers are shown in full after **Check** (long phrases wrap instead of being cut off with "…")

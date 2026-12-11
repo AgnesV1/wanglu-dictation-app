@@ -204,6 +204,52 @@ canvas{display:block;}
 
 /* WORDBOOK */
 .wb-wrap{max-width:700px;margin:0 auto;padding:28px 20px;}
+.wb-views{display:flex;gap:3px;width:max-content;margin-bottom:18px;padding:3px;background:var(--panel);border:1px solid var(--border);border-radius:9px;}
+.wbv{background:none;border:none;color:var(--dim);font-size:12px;font-family:var(--sans);padding:5px 16px;border-radius:6px;cursor:pointer;}
+.wbv:hover{color:var(--text);}
+.wbv.on{background:var(--accent);color:#fff;}
+.pt-meta{font-size:12px;color:var(--dim);margin:-8px 0 18px;line-height:1.5;}
+.pt-sec{margin-bottom:24px;}
+.pt-h{font-size:13px;font-weight:600;margin-bottom:4px;}
+.pt-sub{font-size:11px;color:var(--dim);margin-bottom:10px;}
+.pt-row{border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:10px 12px;margin-bottom:6px;}
+.pt-line{display:flex;align-items:center;gap:10px;}
+.pt-lbl{font-size:13px;font-weight:600;width:170px;flex-shrink:0;}
+.pt-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;min-width:40px;}
+.pt-bar div{height:100%;background:var(--rb);border-radius:3px;}
+.pt-n{font-family:var(--mono);font-size:12px;color:var(--dim);width:72px;text-align:right;flex-shrink:0;}
+.pt-desc{font-size:11px;color:var(--dim);margin-top:4px;}
+.pt-ex{font-family:var(--mono);font-size:12px;margin-top:7px;display:flex;flex-wrap:wrap;gap:4px 16px;}
+.pt-ex span{white-space:nowrap;}
+.pt-ex .t{color:var(--dim);}
+.pt-ex mark{background:rgba(248,81,73,.28);color:inherit;border-radius:2px;padding:0 1px;}
+.pt-ex .c mark{background:rgba(63,185,80,.28);}
+.pt-act{display:flex;gap:6px;margin-top:8px;}
+.pt-act .sort-btn{font-size:11px;}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;}
+.pt-cf{border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:8px 10px;}
+.pt-cf b{font-family:var(--mono);font-size:14px;}
+.pt-cf .n{float:right;font-family:var(--mono);font-size:11px;color:var(--dim);}
+.pt-cf .w{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px;overflow-wrap:anywhere;}
+.pt-empty{text-align:center;color:var(--dim);padding:40px 10px;font-size:13px;line-height:1.7;}
+.nt-saved{font-size:11px;color:var(--dim);font-family:var(--mono);}
+.nt-text{display:block;width:100%;min-height:52vh;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;
+  padding:12px 14px;font-family:var(--mono);font-size:13px;line-height:1.65;resize:vertical;outline:none;}
+.nt-text:focus{border-color:var(--accent);}
+.nt-preview{min-height:30vh;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 18px;}
+.nt-hint{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.6;}
+.nt-hint code,.md code{font-family:var(--mono);font-size:.92em;background:var(--border);padding:0 4px;border-radius:3px;}
+.nt-bak{font-size:12px;color:var(--yellow);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.md{font-size:14px;line-height:1.65;color:var(--text);overflow-wrap:anywhere;}
+.md h2{font-size:18px;margin:4px 0 10px;}
+.md h3{font-size:15px;margin:16px 0 6px;color:var(--accent);}
+.md h4,.md h5{font-size:13px;margin:12px 0 4px;}
+.md p{margin:6px 0;}
+.md ul,.md ol{margin:4px 0 8px;padding-left:22px;}
+.md li{margin:2px 0;}
+.md li.cb{list-style:none;margin-left:-20px;}
+.md blockquote{border-left:3px solid var(--border2);padding-left:10px;color:var(--dim);margin:6px 0;}
+.md hr{border:none;border-top:1px solid var(--border);margin:12px 0;}
 .wb-top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
 .wb-title{font-size:16px;font-weight:700;flex:1;}
 .sort-btns{display:flex;gap:4px;}
@@ -411,6 +457,13 @@ body.no-roundbar .roundbar{display:none;}
   /* 复习 / 错词本 */
   .wb-top{gap:8px;}
   .wb-title{flex-basis:100%;}
+  .wb-views{width:auto;margin-bottom:14px;}
+  .wbv{flex:1;padding:7px 4px;font-size:13px;}
+  .pt-line{flex-wrap:wrap;row-gap:4px;}
+  .pt-lbl{width:auto;flex:1 1 100%;}
+  .pt-n{width:auto;}
+  .pt-act .sort-btn{padding:6px 12px;font-size:12px;}
+  .nt-text{min-height:45vh;font-size:16px;line-height:1.55;}
   .rv-mode{margin:-4px 0 12px;}
   .wb-filters{gap:5px;}
 }
@@ -705,6 +758,12 @@ body.no-roundbar .roundbar{display:none;}
     <!-- WORDBOOK -->
     <div class="screen" id="sc-wb">
       <div class="wb-wrap">
+        <div class="wb-views" id="wb-views">
+          <button type="button" class="wbv on" data-v="words" onclick="setWbView('words')">Words</button>
+          <button type="button" class="wbv" data-v="patterns" onclick="setWbView('patterns')">Patterns</button>
+          <button type="button" class="wbv" data-v="notes" onclick="setWbView('notes')">Notes</button>
+        </div>
+        <div id="wbv-words">
         <div class="wb-top">
           <div class="wb-title">📖 Mistake list</div>
           <div style="font-family:var(--mono);font-size:11px;color:var(--dim);" id="wb-cnt"></div>
@@ -716,6 +775,25 @@ body.no-roundbar .roundbar{display:none;}
         </div>
         <div class="wb-filters" id="wb-filters"></div>
         <div id="wb-body"></div>
+        </div>
+        <div id="wbv-patterns" style="display:none"></div>
+        <div id="wbv-notes" style="display:none">
+          <div class="wb-top">
+            <div class="wb-title">📝 My mistake notes</div>
+            <span class="nt-saved" id="nt-saved"></span>
+            <div class="sort-btns">
+              <button type="button" class="sort-btn on" id="nt-mode-edit" onclick="setNotesMode('edit')">Edit</button>
+              <button type="button" class="sort-btn" id="nt-mode-preview" onclick="setNotesMode('preview')">Preview</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="downloadNotes()">Download .md</button>
+          </div>
+          <div id="nt-bak"></div>
+          <textarea id="nt-text" class="nt-text" spellcheck="false" autocapitalize="off" autocomplete="off"
+            oninput="notesInput()" onblur="flushNotes()"></textarea>
+          <div id="nt-preview" class="nt-preview md" style="display:none"></div>
+          <div class="nt-hint">Markdown: <code># heading</code> · <code>- list</code> · <code>- [ ] to-do</code> · <code>**bold**</code> · <code>`code`</code>.
+            Saved as you type and synced to your other devices. Tap <b>+ Note</b> on the Patterns page to add a line here.</div>
+        </div>
       </div>
     </div>
 
@@ -7408,6 +7486,7 @@ function finishDict(){
   saveWb(wb);
   const pct=Math.round(correct/total*100);
   if(!wbMode&&curChap)recordResult(curChap,pct,correct,total,wrongWords,allResults,curShuffle?'shuffle':'normal');
+  else if(wbMode)logMisses(wrongWords,'practice');
   if(curDraftKey){dropDraft(curDraftKey);curDraftKey=null;}
   showResults(pct,correct,total,wrongWords,allResults);
 }
@@ -7514,7 +7593,7 @@ function wbSort(by,btn){
   renderWb();
 }
 
-function renderWb(){
+function renderWbWords(){
   const v=viewRound();
   const items=filteredWb();
   const total=items.length;
@@ -8663,6 +8742,7 @@ function finishReview(){
   if(res.again)parts.push(`${res.again} practice only (already reviewed today)`);
   if(res.skipped)parts.push(`${res.skipped} skipped — still due`);
   const pct=answered?Math.round(correct/answered*100):0;
+  logMisses(wrongWords,'review');
   showResults(pct,correct,answered,wrongWords,allResults,{review:true,summary:parts.join(' · ')});
 }
 
@@ -8734,7 +8814,7 @@ function renderDataInfo(){
 }
 
 function exportData(){
-  const text=JSON.stringify({app:'wanglu-dictation',v:2,hist:getHist(),wb:getWb(),rounds:getRounds()});
+  const text=JSON.stringify({app:'wanglu-dictation',v:2,hist:getHist(),wb:getWb(),rounds:getRounds(),notes:getNotes(),misslog:getMisslog()});
   const msg=document.getElementById('export-msg');
   const ok=()=>{if(msg){msg.className='sync-msg ok';msg.textContent='✓ Copied — paste it into the Import box on your other device';}};
   const fallback=()=>{
@@ -8776,6 +8856,8 @@ function doImport(){
     const m=mergeRounds(getRounds(),data.rounds);
     if(m)setLS(ROUNDS_KEY,m);
   }
+  if(data.notes)applyNotes(mergeNotes(getNotes(),data.notes));
+  if(Array.isArray(data.misslog))setLS(MISSLOG_KEY,mergeMisslog(getMisslog(),data.misslog));
   markSyncDirty();
   say(`✓ Imported — ${countSessions(getHist())-before} new dictation record(s)`);
   renderDataInfo();
@@ -9041,7 +9123,9 @@ function buildMergedDoc(remote){
   const wb=mergeWbDocs(localWbDoc(),(remote&&remote.wb)||{});
   const rounds=mergeRounds(getRounds(),remote&&remote.rounds);
   const drafts=mergeDrafts(getDrafts(),remote&&remote.drafts);
-  return {hist,wb,rounds,drafts};
+  const notes=mergeNotes(getNotes(),remote&&remote.notes);
+  const misslog=mergeMisslog(getMisslog(),remote&&remote.misslog);
+  return {hist,wb,rounds,drafts,notes,misslog};
 }
 
 function setSyncState(s,text){
@@ -9109,15 +9193,18 @@ async function syncOnce(){
   if(!syncCfg().token)return false;                 // 同步途中被断开
   // 拿到云端数据后，同步地读本地→合并→写回，中间不 await，避免覆盖刚产生的新记录
   const merged=buildMergedDoc(remote);
-  const before=stableStringify({h:getHist(),w:getWb(),r:getRounds(),d:getDrafts()});
+  const snap=()=>stableStringify({h:getHist(),w:getWb(),r:getRounds(),d:getDrafts(),n:getNotes(),m:getMisslog()});
+  const before=snap();
   setLS('wl3_hist',merged.hist);
   applyWbDoc(merged.wb);
   if(merged.rounds)setLS(ROUNDS_KEY,merged.rounds);
   setLS(DRAFT_KEY,merged.drafts);
-  const changedLocal=before!==stableStringify({h:getHist(),w:getWb(),r:getRounds(),d:getDrafts()});
+  applyNotes(merged.notes);
+  setLS(MISSLOG_KEY,merged.misslog);
+  const changedLocal=before!==snap();
 
-  const doc={app:'wanglu-dictation',v:2,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds,drafts:merged.drafts};
-  const same=remote&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null,d:remote.drafts||{}})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null,d:doc.drafts});
+  const doc={app:'wanglu-dictation',v:2,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds,drafts:merged.drafts,notes:merged.notes,misslog:merged.misslog};
+  const same=remote&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null,d:remote.drafts||{},n:remote.notes||null,m:remote.misslog||[]})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null,d:doc.drafts,n:doc.notes||null,m:doc.misslog});
   if(!same){
     doc.updatedAt=new Date().toISOString();
     doc.updatedBy=deviceId();
@@ -9373,6 +9460,391 @@ function roundWords(id){
   });
   return {done,total};
 }
+// ── 错题规律（Patterns）+ 错题笔记（Notes） ──
+// 错词页的三个板块
+let wbView=localStorage.getItem('wl3_wbview')||'words';
+if(!['words','patterns','notes'].includes(wbView))wbView='words';
+function setWbView(v){
+  if(wbView==='notes'&&v!=='notes')flushNotes();
+  wbView=v;localStorage.setItem('wl3_wbview',v);
+  renderWb();
+  const sc=document.getElementById('sc-wb');if(sc)sc.scrollTop=0;
+}
+function renderWb(){
+  document.querySelectorAll('#wb-views .wbv').forEach(b=>b.classList.toggle('on',b.dataset.v===wbView));
+  ['words','patterns','notes'].forEach(v=>{const el=document.getElementById('wbv-'+v);if(el)el.style.display=v===wbView?'':'none';});
+  if(wbView==='patterns')renderPatterns();
+  else if(wbView==='notes')renderNotes();
+  else renderWbWords();
+}
+
+// 错词练习和复习里的错误（章节听写的错误已经在历史记录里，不重复记）
+const MISSLOG_KEY='wl3_misslog',MISSLOG_MAX=3000;
+function getMisslog(){try{const a=JSON.parse(localStorage.getItem(MISSLOG_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function logMisses(list,src){
+  if(!list||!list.length)return;
+  const now=Date.now(),dev=deviceId(),r=curRound();
+  const log=getMisslog();
+  list.forEach((w,i)=>log.push({w:w.w,t:w.typed||'',at:now+i,src,r,dev}));
+  setLS(MISSLOG_KEY,log.slice(-MISSLOG_MAX));
+  markSyncDirty();
+}
+function mergeMisslog(a,b){
+  const m=new Map();
+  [...(a||[]),...(Array.isArray(b)?b:[])].forEach(e=>{if(e&&e.w&&e.at)m.set(e.at+'|'+e.dev+'|'+e.w,e);});
+  return [...m.values()].sort((x,y)=>x.at-y.at).slice(-MISSLOG_MAX);
+}
+
+// 所有错误：章节听写历史 + 错词练习 / 复习
+function collectMisses(){
+  const v=viewRound(),h=getHist(),out=[];let sessions=0;
+  Object.keys(h).forEach(ch=>(h[ch]||[]).forEach(s=>{
+    if(v&&sessRound(s)!==v)return;
+    sessions++;
+    const at=Date.parse(s.date)||0;
+    // 很早的记录如果没存你写了什么，就跳过（不当成空白）
+    (s.wrong||[]).forEach(w=>{if(w&&w.w&&w.typed!==undefined)out.push({w:w.w,t:w.typed||'',p:w.p,m:w.m,ch,at,src:'dict'});});
+  }));
+  let extra=0;
+  getMisslog().forEach(e=>{
+    if(v&&(e.r||1)!==v)return;
+    extra++;out.push({w:e.w,t:e.t||'',at:e.at,src:e.src});
+  });
+  return {list:out,sessions,extra};
+}
+
+// 编辑距离
+function lev(a,b){
+  if(a===b)return 0;
+  const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+  let prev=Array.from({length:n+1},(_,j)=>j),cur=new Array(n+1);
+  for(let i=1;i<=m;i++){
+    cur[0]=i;
+    for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    [prev,cur]=[cur,prev];
+  }
+  return prev[n];
+}
+// 去掉相同的开头和结尾，剩下的就是写错的那一段
+function diffMid(a,b){
+  let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+  let q=0;while(q<a.length-p&&q<b.length-p&&a[a.length-1-q]===b[b.length-1-q])q++;
+  return {p,q,exp:a.slice(p,a.length-q),got:b.slice(p,b.length-q)};
+}
+
+const PATTERNS=[
+  ['blank','Left blank','Wrote nothing — didn\'t catch it in time, or didn\'t know the word'],
+  ['diffword','Different word','What you wrote is a different word — probably misheard (👂) or didn\'t know it (❓)'],
+  ['phrase','Missing / extra word','A word missing from (or added to) a phrase'],
+  ['plural','Plural -s','Added or dropped the -s / -es / -ies ending'],
+  ['ending','Word ending','Wrong ending: -ed, -ing, -tion, -ment, -ance/-ence, -able/-ible…'],
+  ['double','Double letters','One letter where there should be two (or the other way round)'],
+  ['vowel','Vowel letters','Right consonants, wrong vowels (a/e/i/o/u/y)'],
+  ['swap','Swapped letters','Two letters in the wrong order (ie/ei…)'],
+  ['hyphen','Hyphen / spacing','Same letters, but the hyphen or space is different'],
+  ['oneletter','One letter off','One letter missing, extra or wrong'],
+  ['several','Several letters off','Close to the word but several letters wrong'],
+];
+const PATTERN_INFO=Object.fromEntries(PATTERNS.map(([k,l,d])=>[k,{l,d}]));
+
+// 判断一次错误属于哪一类；pair = 写错的那个词（给"字母混淆"统计用）
+function classifyMiss(word,typed){
+  const t=canonAns(typed||'');
+  if(!t)return {k:'blank'};
+  let best=null,bd=1e9;
+  ansForms(word).forEach(f=>{const d=lev(f,t);if(d<bd){bd=d;best=f;}});
+  const c=best;
+  if(c.replace(/[\s-]/g,'')===t.replace(/[\s-]/g,''))return {k:'hyphen'};
+  const cw=c.split(/[\s-]+/).filter(Boolean),tw=t.split(/[\s-]+/).filter(Boolean);
+  if(cw.length!==tw.length){
+    const shared=tw.filter(x=>cw.includes(x)).length;
+    return {k:shared||lev(c,t)<=Math.max(3,c.length*.4)?'phrase':'diffword'};
+  }
+  let a='',b='';
+  for(let i=0;i<cw.length;i++)if(cw[i]!==tw[i]){a=cw[i];b=tw[i];break;}
+  if(!a&&!b)return {k:'several'};
+  const d=lev(a,b);
+  if(d>Math.max(2,Math.ceil(a.length*.5)))return {k:'diffword'};
+  const pair={a,b};
+  const pl=(x,y)=>x===y+'s'||x===y+'es'||(x.endsWith('ies')&&x.slice(0,-3)+'y'===y);
+  if(pl(a,b)||pl(b,a))return {k:'plural',pair};
+  const und=x=>x.replace(/(.)\1+/g,'$1');
+  if(und(a)===und(b))return {k:'double',pair};
+  if(a.length===b.length){
+    const idx=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])idx.push(i);
+    if(idx.length===2&&idx[1]===idx[0]+1&&a[idx[0]]===b[idx[1]]&&a[idx[1]]===b[idx[0]])return {k:'swap',pair};
+  }
+  const cons=x=>x.replace(/[aeiouy]/g,'');
+  if(cons(a)===cons(b))return {k:'vowel',pair};
+  const dm=diffMid(a,b);
+  // 只在词尾错（错的那段一直到最后 2 个字母以内）
+  if(dm.p>=3&&dm.q<=2&&dm.p>=a.length*.5&&a.length-dm.p<=5&&b.length-dm.p<=5)return {k:'ending',pair};
+  if(d===1)return {k:'oneletter',pair};
+  return {k:'several',pair};
+}
+
+function markDiff(a,b){
+  const dm=diffMid(a,b);
+  const one=(s,len)=>escHtml(s.slice(0,dm.p))+(len?'<mark>'+escHtml(s.slice(dm.p,s.length-dm.q))+'</mark>':'<mark>&nbsp;</mark>')+escHtml(s.slice(s.length-dm.q));
+  return {c:one(a,dm.exp.length),t:one(b,dm.got.length)};
+}
+
+function analyzeMisses(){
+  const {list,sessions,extra}=collectMisses();
+  const cats={},conf={};
+  list.sort((x,y)=>y.at-x.at);
+  list.forEach(e=>{
+    const r=classifyMiss(e.w,e.t);
+    (cats[r.k]=cats[r.k]||[]).push(e);
+    if(r.pair&&r.k!=='plural'){
+      const dm=diffMid(r.pair.a,r.pair.b);
+      if(dm.exp.length<=3&&dm.got.length<=3&&(dm.exp||dm.got)){
+        const key=(dm.exp||'∅')+' → '+(dm.got||'∅');
+        const o=conf[key]=conf[key]||{n:0,ex:[]};
+        o.n++;if(o.ex.length<4&&!o.ex.some(x=>x.a===r.pair.a))o.ex.push(r.pair);
+      }
+    }
+  });
+  return {list,sessions,extra,cats,conf};
+}
+
+function wordInfo(w){
+  const e=getWb()[String(w).toLowerCase()];
+  if(e)return {w,p:e.phon||'',m:e.mean||''};
+  for(const ch in VOCAB){const v=vocabLookup(ch,w);if(v)return {w,p:v.p,m:v.m};}
+  return {w,p:'',m:''};
+}
+let lastPatterns=null;
+function practicePattern(k){
+  const a=lastPatterns&&lastPatterns.cats[k];if(!a)return;
+  const seen=new Set(),words=[];
+  a.forEach(e=>{const key=e.w.toLowerCase();if(!seen.has(key)){seen.add(key);words.push(wordInfo(e.w));}});
+  startDict(null,words);
+}
+function patternNoteLine(k){
+  const a=lastPatterns.cats[k]||[],info=PATTERN_INFO[k];
+  const ex=[];const seen=new Set();
+  a.forEach(e=>{if(ex.length<3&&e.t&&!seen.has(e.w)){seen.add(e.w);ex.push(`${usSpell(e.w)} (wrote ${e.t})`);}});
+  return `**${info.l}** ×${a.length}${ex.length?' — e.g. '+ex.join(', '):''}`;
+}
+function confNoteLine(key){
+  const o=lastPatterns.conf[key];
+  return `\`${key}\` ×${o.n} — ${o.ex.map(x=>`${x.a} (wrote ${x.b})`).join(', ')}`;
+}
+function addPatternNote(btn,kind,key){
+  appendNote(kind==='conf'?confNoteLine(key):patternNoteLine(key));
+  if(btn){btn.textContent='✓ Added';btn.disabled=true;setTimeout(()=>{btn.textContent='+ Note';btn.disabled=false;},1500);}
+}
+
+function renderPatterns(){
+  const el=document.getElementById('wbv-patterns');if(!el)return;
+  const A=lastPatterns=analyzeMisses();
+  const v=viewRound();
+  const total=A.list.length;
+  if(!total){
+    el.innerHTML=`<div class="pt-empty">No mistakes to analyse${v?' in Round '+v:''} yet.<br>
+      Patterns are worked out from what you typed in every dictation, mistake practice and review.</div>`;
+    return;
+  }
+  const typed=total-(A.cats.blank||[]).length;
+  let h=`<div class="pt-meta">${total} mistake${total===1?'':'s'} from ${A.sessions} dictation${A.sessions===1?'':'s'}${A.extra?` and ${A.extra} from practice / review`:''}${v?' · Round '+v:' · all rounds'} — change with the round bar at the top</div>`;
+
+  // 1. 错误类型
+  h+=`<div class="pt-sec"><div class="pt-h">What kind of mistakes</div><div class="pt-sub">Worked out automatically by comparing what you typed with the answer</div>`;
+  const max=Math.max(...PATTERNS.map(([k])=>(A.cats[k]||[]).length));
+  // 最多的排前面
+  [...PATTERNS].sort((x,y)=>(A.cats[y[0]]||[]).length-(A.cats[x[0]]||[]).length).forEach(([k,l,d])=>{
+    const a=A.cats[k]||[];if(!a.length)return;
+    const pct=Math.round(a.length/total*100);
+    const seen=new Set(),ex=[];
+    a.forEach(e=>{const key=e.w.toLowerCase();if(ex.length<4&&!seen.has(key)){seen.add(key);ex.push(e);}});
+    const uniq=new Set(a.map(e=>e.w.toLowerCase())).size;
+    const exHtml=k==='blank'
+      ?ex.map(e=>`<span class="c">${escHtml(usSpell(e.w))}</span>`).join('')
+      :ex.map(e=>{const x=markDiff(canonAns(usSpell(e.w).split(' / ')[0]),canonAns(e.t));return `<span><span class="c">${x.c}</span> <span class="t">← ${x.t}</span></span>`;}).join('');
+    h+=`<div class="pt-row">
+      <div class="pt-line"><span class="pt-lbl">${l}</span><span class="pt-bar"><div style="width:${Math.round(a.length/max*100)}%"></div></span><span class="pt-n">${a.length} · ${pct}%</span></div>
+      <div class="pt-desc">${d}</div>
+      <div class="pt-ex">${exHtml}</div>
+      <div class="pt-act"><button type="button" class="sort-btn" onclick="practicePattern('${k}')">Practice ${uniq} word${uniq===1?'':'s'}</button>
+        <button type="button" class="sort-btn" onclick="addPatternNote(this,'cat','${k}')">+ Note</button></div>
+    </div>`;
+  });
+  h+='</div>';
+
+  // 2. 最常见的字母混淆
+  const confs=Object.entries(A.conf).filter(([,o])=>o.n>=2).sort((x,y)=>y[1].n-x[1].n).slice(0,12);
+  if(confs.length){
+    h+=`<div class="pt-sec"><div class="pt-h">Letters you mix up most</div><div class="pt-sub">correct → what you wrote (∅ = left out) · seen at least twice</div><div class="pt-grid">`;
+    confs.forEach(([key,o])=>{
+      h+=`<div class="pt-cf"><span class="n">×${o.n}</span><b>${escHtml(key)}</b>
+        <div class="w">${o.ex.map(x=>escHtml(x.a)).join(', ')}</div>
+        <div class="pt-act" style="margin-top:6px"><button type="button" class="sort-btn" onclick="addPatternNote(this,'conf',${escHtml(JSON.stringify(key))})">+ Note</button></div></div>`;
+    });
+    h+='</div></div>';
+  }
+
+  // 3. 自己标的错因
+  const wb=getWb(),tc={};let tagged=0,inRound=0;
+  Object.values(wb).forEach(e=>{
+    if(v&&!(e.rounds||[1]).includes(v))return;
+    inRound++;
+    const t=wordTags(e)[0];if(t){tc[t]=(tc[t]||0)+1;tagged++;}
+  });
+  if(inRound){
+    h+=`<div class="pt-sec"><div class="pt-h">Your own tags</div><div class="pt-sub">${tagged} of ${inRound} word${inRound===1?'':'s'} in the mistake list tagged</div>`;
+    const tmax=Math.max(1,...Object.values(tc));
+    TAGS.forEach(t=>{
+      const n=tc[t[0]]||0;
+      h+=`<div class="pt-row" style="padding:7px 12px"><div class="pt-line"><span class="pt-lbl">${t[1]} ${t[2]}</span><span class="pt-bar"><div style="width:${Math.round(n/tmax*100)}%;background:var(--accent)"></div></span><span class="pt-n">${n}</span></div></div>`;
+    });
+    h+='</div>';
+  }
+
+  // 4. 错得最多的词
+  const top=Object.values(wb).filter(e=>!v||(e.rounds||[1]).includes(v)).sort((a,b)=>b.n-a.n).slice(0,10).filter(e=>e.n>1);
+  if(top.length){
+    h+=`<div class="pt-sec"><div class="pt-h">Missed most often</div><div class="pt-ex" style="margin-top:0">`+
+      top.map(e=>`<span><span class="c">${escHtml(usSpell(e.word))}</span> <span class="t">×${e.n}</span></span>`).join('')+`</div></div>`;
+  }
+  el.innerHTML=h;
+}
+
+// ── 笔记：一份 Markdown，自动保存、同步（后改的为准；被别的设备覆盖时留一份备份）
+const NOTES_KEY='wl3_notes',NOTES_BAK_KEY='wl3_notes_bak';
+const NOTES_TEMPLATE=`## My mistake patterns
+
+### Spelling habits
+-
+
+### Sounds I mishear
+-
+
+### Word forms (plural -s, -ed, endings)
+-
+
+### Watch out for in the exam
+- [ ] Check plural -s
+- [ ] Check spelling of names and places
+`;
+function getNotes(){const n=getLS(NOTES_KEY);return n&&typeof n.text==='string'?n:null;}
+function mergeNotes(a,b){
+  const x=a&&typeof a.text==='string'?a:null,y=b&&typeof b.text==='string'?b:null;
+  if(!x)return y;if(!y)return x;
+  return (y.at||0)>(x.at||0)?y:x;
+}
+function applyNotes(n){
+  const cur=getNotes();
+  if(!n){return;}
+  // 只有这台设备上还没上传的修改被覆盖时才留备份（正常的另一台设备更新不提示）
+  if(cur&&cur.text!==n.text&&cur.text.trim()&&(cur.at||0)<(n.at||0)&&cur.dev===deviceId()&&(cur.at||0)>(syncCfg().lastSync||0)){
+    setLS(NOTES_BAK_KEY,{text:cur.text,at:cur.at,saved:Date.now()});
+  }
+  setLS(NOTES_KEY,n);
+}
+let notesTimer=null,notesDirty=false,notesMode=localStorage.getItem('wl3_notes_mode')||'edit';
+function notesInput(){
+  notesDirty=true;
+  const s=document.getElementById('nt-saved');if(s)s.textContent='Editing…';
+  if(notesTimer)clearTimeout(notesTimer);
+  notesTimer=setTimeout(flushNotes,700);
+}
+function flushNotes(){
+  if(notesTimer){clearTimeout(notesTimer);notesTimer=null;}
+  const ta=document.getElementById('nt-text');if(!ta||!notesDirty)return;
+  notesDirty=false;
+  const cur=getNotes(),text=ta.value;
+  if(cur?cur.text===text:text===NOTES_TEMPLATE||!text.trim())return;
+  setLS(NOTES_KEY,{text,at:Date.now(),dev:deviceId()});
+  markSyncDirty();
+  const s=document.getElementById('nt-saved');if(s)s.textContent='Saved '+fmtClock(Date.now());
+}
+function appendNote(line){
+  const ta=document.getElementById('nt-text');
+  if(ta&&wbView==='notes')flushNotes();
+  const cur=getNotes();
+  let text=cur?cur.text:NOTES_TEMPLATE;
+  const head='### From Patterns';
+  if(!text.includes(head))text=text.replace(/\s*$/,'')+'\n\n'+head+'\n';
+  text=text.replace(/\s*$/,'')+'\n- '+line+'\n';
+  setLS(NOTES_KEY,{text,at:Date.now(),dev:deviceId()});
+  markSyncDirty();
+}
+function setNotesMode(m){
+  flushNotes();
+  notesMode=m;localStorage.setItem('wl3_notes_mode',m);
+  renderNotes(true);
+}
+function renderNotes(force){
+  const ta=document.getElementById('nt-text'),pv=document.getElementById('nt-preview');if(!ta)return;
+  const n=getNotes();
+  const text=n?n.text:NOTES_TEMPLATE;
+  // 正在打字时不要被同步打断
+  if(force||!notesDirty&&document.activeElement!==ta)ta.value=text;
+  document.getElementById('nt-mode-edit').classList.toggle('on',notesMode==='edit');
+  document.getElementById('nt-mode-preview').classList.toggle('on',notesMode==='preview');
+  ta.style.display=notesMode==='edit'?'':'none';
+  pv.style.display=notesMode==='preview'?'':'none';
+  if(notesMode==='preview')pv.innerHTML=mdRender(ta.value)||'<span style="color:var(--dim)">Nothing here yet</span>';
+  const s=document.getElementById('nt-saved');
+  if(s&&!notesTimer)s.textContent=n&&n.at?'Saved '+fmtTime(n.at):'';
+  const bak=getLS(NOTES_BAK_KEY),bk=document.getElementById('nt-bak');
+  if(bak&&bak.text&&Date.now()-(bak.saved||0)<7*864e5&&bak.text!==text){
+    bk.innerHTML=`<div class="nt-bak">Your other device's newer notes replaced this device's version from ${fmtTime(bak.at)}.
+      <button type="button" class="sort-btn" onclick="restoreNotesBak()">Restore this device's version</button>
+      <button type="button" class="sort-btn" onclick="localStorage.removeItem('${NOTES_BAK_KEY}');renderNotes()">Dismiss</button></div>`;
+  }else bk.innerHTML='';
+}
+function restoreNotesBak(){
+  const bak=getLS(NOTES_BAK_KEY);if(!bak||!bak.text)return;
+  const cur=getNotes();
+  // 两份都保留：恢复的放前面，另一台设备的接在后面
+  const text=bak.text.replace(/\s*$/,'')+(cur&&cur.text.trim()?'\n\n---\n<!-- from your other device -->\n'+cur.text:'')+'\n';
+  setLS(NOTES_KEY,{text,at:Date.now(),dev:deviceId()});
+  localStorage.removeItem(NOTES_BAK_KEY);
+  markSyncDirty();renderNotes(true);
+}
+function downloadNotes(){
+  flushNotes();
+  const n=getNotes();const text=n?n.text:NOTES_TEMPLATE;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
+  a.download='mistake-notes.md';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+
+// 很小的 Markdown 渲染：标题、列表、待办、引用、粗体、斜体、代码、分隔线
+function mdInline(s){
+  return s.replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+    .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g,'$1<i>$2</i>')
+    .replace(/~~([^~]+)~~/g,'<s>$1</s>');
+}
+function mdRender(src){
+  const lines=escHtml(src.replace(/<!--[\s\S]*?-->/g,'')).split('\n');
+  let html='',list=null,para=[];
+  const flushP=()=>{if(para.length){html+='<p>'+para.map(mdInline).join('<br>')+'</p>';para=[];}};
+  const closeL=()=>{if(list){html+='</'+list+'>';list=null;}};
+  for(const raw of lines){
+    const l=raw.replace(/\s+$/,'');let m;
+    if(!l.trim()){flushP();closeL();continue;}
+    if((m=l.match(/^(#{1,4})\s+(.*)$/))){flushP();closeL();const n=m[1].length+1;html+=`<h${n}>${mdInline(m[2])}</h${n}>`;continue;}
+    if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){flushP();closeL();html+='<hr>';continue;}
+    if((m=l.match(/^&gt;\s?(.*)$/))){flushP();closeL();html+=`<blockquote>${mdInline(m[1])}</blockquote>`;continue;}
+    if((m=l.match(/^\s*[-*+]\s+(.*)$/))||(m=l.match(/^\s*[-*+]$/))){
+      flushP();if(list!=='ul'){closeL();html+='<ul>';list='ul';}
+      const t=m[1]||'';const cb=t.match(/^\[( |x|X)\]\s*(.*)$/);
+      if(!t.trim())continue;   // 模板里还没填的空行
+      html+=cb?`<li class="cb">${cb[1]===' '?'☐':'☑'} ${mdInline(cb[2])}</li>`:`<li>${mdInline(t)}</li>`;continue;}
+    if((m=l.match(/^\s*\d+[.)]\s+(.*)$/))){flushP();if(list!=='ol'){closeL();html+='<ol>';list='ol';}html+=`<li>${mdInline(m[1])}</li>`;continue;}
+    closeL();para.push(l);
+  }
+  flushP();closeL();
+  return html;
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&wbView==='notes')flushNotes();});
+window.addEventListener('pagehide',()=>{if(wbView==='notes')flushNotes();});
+
 // 切走 / 关闭页面时保存（要在同步的监听之前注册，这样离开时能一起上传）
 document.addEventListener('visibilitychange',()=>{
   if(!document.getElementById('sc-dict').classList.contains('on'))return;
