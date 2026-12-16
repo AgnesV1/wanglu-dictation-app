@@ -127,6 +127,11 @@ Recommended browsers: Chrome / Edge / Safari.
 
 ## Changelog
 
+### v1.18
+- Fix: mistake counts ("missed N×") could be multiplied when a backup was imported on a synced device, or a browser with existing data got a new device ID. Each device now keeps its own count and uploads that, instead of working it out from the total
+- One-time repair: counts more than double the real number of misses (from dictation history and practice/review records) are set back to the real number; the repaired counts are written to the cloud and every device takes them on its next sync
+- Fix: the same dictation saved twice (same chapter, same answers, within 6 hours, e.g. finished again on a second device that still had it open) now shows once in history
+
 ### v1.17
 - New **Drills** tab
   - **Spelling traps**: the whole corpus grouped into 13 common spelling traps, tricky letters marked, tap a word to hear it; your accuracy per trap, *Weakest first* sorting, and drills of 20 (missed words first), only the ones wrong last time, or all

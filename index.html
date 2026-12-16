@@ -6939,6 +6939,10 @@ function getHist(){return getLS('wl3_hist');}
 function saveHist(h){setLS('wl3_hist',h);markSyncDirty();}
 function getWb(){return getLS('wl3_wb');}
 function saveWb(w){setLS('wl3_wb',w);markSyncDirty();}
+// 本机自己错的次数（e.own）单独记：同步时直接上传它，不再用「总数 − 其他设备」去推算。
+// 以前的推算法在导入备份或设备 ID 变了的时候，会把别的设备的次数也算成本机的，导致错词次数翻倍。
+// 还没同步过的旧数据没有 own：第一次同步时按旧办法算一次，之后以云端记录为准。
+function bumpOwn(e){if(e.own!==undefined)e.own=(e.own||0)+1;}
 
 function recordResult(chap,pct,correct,total,wrongWords,allResults,mode){
   const h=getHist();
@@ -6981,7 +6985,7 @@ function missWord(wb,word,phon,mean,chap){
   const isNew=!wb[k];
   if(isNew)wb[k]={word,phon,mean,chap,n:0,d:''};
   const e=wb[k];
-  e.n++;e.d=new Date().toLocaleDateString('zh-CN');
+  e.n++;bumpOwn(e);e.d=new Date().toLocaleDateString('zh-CN');
   e.rounds=[...new Set([...(isNew?[]:wbRounds(e)),curRound()])].sort((a,b)=>a-b);
   const s=srsOf(e);
   e.srs={st:0,due:addDays(SRS_GAPS[0]),last:Date.now(),day:s.day||'',mast:0};
@@ -8731,7 +8735,7 @@ function srsAnswer(word,ok){
     else{s.due=addDays(SRS_GAPS[s.st]);res='up';}
   }else{
     s.st=0;s.mast=0;s.due=addDays(SRS_GAPS[0]);res='reset';
-    e.n=(e.n||0)+1;
+    e.n=(e.n||0)+1;bumpOwn(e);
     e.d=new Date().toLocaleDateString('zh-CN');
     e.rounds=[...new Set([...wbRounds(e),curRound()])].sort((a,b)=>a-b);
   }
@@ -8938,7 +8942,8 @@ function doImport(){
       const n=r.c?sumCounts(r.c):(parseInt(r.n,10)||0);
       const key=String(r.word).toLowerCase();
       const cur=wb[key];
-      if(!cur){wb[key]=mergeWbMeta({word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n,d:r.d||''},r);}
+      // 开着同步时，导入的次数不算本机的（own:0）：它们来自另一台设备，那台设备会自己上传，算进来就会翻倍
+      if(!cur){wb[key]=mergeWbMeta(Object.assign({word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n,d:r.d||''},syncCfg().token?{own:0}:{}),r);}
       else{cur.n=Math.max(cur.n||0,n);if(wbDateNum(r.d)>wbDateNum(cur.d))cur.d=r.d;mergeWbMeta(cur,r);}
     });
     setLS('wl3_wb',wb);
@@ -9001,6 +9006,56 @@ function wbDateNum(d){
   return m?(+m[1])*10000+(+m[2])*100+(+m[3]):0;
 }
 
+// ── 错词次数修正（一次性） ──
+// 每个词的真实错误次数 = 章节听写历史里错的次数 + 练习 / 复习 / 训练的错误记录。
+// 记录的次数比这个多出一倍以上的，就是被重复累加了，改回真实次数。
+const WB_FIX_KEY='wl3_wb_fix',WB_FIX=1;
+function wbFixLocal(){return parseInt(localStorage.getItem(WB_FIX_KEY)||'0',10)||0;}
+function trueMissCounts(hist,misslog){
+  const t={};
+  Object.keys(hist||{}).forEach(ch=>(hist[ch]||[]).forEach(s=>{
+    new Set((s.wrong||[]).map(w=>String(w.w||'').toLowerCase())).forEach(k=>{if(k)t[k]=(t[k]||0)+1;});
+  }));
+  (misslog||[]).forEach(e=>{const k=String(e.w||'').toLowerCase();if(k)t[k]=(t[k]||0)+1;});
+  return t;
+}
+// doc=true：云端格式（每台设备一个计数 c）；否则本地格式（n）
+function repairWbCounts(wb,hist,misslog,doc){
+  const t=trueMissCounts(hist,misslog),dev=deviceId();let fixed=0;
+  Object.keys(wb).forEach(k=>{
+    const r=wb[k],cur=doc?sumCounts(r.c):(parseInt(r.n,10)||0),real=Math.max(t[k]||0,1);
+    if(cur<=real*2)return;
+    if(doc)r.c={[dev]:real};else{r.n=real;if(r.own!==undefined)r.own=real;}
+    fixed++;
+  });
+  return fixed;
+}
+// 没开同步的设备：打开时直接修本地数据（开了同步的在同步时修，修完写回云端）
+function repairLocalData(){
+  if(wbFixLocal()>=WB_FIX||syncCfg().token)return;
+  const hist=mergeHist(getHist(),{});
+  setLS('wl3_hist',hist);
+  const wb=getWb();
+  if(repairWbCounts(wb,hist,getMisslog(),false))setLS('wl3_wb',wb);
+  setLS(WB_FIX_KEY,WB_FIX);
+}
+
+// 同一次听写被存了两遍（比如另一台设备上还开着同一章，载入了同步过去的进度又点了 Finish）：
+// 同一章、同一模式、6 小时内、每个答案都一模一样的，只留第一条
+function sessSig(s){
+  const list=Array.isArray(s.all)&&s.all.length?s.all:Array.isArray(s.wrong)?s.wrong:null;
+  if(!list)return null;
+  return (s.mode||'normal')+'|'+s.correct+'/'+s.total+'|'+list.map(x=>String(x.w||'')+'='+String(x.typed||'')).join('\u0001');
+}
+function dropDupSessions(list){
+  const kept=[];
+  list.forEach(s=>{
+    const sig=sessSig(s),t=Date.parse(s.date)||0;
+    if(sig&&t&&kept.some(p=>sessSig(p)===sig&&Math.abs((Date.parse(p.date)||0)-t)<6*3600000))return;
+    kept.push(s);
+  });
+  return kept;
+}
 function sessKey(s){return s.date||('legacy_'+s.n+'_'+s.pct+'_'+(s.correct??'')+'_'+(s.total??''));}
 function mergeHist(a,b){
   const out={};
@@ -9010,7 +9065,7 @@ function mergeHist(a,b){
     [...((a&&a[ch])||[]),...((b&&b[ch])||[])].forEach(s=>{
       if(s&&typeof s==='object'&&!map.has(sessKey(s)))map.set(sessKey(s),s);
     });
-    const list=[...map.values()].sort((x,y)=>(Date.parse(x.date)||0)-(Date.parse(y.date)||0));
+    const list=dropDupSessions([...map.values()].sort((x,y)=>(Date.parse(x.date)||0)-(Date.parse(y.date)||0)));
     out[ch]=list.map((s,i)=>Object.assign({},s,{n:i+1}));
   });
   return out;
@@ -9066,7 +9121,7 @@ function localWbDoc(){
     const r=wb[k],oc=others[k]||{};
     const c=Object.assign({},oc);
     delete c[dev];
-    const mine=Math.max(0,(parseInt(r.n,10)||0)-sumCounts(c));
+    const mine=r.own!==undefined?Math.max(0,parseInt(r.own,10)||0):Math.max(0,(parseInt(r.n,10)||0)-sumCounts(c));
     if(mine>0)c[dev]=mine;
     out[k]=mergeWbMeta({word:r.word,phon:r.phon,mean:r.mean,chap:r.chap,d:r.d||'',c},r);
   });
@@ -9103,7 +9158,7 @@ function applyWbDoc(doc){
   const dev=deviceId(),wb={},others={};
   Object.keys(doc).forEach(k=>{
     const r=doc[k];
-    wb[k]=mergeWbMeta({word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n:sumCounts(r.c),d:r.d||''},r);
+    wb[k]=mergeWbMeta({word:r.word,phon:r.phon||'',mean:r.mean||'',chap:r.chap||'',n:sumCounts(r.c),own:parseInt((r.c||{})[dev],10)||0,d:r.d||''},r);
     const oc=Object.assign({},r.c);delete oc[dev];
     others[k]=oc;
   });
@@ -9212,13 +9267,18 @@ async function readSyncGist(id){
 
 function buildMergedDoc(remote){
   const hist=mergeHist(getHist(),unpackHist(remote&&remote.hist));
-  const wb=mergeWbDocs(localWbDoc(),(remote&&remote.wb)||{});
+  const remoteWb=(remote&&remote.wb)||{},remoteFix=(remote&&remote.wbFix)||0;
+  const local=localWbDoc();
+  // 云端已经修正过计数、本机还没跟上：错词次数以云端为准（否则本机旧的大数字会按「取最大」又合并回去）
+  if(remoteFix>=WB_FIX&&wbFixLocal()<WB_FIX)Object.keys(local).forEach(k=>{if(remoteWb[k])local[k].c=Object.assign({},remoteWb[k].c);});
+  const wb=mergeWbDocs(local,remoteWb);
   const rounds=mergeRounds(getRounds(),remote&&remote.rounds);
   const drafts=mergeDrafts(getDrafts(),remote&&remote.drafts);
   const notes=mergeNotes(getNotes(),remote&&remote.notes);
   const misslog=mergeMisslog(getMisslog(),remote&&remote.misslog);
   const drilllog=mergeDrilllog(getDrilllog(),remote&&remote.drilllog);
-  return {hist,wb,rounds,drafts,notes,misslog,drilllog};
+  if(remoteFix<WB_FIX)repairWbCounts(wb,hist,misslog,true);
+  return {hist,wb,rounds,drafts,notes,misslog,drilllog,remoteFix};
 }
 
 function setSyncState(s,text){
@@ -9297,8 +9357,9 @@ async function syncOnce(){
   setLS(DRILLLOG_KEY,merged.drilllog);
   const changedLocal=before!==snap();
 
-  const doc={app:'wanglu-dictation',v:2,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds,drafts:merged.drafts,notes:merged.notes,misslog:merged.misslog,drilllog:merged.drilllog};
-  const same=remote&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null,d:remote.drafts||{},n:remote.notes||null,m:remote.misslog||[],x:remote.drilllog||[]})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null,d:doc.drafts,n:doc.notes||null,m:doc.misslog,x:doc.drilllog});
+  setLS(WB_FIX_KEY,WB_FIX);
+  const doc={app:'wanglu-dictation',v:2,wbFix:WB_FIX,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds,drafts:merged.drafts,notes:merged.notes,misslog:merged.misslog,drilllog:merged.drilllog};
+  const same=remote&&(remote.wbFix||0)>=WB_FIX&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null,d:remote.drafts||{},n:remote.notes||null,m:remote.misslog||[],x:remote.drilllog||[]})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null,d:doc.drafts,n:doc.notes||null,m:doc.misslog,x:doc.drilllog});
   if(!same){
     doc.updatedAt=new Date().toISOString();
     doc.updatedBy=deviceId();
@@ -10480,6 +10541,7 @@ initAudioSettingsUI();
 renderHome();
 renderRoundBar();
 updateReviewBadge();
+repairLocalData();
 initSync();
 </script>
 </body>
