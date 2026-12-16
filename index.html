@@ -237,6 +237,45 @@ canvas{display:block;}
 .pt-cf b{font-family:var(--mono);font-size:14px;}
 .pt-cf .n{float:right;font-family:var(--mono);font-size:11px;color:var(--dim);}
 .pt-cf .w{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px;overflow-wrap:anywhere;}
+/* DRILLS */
+.dr-card{padding:12px 14px;scroll-margin-top:12px;transition:border-color .3s;}
+.dr-card.focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;}
+.dr-head{display:flex;align-items:baseline;gap:10px;}
+.dr-title{font-size:14px;font-weight:700;flex:1;}
+.dr-tip{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.5;}
+.dr-tip b{color:var(--gb);font-weight:700;}
+.dr-rec{font-size:11px;color:var(--dim);margin-top:6px;font-family:var(--mono);}
+.dr-rec .g{color:var(--gb);} .dr-rec .y{color:var(--yellow);} .dr-rec .r{color:var(--rb);}
+.dr-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center;}
+.dr-chip{font-family:var(--mono);font-size:12px;padding:2px 7px;border-radius:5px;background:var(--bg2);border:1px solid var(--border);cursor:pointer;white-space:nowrap;}
+.dr-chip:hover{border-color:var(--accent);}
+.dr-chip mark{background:rgba(210,153,34,.3);color:inherit;border-radius:2px;padding:0 1px;}
+.dr-chip.miss{border-color:rgba(248,81,73,.55);}
+.dr-chip.ok{border-color:rgba(63,185,80,.4);}
+.dr-more{background:none;border:none;color:var(--accent);font-size:11px;cursor:pointer;padding:2px 4px;font-family:var(--sans);}
+.dr-card .pt-act{margin-top:10px;flex-wrap:wrap;align-items:center;}
+.hf-ctl{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.hf-ctl .sort-btns{flex-wrap:wrap;}
+.hf-lbl{font-size:11px;color:var(--dim);width:38px;}
+.hf-acts{margin:12px 0 14px;}
+.hf-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--border);}
+.hf-dot.new{background:var(--border);} .hf-dot.miss{background:var(--rb);} .hf-dot.shaky{background:var(--yellow);} .hf-dot.ok{background:var(--gb);}
+.hf-list{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel);}
+.hf-row{display:grid;grid-template-columns:34px 26px minmax(90px,1.1fr) minmax(70px,1fr) minmax(60px,1.2fr) 40px 56px;align-items:center;gap:6px;
+  padding:6px 10px;border-bottom:1px solid var(--border);cursor:pointer;font-size:12px;}
+.hf-row:last-child{border-bottom:none;}
+.hf-row:hover{background:var(--bg2);}
+.hf-row.open{background:var(--bg2);}
+.hf-rank{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right;}
+.hf-say{background:none;border:none;cursor:pointer;font-size:13px;padding:0;opacity:.75;}
+.hf-say:hover{opacity:1;}
+.hf-w{font-family:var(--mono);font-weight:700;font-size:13px;overflow-wrap:anywhere;}
+.hf-p{font-family:var(--mono);color:var(--dim);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hf-m{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hf-n{font-family:var(--mono);font-size:11px;color:var(--accent);text-align:right;}
+.hf-st{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;}
+.hf-ex{grid-column:3/-1;font-size:11.5px;color:var(--dim);line-height:1.6;padding:2px 0 4px;}
+.hf-ex span:not(.hf-sec){font-family:var(--mono);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:0 5px;margin:0 4px 3px 0;display:inline-block;}
 .pt-empty{text-align:center;color:var(--dim);padding:40px 10px;font-size:13px;line-height:1.7;}
 .nt-saved{font-size:11px;color:var(--dim);font-family:var(--mono);}
 .nt-text{display:block;width:100%;min-height:52vh;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;
@@ -416,6 +455,15 @@ body.no-roundbar .roundbar{display:none;}
   .rb-speed select{padding:1px 4px;}
 
   .home-wrap,.stats-wrap,.wb-wrap,.res-wrap{padding:14px 12px 28px;}
+  .hf-row{grid-template-columns:28px 22px 1fr 34px 50px;row-gap:1px;padding:7px 8px;}
+  .hf-p{display:none;}
+  .hf-m{grid-column:3;grid-row:2;font-size:11px;}
+  .hf-n{grid-column:4;grid-row:1/3;} .hf-st{grid-column:5;grid-row:1/3;}
+  .hf-rank,.hf-say{grid-row:1/3;}
+  .hf-ex{grid-column:3/-1;grid-row:3;}
+  .hf-lbl{width:auto;flex-basis:100%;}
+  .dr-card{padding:11px 12px;}
+  .dr-chip{font-size:13px;padding:3px 8px;}
   .home-hero{margin-bottom:10px;}
   .home-hero h1{font-size:16px;}
   .home-hero p{display:none;}
@@ -540,6 +588,7 @@ body.no-roundbar .roundbar{display:none;}
     <div class="topbar-sep"></div>
     <button class="tab on" id="tab-home" onclick="toHome()"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg></span><span class="tab-tx">Chapters</span></button>
     <button class="tab" id="tab-review" onclick="toReview()"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg><span class="tab-badge" id="rv-badge" style="display:none"></span></span><span class="tab-tx">Review</span></button>
+    <button class="tab" id="tab-drill" onclick="toDrills()"><span class="tab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span class="tab-tx">Drills</span></button>
     <button class="tab" id="tab-wb" onclick="toWb()"><span class="tab-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><span class="tab-tx">Mistakes</span></button>
     <button class="tab" id="tab-import" onclick="toImport()"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/></svg></span><span class="tab-tx">Sync / Data</span></button>
     <button class="sync-badge" id="sync-badge" onclick="toImport()" title="Sync status — click for details">☁ Sync off</button>
@@ -663,7 +712,7 @@ body.no-roundbar .roundbar{display:none;}
     <div class="screen" id="sc-dict">
       <div class="dict-wrap">
         <div class="dict-strip">
-          <button class="back-btn" onclick="toHome()">← Back</button>
+          <button class="back-btn" onclick="dictBack()">← Back</button>
           <span class="dict-chap" id="d-chap"></span>
           <span class="dict-meta" id="d-meta"></span>
           <button class="audio-btn" id="btn-play" onclick="playActiveWord()" title="Play current word (F2)">🔊<span class="ab-txt"> Play</span></button>
@@ -768,6 +817,17 @@ body.no-roundbar .roundbar{display:none;}
       </div>
     </div>
     <!-- WORDBOOK -->
+    <div class="screen" id="sc-drill">
+      <div class="wb-wrap">
+        <div class="wb-views" id="dr-views">
+          <button type="button" class="wbv on" data-v="traps" onclick="setDrView('traps')">Spelling traps</button>
+          <button type="button" class="wbv" data-v="hf" onclick="setDrView('hf')">High-frequency</button>
+        </div>
+        <div id="drv-traps"></div>
+        <div id="drv-hf" style="display:none"></div>
+      </div>
+    </div>
+
     <div class="screen" id="sc-wb">
       <div class="wb-wrap">
         <div class="wb-views" id="wb-views">
@@ -6812,6 +6872,7 @@ const US_SPELL=(()=>{
   // -tre → -ter
   ['centre','theatre','metre','litre','fibre','calibre','lustre','meagre','sombre','spectre','kilometre','centimetre','millimetre']
     .forEach(w=>{const u=w.replace(/tre$/,'ter');add(w,u);add(w+'s',u+'s');});
+  add('centred','centered');add('centring','centering');add('theatregoer','theatergoer');
   // -ise / -isation → -ize / -ization
   ['organis','realis','recognis','apologis','criticis','emphasis','memoris','summaris','prioritis','minimis','maximis',
    'categoris','customis','standardis','sterilis','specialis','socialis','synthesis','fertilis','tranquilis','modernis',
@@ -6870,7 +6931,7 @@ function fmtDate(d){return d.toLocaleDateString('en-US',{month:'short',day:'nume
 function fmtDateFull(d){return d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});}
 
 // ── STATE ──
-let reviewMode=false,sessionMissed=new Set();
+let reviewMode=false,sessionMissed=new Set(),curDrill=null,lastDrillRun=null;
 let curChap=null,curWords=[],wbMode=false,curShuffle=false,wbSortBy='count',alignmentHistory=[],activeInputIndex=0;
 
 // ── STORAGE ──
@@ -6948,6 +7009,7 @@ function activateTab(id){
   if(el)el.classList.add('on');
 }
 
+function dictBack(){if(curDrill)toDrills();else toHome();}
 function toHome(){leaveDict();stopBlock();renderHome();renderRoundBar();updateReviewBadge();showScreen('home');activateTab('home');}
 function toWb(){leaveDict();stopBlock();renderWb();renderRoundBar();updateReviewBadge();showScreen('wb');activateTab('wb');}
 
@@ -7215,6 +7277,7 @@ function startDict(chap,words,opts){
   curChap=chap;
   curShuffle=!!(opts&&opts.shuffle);
   reviewMode=!!(opts&&opts.review);
+  curDrill=(opts&&opts.drill)||null;
   sessionMissed=new Set();
   wbMode=!!words&&!curShuffle;
   curWords=words?[...words]:[...VOCAB[chap]];
@@ -7235,7 +7298,7 @@ function startDict(chap,words,opts){
   const today=fmtDateFull(new Date());
 
   const rTag=`R${curRound()}`;
-  qs('#d-chap').textContent=reviewMode?"Today's review":curShuffle?`Chapter ${chap} · Shuffled`:(wbMode?'Mistake practice':`Chapter ${chap}`);
+  qs('#d-chap').textContent=curDrill?'Drill · '+curDrill.label:reviewMode?"Today's review":curShuffle?`Chapter ${chap} · Shuffled`:(wbMode?'Mistake practice':`Chapter ${chap}`);
   qs('#d-meta').textContent=wbMode?today:(curShuffle?`${rTag} · Shuffled test · Attempt #${sessionNum} · ${today}`:`${rTag} · Attempt #${sessionNum} · ${today}`);
   qs('#d-footer-info').textContent=reviewMode
     ?'Review · Type the word, Enter for next · Blanks are skipped and stay due'
@@ -7245,7 +7308,7 @@ function startDict(chap,words,opts){
 
   buildRows();
   showScreen('dict');
-  activateTab('home');
+  activateTab(curDrill?'drill':'home');
   if(resume&&Array.isArray(resume.vals)){
     resume.vals.forEach((v,i)=>{const el=document.getElementById('inp-'+i);if(el&&v)el.value=v;});
     const at=Math.min(Math.max(0,resume.idx|0),curWords.length-1);
@@ -7430,7 +7493,7 @@ function checkAll(){
       icoEl.textContent='·';
       if(reviewMode)return;   // 复习时留空 = 跳过，不揭晓答案、不算错
       ansEl.innerHTML=missHtml(w.w,'');ansEl.className='row-answer reveal-err';
-      missWord(wb,w.w,w.p,w.m,curChap);
+      missWord(wb,w.w,w.p,w.m,curChap||w.ch);
       misses.push(i);
     } else if(isOk(val,w.w)){
       inp.className='row-input ok';
@@ -7442,7 +7505,7 @@ function checkAll(){
       inp.className='row-input err';
       ansEl.innerHTML=missHtml(w.w,val);ansEl.className='row-answer reveal-err';
       icoEl.textContent='✗';
-      if(!reviewMode)missWord(wb,w.w,w.p,w.m,curChap);
+      if(!reviewMode)missWord(wb,w.w,w.p,w.m,curChap||w.ch);
       misses.push(i);
     }
   });
@@ -7492,14 +7555,17 @@ function finishDict(){
     const already=inp.classList.contains('ok')||inp.classList.contains('err')||inp.classList.contains('skip');
     let ok=false;
     if(already){ok=inp.classList.contains('ok');}
-    else{ok=val&&isOk(val,w.w);if(!val||!ok)missWord(wb,w.w,w.p,w.m,curChap);}
+    else{ok=val&&isOk(val,w.w);if(!val||!ok)missWord(wb,w.w,w.p,w.m,curChap||w.ch);}
     if(ok)correct++;else wrongWords.push({...w,typed:val});
     allResults.push({...w,typed:val,ok});
   });
   saveWb(wb);
   const pct=Math.round(correct/total*100);
   if(!wbMode&&curChap)recordResult(curChap,pct,correct,total,wrongWords,allResults,curShuffle?'shuffle':'normal');
-  else if(wbMode)logMisses(wrongWords,'practice');
+  else if(wbMode){
+    logMisses(wrongWords,curDrill?'drill':'practice');
+    if(curDrill)logDrill(curDrill.k,curWords,new Set(wrongWords.map(w=>w.w.toLowerCase())));
+  }
   if(curDraftKey){dropDraft(curDraftKey);curDraftKey=null;}
   showResults(pct,correct,total,wrongWords,allResults);
   syncSoon();
@@ -7513,7 +7579,10 @@ function showResults(pct,correct,total,wrongWords,allResults,extra){
   const today=fmtDateFull(new Date());
   const cls=pct>=80?'g':pct>=50?'y':'r';
 
-  qs('#r-meta').textContent=ex.review
+  lastDrillRun=curDrill;
+  qs('#r-meta').textContent=curDrill
+    ?`Drill · ${curDrill.label} · ${today}`
+    :ex.review
     ?`Today's review · ${today}`
     :wbMode
     ?`Mistake practice · ${today}`
@@ -7531,7 +7600,10 @@ function showResults(pct,correct,total,wrongWords,allResults,extra){
   }
   else if(!wbMode&&curChap)
     acts+=`<button class="btn btn-ghost" onclick="openStats('${curChap}')">📊 History</button>`;
-  if(wbMode)
+  if(curDrill){
+    acts=`<button class="btn btn-ghost" onclick="toDrills()">← Drills</button><button class="btn btn-ghost" onclick="drillAgain()">Another round</button>`;
+  }
+  else if(wbMode)
     acts+=`<button class="btn btn-ghost" onclick="practiceWb()">Practice again</button>`;
   else if(curShuffle)
     acts+=`<button class="btn btn-ghost" onclick="startDict('${curChap}',null,{shuffle:true})">Retake (shuffled)</button>`;
@@ -7552,6 +7624,7 @@ function showResults(pct,correct,total,wrongWords,allResults,extra){
   updateReviewBadge();
 }
 
+function drillAgain(){if(lastDrillRun&&lastDrillRun.again)lastDrillRun.again();}
 let resViewMode='wrong';
 function showResView(mode,btn){
   resViewMode=mode;
@@ -8781,6 +8854,7 @@ function refreshCurrentScreen(){
   const id=cur?cur.id:'';
   if(id==='sc-home')renderHome();
   else if(id==='sc-wb')renderWb();
+  else if(id==='sc-drill')renderDrills();
   else if(id==='sc-review')renderReview();
   else if(id==='sc-import')renderDataInfo();
   else if(id==='sc-stats'&&lastStatsChap)openStats(lastStatsChap);
@@ -8831,7 +8905,7 @@ function renderDataInfo(){
 }
 
 function exportData(){
-  const text=JSON.stringify({app:'wanglu-dictation',v:2,hist:getHist(),wb:getWb(),rounds:getRounds(),notes:getNotes(),misslog:getMisslog()});
+  const text=JSON.stringify({app:'wanglu-dictation',v:2,hist:getHist(),wb:getWb(),rounds:getRounds(),notes:getNotes(),misslog:getMisslog(),drilllog:getDrilllog()});
   const msg=document.getElementById('export-msg');
   const ok=()=>{if(msg){msg.className='sync-msg ok';msg.textContent='✓ Copied — paste it into the Import box on your other device';}};
   const fallback=()=>{
@@ -8875,6 +8949,7 @@ function doImport(){
   }
   if(data.notes)applyNotes(mergeNotes(getNotes(),data.notes));
   if(Array.isArray(data.misslog))setLS(MISSLOG_KEY,mergeMisslog(getMisslog(),data.misslog));
+  if(Array.isArray(data.drilllog))setLS(DRILLLOG_KEY,mergeDrilllog(getDrilllog(),data.drilllog));
   markSyncDirty();
   say(`✓ Imported — ${countSessions(getHist())-before} new dictation record(s)`);
   renderDataInfo();
@@ -9142,7 +9217,8 @@ function buildMergedDoc(remote){
   const drafts=mergeDrafts(getDrafts(),remote&&remote.drafts);
   const notes=mergeNotes(getNotes(),remote&&remote.notes);
   const misslog=mergeMisslog(getMisslog(),remote&&remote.misslog);
-  return {hist,wb,rounds,drafts,notes,misslog};
+  const drilllog=mergeDrilllog(getDrilllog(),remote&&remote.drilllog);
+  return {hist,wb,rounds,drafts,notes,misslog,drilllog};
 }
 
 function setSyncState(s,text){
@@ -9210,7 +9286,7 @@ async function syncOnce(){
   if(!syncCfg().token)return false;                 // 同步途中被断开
   // 拿到云端数据后，同步地读本地→合并→写回，中间不 await，避免覆盖刚产生的新记录
   const merged=buildMergedDoc(remote);
-  const snap=()=>stableStringify({h:getHist(),w:getWb(),r:getRounds(),d:getDrafts(),n:getNotes(),m:getMisslog()});
+  const snap=()=>stableStringify({h:getHist(),w:getWb(),r:getRounds(),d:getDrafts(),n:getNotes(),m:getMisslog(),x:getDrilllog()});
   const before=snap();
   setLS('wl3_hist',merged.hist);
   applyWbDoc(merged.wb);
@@ -9218,10 +9294,11 @@ async function syncOnce(){
   setLS(DRAFT_KEY,merged.drafts);
   applyNotes(merged.notes);
   setLS(MISSLOG_KEY,merged.misslog);
+  setLS(DRILLLOG_KEY,merged.drilllog);
   const changedLocal=before!==snap();
 
-  const doc={app:'wanglu-dictation',v:2,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds,drafts:merged.drafts,notes:merged.notes,misslog:merged.misslog};
-  const same=remote&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null,d:remote.drafts||{},n:remote.notes||null,m:remote.misslog||[]})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null,d:doc.drafts,n:doc.notes||null,m:doc.misslog});
+  const doc={app:'wanglu-dictation',v:2,hist:packHist(merged.hist),wb:merged.wb,rounds:merged.rounds,drafts:merged.drafts,notes:merged.notes,misslog:merged.misslog,drilllog:merged.drilllog};
+  const same=remote&&stableStringify({h:remote.hist,w:remote.wb,r:remote.rounds||null,d:remote.drafts||{},n:remote.notes||null,m:remote.misslog||[],x:remote.drilllog||[]})===stableStringify({h:doc.hist,w:doc.wb,r:doc.rounds||null,d:doc.drafts,n:doc.notes||null,m:doc.misslog,x:doc.drilllog});
   if(!same){
     doc.updatedAt=new Date().toISOString();
     doc.updatedBy=deviceId();
@@ -9482,7 +9559,7 @@ function explainWordKey(a,b){
   if(a.replace(/-/g,'')===b.replace(/-/g,''))return 'hyphen';
   const d=lev(a,b);
   if(d>Math.max(2,Math.ceil(a.length*.5)))return 'diffword';
-  const pl=(x,y)=>x===y+'s'||x===y+'es'||(x.endsWith('ies')&&x.slice(0,-3)+'y'===y);
+  const pl=(x,y)=>(x===y+'s'&&!x.endsWith('ss'))||x===y+'es'||(x.endsWith('ies')&&x.slice(0,-3)+'y'===y);   // loss / los 是双写，不是复数
   if(pl(a,b)||pl(b,a))return 'plural';
   const und=x=>x.replace(/(.)\1+/g,'$1');
   if(und(a)===und(b))return 'double';
@@ -9601,6 +9678,386 @@ function syncSoon(){
   if(gap>=SYNC_SOON_GAP)syncNow();else scheduleSync(SYNC_SOON_GAP-gap);
 }
 
+// ── 训练场（Drills）：拼写陷阱 + 高频词 ──
+// 词条的美式写法（用于找陷阱和显示）；"a=b" 取第一种
+function drillForm(w){return usSpell(String(w).split('=')[0]).trim();}
+// 在 s 里找 re 的所有匹配；g = 要标出来的那组（没有就标整段）
+function rxRanges(s,re,g){
+  const out=[],r=new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g');
+  let m;
+  while((m=r.exec(s))){
+    if(m[0]==='') {r.lastIndex++;continue;}
+    let st=m.index,txt=m[0];
+    if(g&&m[g]!==undefined){st=m.index+m[0].indexOf(m[g]);txt=m[g];}
+    out.push([st,st+txt.length]);
+  }
+  return out;
+}
+// 词尾规则：tok 以 re 结尾时，标出 re 匹配到的那段（g 组）
+function endRange(tok,re,g){
+  const m=tok.match(re);if(!m)return null;
+  const st=m.index+(g?m[0].indexOf(m[g]):0);
+  return [[st,st+(g?m[g]:m[0]).length]];
+}
+const SCHWA_WORDS=('temp(e)rature temp(e)ratures veg(e)table veg(e)tables lib(r)ary libr(a)ry libr(a)ries comf(or)table comf(or)tably categ(o)ry categ(o)ries diff(e)rent diff(e)rence diff(e)rences int(e)rest int(e)resting int(e)rested av(e)rage choc(o)late fam(i)ly fam(i)lies hist(o)ry lab(o)ratory lab(o)ratories lit(e)rature def(i)n(i)tely bus(i)ness bus(i)nesses rest(au)rant rest(au)rants secret(a)ry sep(a)rate sep(a)rately desp(e)rate mis(e)rable gen(e)ral gen(e)rally fav(o)rite fav(o)rable fav(o)rable ev(e)ry ev(e)ryone fact(o)ry fact(o)ries mem(o)ry deliv(e)ry batt(e)ry cam(e)ra cam(e)ras op(e)ra mod(e)rate corp(o)rate corp(o)ration elab(o)rate cel(e)brate cel(e)bration oc(e)an med(i)cine med(i)cal cal(e)ndar calend(a)r grammar gramm(a)r sim(i)lar famil(i)ar particul(a)r reg(u)lar pop(u)lar circ(u)lar vis(i)tor ed(u)cation reg(u)lation pop(u)lation ped(e)strian ped(e)strians envir(o)nment envir(o)nmental jewel(e)ry myst(e)ry nurs(e)ry surg(e)ry bak(e)ry brew(e)ry cem(e)tery dorm(i)tory dorm(i)tories inv(e)ntory mand(a)tory sal(a)ry vocab(u)lary bound(a)ry bound(a)ries prim(a)ry summ(a)ry Febr(u)ary Wedn(e)sday rel(e)vant rel(e)vance ind(e)pendent ind(e)pendence conv(e)nient conv(e)nience exper(i)ence exper(i)ment app(a)rent elig(i)ble poss(i)ble poss(i)bility respons(i)ble respons(i)bility vis(i)ble ben(e)fit ben(e)ficial priv(i)lege priv(i)leges ess(e)ntial imm(e)diate imm(e)diately ap(o)logy psych(o)logy techn(o)logy bi(o)logy ec(o)logy ge(o)graphy ph(o)tography ph(o)tographer ph(o)tograph acc(o)mmodation opp(o)rtunity opp(o)rtunities det(e)riorate dem(o)cracy dem(o)cratic myst(e)rious caf(e)teria tel(e)vision tel(e)phone ref(e)rence pref(e)rence conf(e)rence inf(e)rence cust(o)mer cust(o)mers')
+  .split(/\s+/).filter(Boolean).map(s=>{const w=s.replace(/[()]/g,''),i=s.indexOf('(');const j=s.indexOf(')');return [w.toLowerCase(),i,j-1];});
+const SCHWA_MAP=new Map();SCHWA_WORDS.forEach(([w,i,j])=>{if(i>=0&&!SCHWA_MAP.has(w))SCHWA_MAP.set(w,[i,j]);});
+const IRREG_PLURAL=new Set('children mice teeth feet geese criteria phenomena data media bacteria fungi cacti stimuli nuclei analyses crises hypotheses theses diagnoses oases species series alumni appendices indices knives wives lives leaves halves shelves wolves calves thieves loaves scarves hooves tomatoes potatoes heroes echoes volcanoes mosquitoes torpedoes'.split(' '));
+
+// 每类陷阱：k, 标题, 提示, test(tok, ipa) → 要标出来的位置 [[start,end],…] 或 null
+const TRAPS=[
+  {k:'double',l:'Double letters',tip:'One sound, two letters: acco<b>mm</b>odation, co<b>mm</b>i<b>tt</b>ee, a<b>dd</b>ress, questio<b>nn</b>aire.',
+    test:t=>{const r=rxRanges(t,/(bb|cc|dd|ff|gg|ll|mm|nn|pp|rr|ss|tt|zz)/);return r.length?r:null;}},
+  {k:'silent',l:'Silent letters',tip:'Letters you don\'t hear: <b>k</b>nowledge, gover<b>n</b>ment, recei<b>p</b>t, <b>w</b>rite, s<b>c</b>ience, i<b>s</b>land, desi<b>g</b>n.',
+    test:(t,p)=>{
+      const r=[];const add=(re,g)=>rxRanges(t,re,g).forEach(x=>r.push(x));
+      add(/(?:^|ac)(k)n/,1);                                   // knowledge, acknowledge
+      add(/^(w)r/,1);add(/ans(w)er/,1);add(/^(w)ho/,1);add(/s(w)ord/,1);add(/^t(w)o$/,1);
+      add(/(?:clim|plum|bom|thum|com|tom|wom|lam|lim|crum|dum)(b)(?:s|ing|ed|er|ers)?$/,1);add(/(?:de|dou)(b)t/,1);add(/su(b)tle/,1);
+      add(/(?:ig|ei|ai)(g)n(?:s|ed|ing|er|ers)?$/,1);add(/^(g)n/,1);
+      add(/m(n)s?$/,1);add(/(?:er|iro)(n)ment/,1);
+      add(/^(h)(?:our|onest|onor|eir)/,1);add(/ex(h)(?:a|i)/,1);add(/ve(h)ic/,1);add(/^r(h)/,1);add(/^g(h)/,1);
+      add(/s(t)(?:le|les|en|ens|ening|ened)$/,1);add(/of(t)en/,1);add(/mor(t)gage/,1);
+      add(/(?:a|ou)(l)(?:m|ms|k|ks|king|ked|f|ves|mon)$/,1);add(/ou(l)d$/,1);add(/fo(l)k/,1);
+      add(/we(d)nesday/,1);add(/han(d)some/,1);add(/san(d)wich/,1);add(/(d)g(?:e|es|et|ets|ing|ed)$/,1);
+      add(/^g(u)[eiy]/,1);add(/b(u)il[dt]/,1);add(/(?:bisc|circ)(u)it/,1);add(/[^r]g(u)es?$/,1);
+      add(/^(p)[sn]/,1);add(/ei(p)t/,1);add(/cu(p)board/,1);
+      add(/s(c)(?:i|e|y)/,1);add(/mus(c)le/,1);
+      add(/i(s)land/,1);add(/ai(s)le/,1);
+      if(!(p&&/f/.test(p)&&/(augh|ough)/.test(t)))add(/(?:i|ei|au|ou)(gh)/,1);
+      return r.length?r:null;}},
+  {k:'fk',l:'Sounds like f or k: ph · gh · ch · que',tip:'<b>ph</b>otograph, enou<b>gh</b>, <b>ch</b>emistry, s<b>ch</b>ool, techni<b>que</b> — the sound doesn\'t match the letters.',
+    test:(t,p)=>{
+      if(t==='phd')return null;
+      const r=rxRanges(t,/ph/);
+      if(p&&/f/.test(p)&&/(augh|ough)/.test(t))rxRanges(t,/(?:au|ou)(gh)/,1).forEach(x=>r.push(x));
+      if(/ch/.test(t)&&p&&/k/.test(p)&&!/tʃ|ʃ|ʧ/.test(p))rxRanges(t,/ch/).forEach(x=>r.push(x));
+      endRange(t,/(que)s?$/,1)&&r.push(...endRange(t,/(que)s?$/,1));
+      return r.length?r:null;}},
+  {k:'ance',l:'-ance / -ence · -ant / -ent',tip:'Same sound /əns/, /ənt/. Think of a related word: attend → atten<b>dance</b>, refer → refer<b>ence</b>, independ<b>ent</b>.',
+    test:(t,p)=>{
+      if(t.length<6||/m(ent|ents)$/.test(t)||/^(plants?|grants?|wants?|giants?)$/.test(t))return null;
+      if(p&&/(ɑː|æ|e|ɒ|ʌ|eɪ|aɪ|ɔː)n(t|s|ts|z|tli|siz|sɪz)?$/.test(p.replace(/[ˈˌ\s]/g,'')))return null;   // 重读的（chance, event）不算
+      return endRange(t,/(an|en)(?:ce|ces|cy|cies|t|ts|tly)$/,1);}},
+  {k:'able',l:'-able / -ible',tip:'avail<b>able</b>, suit<b>able</b> vs access<b>ible</b>, flex<b>ible</b>, respons<b>ible</b>. Usually -able when the rest is a whole word.',
+    test:t=>/^(tables?|cables?|stables?|bibles?|timetables?)$/.test(t)?null:endRange(t,/(a|i)(?:ble|bles|bly|bility|bilities)$/,1)},
+  {k:'sion',l:'-sion / -ssion / -cian (not -tion)',tip:'Most /ʃən/ endings are -tion — these aren\'t: deci<b>sion</b>, admi<b>ssion</b>, electri<b>cian</b>, comple<b>xion</b>.',
+    test:t=>endRange(t,/(sion|ssion|cian|xion)s?$/,1)},
+  {k:'ary',l:'-ary / -ery / -ory',tip:'The vowel before -ry is hard to hear: libr<b>a</b>ry, deliv<b>e</b>ry, labor<b>a</b>t<b>o</b>ry, categ<b>o</b>ry.',
+    test:t=>t.length>=6&&!/^(every|eve?ry)/.test(t)?endRange(t,/([aeo])(?:ry|ries)$/,1):null},
+  {k:'orar',l:'-or / -ar (not -er)',tip:'Ends in /ə/ but isn\'t -er: supervis<b>or</b>, visit<b>or</b>, calend<b>ar</b>, regul<b>ar</b>, col<b>or</b>.',
+    test:(t,p)=>{
+      if(t.length<5||!/(or|ar)s?$/.test(t)||/(ear|oar|oor)s?$/.test(t))return null;
+      if(!p||!/(ə|ɚ|ər)z?$/.test(p.replace(/[ˈˌ\s]/g,'')))return null;   // 重读的 -ar/-or（guitar, floor）不算
+      return endRange(t,/(or|ar)s?$/,1);}},
+  {k:'ieei',l:'ie / ei',tip:'rec<b>ei</b>ve, rec<b>ei</b>pt, l<b>ei</b>sure, h<b>ei</b>ght vs sc<b>ie</b>nce, effic<b>ie</b>nt, ach<b>ie</b>ve.',
+    test:t=>{if(/^(being|seeing)$/.test(t))return null;
+      const r=rxRanges(t,/ie|ei/).filter(([a])=>!/^(ies|ied|ier|iest|ie)$/.test(t.slice(a))&&!(a===1&&t[0]==='r'&&t[1]==='e'&&/^rei[nsmv]/.test(t)&&!/^reign/.test(t)));
+      return r.length?r:null;}},
+  {k:'schwa',l:'Hidden vowels',tip:'Vowels you barely hear: temp<b>e</b>rature, veg<b>e</b>table, comf<b>or</b>table, diff<b>e</b>rent, fam<b>i</b>ly, lib<b>r</b>ary.',
+    test:t=>{const m=SCHWA_MAP.get(t);return m?[[m[0],m[1]]]:null;}},
+  {k:'suffix',l:'Adding endings: -ful · -ly · -ally',tip:'-ful has one l (care<b>ful</b>), adverbs keep the l (care<b>fully</b>, basic<b>ally</b>, real<b>ly</b>), y → i (eas<b>ily</b>, bus<b>iness</b>).',
+    test:t=>/^(family|families|ally|rally|tally|italy|belly|jelly|lily|silly|hilly|bully|holly|jolly|folly|dolly|gully|smelly)$/.test(t)?null
+      :endRange(t,/(fully|ful|ally|ully|lly|ely|ily|iness)$/,1)},
+  {k:'plural',l:'Tricky plurals',tip:'-y → -<b>ies</b>, -f → -<b>ves</b>, -o → -<b>oes</b>, and irregular ones: crit<b>eria</b>, spec<b>ies</b>, child<b>ren</b>, anal<b>yses</b>.',
+    test:t=>{if(IRREG_PLURAL.has(t))return [[0,t.length]];
+      return t.length>=5&&!/(series|species)$/.test(t)?endRange(t,/[^aeiou](ies)$/,1):null;}},
+  {k:'hyphen',l:'Hyphens & spaces',tip:'One word, two words, or a hyphen? part<b>-</b>time, well<b>-</b>known, eco<b>-</b>friendly — the hyphen counts.',
+    test:t=>{const r=rxRanges(t,/-/);return r.length?r:null;}},
+];
+const TRAP_INFO=Object.fromEntries(TRAPS.map(t=>[t.k,t]));
+
+// 整个词库按陷阱分好（第一次用时才算）
+let trapIdx=null;
+function buildTraps(){
+  if(trapIdx)return trapIdx;
+  const seen=new Map();   // 词（小写）→ 词条
+  for(const ch in VOCAB)VOCAB[ch].forEach(e=>{const k=e.w.toLowerCase();if(!seen.has(k))seen.set(k,{...e,ch});});
+  const by={};TRAPS.forEach(t=>by[t.k]=[]);
+  const tokIpa=new Map();   // 短语里的词：借用单词词条的音标
+  seen.forEach(e=>{const d=drillForm(e.w).toLowerCase();if(/^[a-z]+$/.test(d)&&e.p&&!tokIpa.has(d))tokIpa.set(d,e.p);});
+  seen.forEach(e=>{
+    const disp=drillForm(e.w),low=disp.toLowerCase();
+    // 按词拆开，算出每个词在整个短语里的位置
+    const toks=[];const re=/[a-z]+(?:-[a-z]+)*/g;let m;
+    while((m=re.exec(low)))toks.push([m[0],m.index]);
+    const single=toks.length===1&&!toks[0][0].includes('-');
+    TRAPS.forEach(t=>{
+      let marks=[];
+      toks.forEach(([tok,off])=>{
+        const parts=t.k==='hyphen'?[[tok,0]]:tok.split('-').reduce((a,s)=>{const o=a.length?a[a.length-1][1]+a[a.length-1][0].length+1:0;a.push([s,o]);return a;},[]);
+        parts.forEach(([s,o])=>{
+          if(!s)return;
+          const r=t.test(s,single?(e.p||''):(tokIpa.get(s)||''));
+          if(r)r.forEach(([a,b])=>marks.push([off+o+a,off+o+b]));
+        });
+      });
+      if(marks.length){marks.sort((a,b)=>a[0]-b[0]);by[t.k].push({w:e.w,p:e.p,m:e.m,ch:e.ch,disp,marks});}
+    });
+  });
+  trapIdx=by;
+  return by;
+}
+function markRanges(s,marks){
+  let out='',i=0;
+  marks.forEach(([a,b])=>{if(a<i)return;out+=escHtml(s.slice(i,a))+'<mark>'+escHtml(s.slice(a,b))+'</mark>';i=b;});
+  return out+escHtml(s.slice(i));
+}
+
+// ── 高频词：一个词在整个词库里出现在多少个词条中（course → compulsory course, advanced course…） ──
+function hfLem(t){
+  if(t.length>4&&t.endsWith('ies'))return t.slice(0,-3)+'y';
+  if(t.length>4&&/(ss|sh|ch|x)es$/.test(t))return t.slice(0,-2);
+  if(t.length>3&&t.endsWith('s')&&!/(ss|us|is)$/.test(t))return t.slice(0,-1);
+  return t;
+}
+// 词库里经常出现、但本身不是单独词条的词（音标、释义自己补）
+const HF_EXTRA={
+  room:['ruːm','房间'],student:['ˈstjuːdnt','学生'],local:['ˈləʊkl','当地的'],card:['kɑːd','卡片'],study:['ˈstʌdi','学习；研究'],
+  car:['kɑː','汽车'],sport:['spɔːt','运动'],work:['wɜːk','工作'],centre:['ˈsentə','中心'],family:['ˈfæməli','家庭'],management:['ˈmænɪdʒmənt','管理'],
+  shop:['ʃɒp','商店'],number:['ˈnʌmbə','号码；数字'],life:['laɪf','生活；生命'],road:['rəʊd','道路'],class:['klɑːs','班级；课'],party:['ˈpɑːti','聚会；团体'],
+  human:['ˈhjuːmən','人类的'],history:['ˈhɪstri','历史'],job:['dʒɒb','工作'],test:['test','测试'],oil:['ɔɪl','油'],population:['ˌpɒpjuˈleɪʃn','人口'],
+  learning:['ˈlɜːnɪŋ','学习'],tree:['triː','树'],interview:['ˈɪntəvjuː','面试；采访'],house:['haʊs','房子'],
+};
+const HF_STOP=new Set('of and in the to for on with at by from a an or as off into per one one\'s self high hot non pre co eco up out'.split(' '));
+let hfIdx=null,hfCnt=null;
+function buildHF(){
+  if(hfIdx)return hfIdx;
+  const cnt=hfCnt=new Map(),secs=new Map(),ex=new Map(),entry=new Map();
+  for(const ch in VOCAB)VOCAB[ch].forEach(e=>{
+    const low=e.w.toLowerCase().split('=')[0];
+    const toks=new Set(low.split(/[\s\-\/(),]+/).filter(t=>t.length>1&&/^[a-z']+$/.test(t)).map(hfLem));
+    const single=!/\s/.test(low.trim())&&!/-/.test(low);
+    toks.forEach(t=>{
+      cnt.set(t,(cnt.get(t)||0)+1);
+      if(!secs.has(t))secs.set(t,new Set());secs.get(t).add(ch);
+      if(!single){if(!ex.has(t))ex.set(t,[]);const a=ex.get(t);if(a.length<8&&!a.includes(e.w))a.push(e.w);}
+    });
+    if(single){const w=low.trim(),l=hfLem(w);const cur=entry.get(l);
+      // 单数和复数都有时用单数（check 而不是 checks）
+      if(!cur||(w===l&&cur.w.toLowerCase()!==l))entry.set(l,{w:e.w,p:e.p,m:e.m,ch});}
+  });
+  Object.entries(HF_EXTRA).forEach(([w,[p,m]])=>{if(!entry.has(w))entry.set(w,{w,p,m,ch:null});});
+  const list=[];
+  entry.forEach((e,l)=>{if(HF_STOP.has(l))return;const n=cnt.get(l)||0;if(n>=3)list.push({...e,lem:l,n,s:(secs.get(l)||new Set()).size,ex:ex.get(l)||[]});});
+  list.sort((a,b)=>b.n-a.n||b.s-a.s||a.w.localeCompare(b.w));
+  list.forEach((e,i)=>e.rank=i+1);
+  hfIdx=list;
+  return list;
+}
+
+// 训练记录（每次专项练习的词和错的词），用来算每个词的对错；同步时合并
+const DRILLLOG_KEY='wl3_drilllog',DRILLLOG_MAX=600;
+function getDrilllog(){try{const a=JSON.parse(localStorage.getItem(DRILLLOG_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
+function logDrill(k,words,missed){
+  const log=getDrilllog();
+  const m=[];words.forEach((w,i)=>{if(missed.has(w.w.toLowerCase()))m.push(i);});
+  log.push({k,at:Date.now(),dev:deviceId(),r:curRound(),w:words.map(w=>w.w),m});
+  setLS(DRILLLOG_KEY,log.slice(-DRILLLOG_MAX));
+  markSyncDirty();
+}
+function mergeDrilllog(a,b){
+  const m=new Map();
+  [...(a||[]),...(Array.isArray(b)?b:[])].forEach(e=>{if(e&&e.k&&e.at&&Array.isArray(e.w))m.set(e.at+'|'+e.dev,e);});
+  return [...m.values()].sort((x,y)=>x.at-y.at).slice(-DRILLLOG_MAX);
+}
+
+// 每个词你的记录：t = 写过几次，x = 错几次，last = 最近一次对不对（1/0），at = 最近一次的时间
+let wordStatsCache=null;
+function wordStats(){
+  if(wordStatsCache)return wordStatsCache;
+  const ev=[];
+  const h=getHist();
+  Object.keys(h).forEach(ch=>(h[ch]||[]).forEach(s=>{
+    const at=Date.parse(s.date)||0;
+    if(Array.isArray(s.all)&&s.all.length)s.all.forEach(r=>{if(r&&r.w)ev.push([r.w,r.ok?1:0,at]);});
+    else if(VOCAB[ch]){const bad=new Set((s.wrong||[]).map(w=>String(w.w).toLowerCase()));VOCAB[ch].forEach(w=>ev.push([w.w,bad.has(w.w.toLowerCase())?0:1,at]));}
+  }));
+  getDrilllog().forEach(d=>{const bad=new Set(d.m||[]);d.w.forEach((w,i)=>ev.push([w,bad.has(i)?0:1,d.at]));});
+  getMisslog().forEach(e=>{if(e.src!=='drill')ev.push([e.w,0,e.at]);});   // 错词练习 / 复习里错的
+  ev.sort((a,b)=>a[2]-b[2]);
+  const by=new Map(),lem=new Map();
+  const put=(m,k,ok,at)=>{let o=m.get(k);if(!o){o={t:0,x:0,last:null,at:0};m.set(k,o);}o.t++;if(!ok)o.x++;o.last=ok;o.at=at;};
+  ev.forEach(([w,ok,at])=>{const k=String(w).toLowerCase();put(by,k,ok,at);if(/^[a-z']+$/.test(k))put(lem,hfLem(k),ok,at);});
+  wordStatsCache={by,lem};
+  return wordStatsCache;
+}
+function invalidateWordStats(){wordStatsCache=null;}
+// new = 没写过；miss = 最近一次错；shaky = 最近对但错过；ok = 从没错过
+function wordState(o){return !o||!o.t?'new':o.last===0?'miss':o.x?'shaky':'ok';}
+
+let drView=localStorage.getItem('wl3_drview')==='hf'?'hf':'traps';
+let drSort=localStorage.getItem('wl3_drsort')==='weak'?'weak':'default';
+let drOpen=new Set(),drFocus=null;
+let hfTop=+localStorage.getItem('wl3_hftop')||100,hfFilter='all',hfOpen=null;
+
+function toDrills(focus){
+  leaveDict();stopBlock();
+  if(focus){drView='traps';drFocus=focus;}
+  renderDrills();renderRoundBar();updateReviewBadge();showScreen('drill');activateTab('drill');
+  const sc=document.getElementById('sc-drill');
+  if(focus){
+    const el=document.getElementById('trap-'+focus[0]);
+    if(el)setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),30);
+  }else if(sc)sc.scrollTop=0;
+}
+function setDrView(v){drView=v;localStorage.setItem('wl3_drview',v);drFocus=null;renderDrills();const sc=document.getElementById('sc-drill');if(sc)sc.scrollTop=0;}
+function renderDrills(){
+  invalidateWordStats();
+  document.querySelectorAll('#dr-views .wbv').forEach(b=>b.classList.toggle('on',b.dataset.v===drView));
+  document.getElementById('drv-traps').style.display=drView==='traps'?'':'none';
+  document.getElementById('drv-hf').style.display=drView==='hf'?'':'none';
+  if(drView==='hf')renderHF();else renderTraps();
+}
+
+// 一类陷阱里你的记录
+function trapRecord(list){
+  const S=wordStats().by;let t=0,x=0,missed=0,tried=0;
+  list.forEach(e=>{const o=S.get(e.w.toLowerCase());if(o&&o.t){t+=o.t;x+=o.x;tried++;if(o.last===0)missed++;}});
+  return {t,x,missed,tried,acc:t?Math.round((t-x)/t*100):null};
+}
+function lastDrill(k){const l=getDrilllog().filter(d=>d.k===k);return l[l.length-1]||null;}
+function setDrSort(v){drSort=v;localStorage.setItem('wl3_drsort',v);renderTraps();}
+
+function trapChip(e,cls){
+  return `<span class="dr-chip${cls?' '+cls:''}" onclick="sayWord(${escHtml(JSON.stringify(e.w))})" title="${escHtml(e.m||'')}">${markRanges(e.disp,e.marks)}</span>`;
+}
+function renderTraps(){
+  const el=document.getElementById('drv-traps');if(!el)return;
+  const T=buildTraps(),S=wordStats().by;
+  const recs=Object.fromEntries(TRAPS.map(t=>[t.k,trapRecord(T[t.k])]));
+  let order=[...TRAPS];
+  if(drSort==='weak')order.sort((a,b)=>{
+    const ra=recs[a.k],rb=recs[b.k];
+    const sa=ra.t?ra.x/(ra.t+5):-1,sb=rb.t?rb.x/(rb.t+5):-1;return sb-sa;});   // +5：只写过一两次的不会一下排到最前
+  let h=`<div class="wb-top"><div class="wb-title">🎯 Spelling traps</div>
+    <div class="sort-btns"><button type="button" class="sort-btn${drSort==='default'?' on':''}" onclick="setDrSort('default')">All traps</button>
+    <button type="button" class="sort-btn${drSort==='weak'?' on':''}" onclick="setDrSort('weak')">Weakest first</button></div></div>
+    <div class="pt-meta">Every word in the corpus, grouped by the spelling trap it hides — the tricky letters are marked. Tap a word to hear it. A drill picks 20: words you missed first, then ones you haven't done.</div>`;
+  order.forEach(t=>{
+    const list=T[t.k];if(!list.length)return;
+    const r=recs[t.k],ld=lastDrill(t.k);
+    const missedList=list.filter(e=>{const o=S.get(e.w.toLowerCase());return o&&o.last===0;});
+    const rec=r.t
+      ?`<span class="${r.acc>=90?'g':r.acc>=75?'y':'r'}">${r.acc}% right</span> · ${r.tried} of ${list.length} done${r.missed?` · <b class="r">${r.missed} wrong last time</b>`:''}`
+      :'Not done yet';
+    const ldTxt=ld?` · last drill ${Math.round((ld.w.length-ld.m.length)/ld.w.length*100)}% (${fmtDate(new Date(ld.at))})`:'';
+    const open=drOpen.has(t.k);
+    // 预览：先放错过的词，再放词库里出现得多的（常用的）词
+    buildHF();
+    const freq=e=>hfCnt.get(hfLem(trapKey(e)))||0;
+    const sorted=[...list].sort((a,b)=>{
+      const oa=S.get(a.w.toLowerCase()),ob=S.get(b.w.toLowerCase());
+      const pa=oa&&oa.last===0?0:oa&&oa.x?1:2,pb=ob&&ob.last===0?0:ob&&ob.x?1:2;
+      return pa-pb||(/\s/.test(a.disp)-/\s/.test(b.disp))||freq(b)-freq(a)||b.marks.length-a.marks.length||a.disp.length-b.disp.length;});
+    const shown=open?sorted:sorted.slice(0,14);
+    const chips=shown.map(e=>{const o=S.get(e.w.toLowerCase());return trapChip(e,o&&o.last===0?'miss':o&&o.t&&!o.x?'ok':'');}).join('');
+    h+=`<div class="pt-row dr-card${drFocus&&drFocus.includes(t.k)?' focus':''}" id="trap-${t.k}">
+      <div class="dr-head"><span class="dr-title">${t.l}</span><span class="pt-n">${list.length} words</span></div>
+      <div class="dr-tip">${t.tip}</div>
+      <div class="dr-rec">${rec}${ldTxt}</div>
+      <div class="dr-chips">${chips}${list.length>14?`<button type="button" class="dr-more" onclick="toggleTrapOpen('${t.k}')">${open?'Show less':`+ ${list.length-14} more`}</button>`:''}</div>
+      <div class="pt-act">
+        <button type="button" class="btn btn-primary btn-sm" onclick="runTrap('${t.k}',20)">Drill 20</button>
+        ${missedList.length?`<button type="button" class="sort-btn" onclick="runTrap('${t.k}','miss')">Wrong last time (${missedList.length})</button>`:''}
+        <button type="button" class="sort-btn" onclick="runTrap('${t.k}','all')">All ${list.length}</button>
+      </div>
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+function toggleTrapOpen(k){if(drOpen.has(k))drOpen.delete(k);else drOpen.add(k);renderTraps();}
+
+// 挑 n 个词：最近错的 → 错过的 → 没写过的 → 其他；同一个词（短语里重复出现的）尽量只出一次
+function pickDrill(list,n,keyOf){
+  const S=wordStats().by;
+  const grp=e=>{const o=S.get(e.w.toLowerCase());return !o||!o.t?2:o.last===0?0:o.x?1:3;};
+  const buckets=[[],[],[],[]];
+  shuffle(list).forEach(e=>buckets[grp(e)].push(e));
+  const out=[],used=new Set();
+  const take=strict=>{for(const b of buckets)for(const e of b){if(out.length>=n)return;if(out.includes(e))continue;const k=keyOf?keyOf(e):e.w;if(strict&&used.has(k))continue;used.add(k);out.push(e);}};
+  take(true);if(out.length<n)take(false);
+  return out;
+}
+function trapKey(e){const [a]=e.marks[0];const s=e.disp.toLowerCase();let i=a,j=a;while(i>0&&/[a-z]/.test(s[i-1]))i--;while(j<s.length&&/[a-z]/.test(s[j]))j++;return s.slice(i,j);}
+function runTrap(k,mode){
+  const list=buildTraps()[k];if(!list||!list.length)return;
+  const S=wordStats().by;
+  let words;
+  if(mode==='miss')words=list.filter(e=>{const o=S.get(e.w.toLowerCase());return o&&o.last===0;});
+  else if(mode==='all')words=[...list];
+  else words=pickDrill(list,mode||20,trapKey);
+  if(!words.length)return;
+  startDict(null,words.map(e=>({w:e.w,p:e.p,m:e.m,ch:e.ch})),{drill:{k,label:TRAP_INFO[k].l,again:()=>runTrap(k,mode)}});
+}
+
+// ── 高频词页 ──
+function setHfTop(n){hfTop=n;localStorage.setItem('wl3_hftop',n);hfOpen=null;renderHF();}
+function setHfFilter(f){hfFilter=f;hfOpen=null;renderHF();}
+function hfVisible(){
+  const all=buildHF(),L=wordStats().lem;
+  const top=hfTop>=all.length?all:all.slice(0,hfTop);
+  return top.filter(e=>{
+    const s=wordState(L.get(e.lem));
+    return hfFilter==='all'||(hfFilter==='todo'&&s!=='ok')||(hfFilter==='miss'&&(s==='miss'||s==='shaky'))||(hfFilter==='new'&&s==='new')||(hfFilter==='ok'&&s==='ok');
+  });
+}
+function renderHF(){
+  const el=document.getElementById('drv-hf');if(!el)return;
+  const all=buildHF(),L=wordStats().lem;
+  const top=hfTop>=all.length?all:all.slice(0,hfTop);
+  const cnt={new:0,miss:0,shaky:0,ok:0};top.forEach(e=>cnt[wordState(L.get(e.lem))]++);
+  const vis=hfVisible();
+  const tiers=[50,100,200,500,all.length];
+  let h=`<div class="wb-top"><div class="wb-title">🔥 High-frequency words</div></div>
+    <div class="pt-meta">Ranked by how many entries in the whole corpus contain the word — <b>course</b> is in ${all[0]?all[0].n:0} (compulsory course, advanced course…). These come up again and again, so get them 100% right. Tap a word for the phrases it appears in.</div>
+    <div class="hf-ctl"><span class="hf-lbl">Show</span><div class="sort-btns">${tiers.map(n=>`<button type="button" class="sort-btn${(hfTop>=all.length?all.length:hfTop)===n?' on':''}" onclick="setHfTop(${n})">${n===all.length?'All '+n:'Top '+n}</button>`).join('')}</div></div>
+    <div class="hf-ctl"><span class="hf-lbl">Filter</span><div class="sort-btns">
+      <button type="button" class="sort-btn${hfFilter==='all'?' on':''}" onclick="setHfFilter('all')">All ${top.length}</button>
+      <button type="button" class="sort-btn${hfFilter==='todo'?' on':''}" onclick="setHfFilter('todo')">Not sure yet ${top.length-cnt.ok}</button>
+      <button type="button" class="sort-btn${hfFilter==='miss'?' on':''}" onclick="setHfFilter('miss')"><i class="hf-dot miss"></i>Missed ${cnt.miss+cnt.shaky}</button>
+      <button type="button" class="sort-btn${hfFilter==='new'?' on':''}" onclick="setHfFilter('new')"><i class="hf-dot new"></i>Not done ${cnt.new}</button>
+      <button type="button" class="sort-btn${hfFilter==='ok'?' on':''}" onclick="setHfFilter('ok')"><i class="hf-dot ok"></i>Always right ${cnt.ok}</button>
+    </div></div>
+    <div class="pt-act hf-acts">
+      <button type="button" class="btn btn-primary btn-sm" onclick="runHF('all')"${vis.length?'':' disabled'}>Practice these ${vis.length}</button>
+      <button type="button" class="sort-btn" onclick="runHF(20)"${vis.length?'':' disabled'}>Random 20</button>
+    </div>`;
+  if(!vis.length)h+=`<div class="pt-empty">Nothing here — try another filter.</div>`;
+  else{
+    h+='<div class="hf-list">';
+    vis.forEach(e=>{
+      const o=L.get(e.lem),s=wordState(o);
+      const rec=o&&o.t?`${o.t-o.x}/${o.t}`:'';
+      const open=hfOpen===e.lem;
+      h+=`<div class="hf-row${open?' open':''}" onclick="toggleHf(${escHtml(JSON.stringify(e.lem))})">
+        <span class="hf-rank">${e.rank}</span>
+        <button type="button" class="hf-say" onclick="event.stopPropagation();sayWord(${escHtml(JSON.stringify(e.w))})" title="Play">🔊</button>
+        <span class="hf-w">${escHtml(usSpell(e.w))}</span>
+        <span class="hf-p">${e.p?'/'+escHtml(e.p)+'/':''}</span>
+        <span class="hf-m">${escHtml(e.m||'')}</span>
+        <span class="hf-n" title="In ${e.n} corpus entries, ${e.s} sections">×${e.n}</span>
+        <span class="hf-st" title="${s==='new'?'Not done yet':s==='ok'?'Always right':s==='miss'?'Wrong last time':'Right last time, missed before'}"><i class="hf-dot ${s}"></i>${rec}</span>
+        ${open?`<div class="hf-ex">${e.ex.length?'Also in: '+e.ex.map(x=>`<span>${escHtml(usSpell(x))}</span>`).join(''):'Only on its own in the corpus'} <span class="hf-sec">· ${e.s} section${e.s===1?'':'s'}</span></div>`:''}
+      </div>`;
+    });
+    h+='</div>';
+  }
+  el.innerHTML=h;
+}
+function toggleHf(l){hfOpen=hfOpen===l?null:l;renderHF();}
+function runHF(mode){
+  const vis=hfVisible();if(!vis.length)return;
+  const words=mode==='all'?[...vis]:pickDrill(vis,mode);
+  const label=`High-frequency · ${hfTop>=buildHF().length?'All':'Top '+hfTop}`;
+  startDict(null,words.map(e=>({w:e.w,p:e.p,m:e.m,ch:e.ch})),{drill:{k:'hf',label,again:()=>runHF(mode)}});
+}
+// 点一下词就读出来
+function sayWord(w){stopBlock();stopSpeech();const id=++speakSeq;warmAudioOutput().then(()=>playWordAudio(w,audioSettings.rate,id)).then(ok=>{if(ok===false)showTtsHint();});}
+
+// 错题规律 → 对应的拼写陷阱
+const PATTERN_TRAPS={double:['double'],vowel:['schwa','ary','orar'],swap:['ieei'],ending:['ance','able','sion','suffix'],plural:['plural'],hyphen:['hyphen'],oneletter:['silent','double'],several:['silent','schwa']};
+
 // ── 错题规律（Patterns）+ 错题笔记（Notes） ──
 // 错词页的三个板块
 let wbView=localStorage.getItem('wl3_wbview')||'words';
@@ -9707,7 +10164,7 @@ function classifyMiss(word,typed){
   const d=lev(a,b);
   if(d>Math.max(2,Math.ceil(a.length*.5)))return {k:'diffword'};
   const pair={a,b};
-  const pl=(x,y)=>x===y+'s'||x===y+'es'||(x.endsWith('ies')&&x.slice(0,-3)+'y'===y);
+  const pl=(x,y)=>(x===y+'s'&&!x.endsWith('ss'))||x===y+'es'||(x.endsWith('ies')&&x.slice(0,-3)+'y'===y);   // loss / los 是双写，不是复数
   if(pl(a,b)||pl(b,a))return {k:'plural',pair};
   const und=x=>x.replace(/(.)\1+/g,'$1');
   if(und(a)===und(b))return {k:'double',pair};
@@ -9809,7 +10266,8 @@ function renderPatterns(){
       <div class="pt-desc">${d}</div>
       <div class="pt-ex">${exHtml}</div>
       <div class="pt-act"><button type="button" class="sort-btn" onclick="practicePattern('${k}')">Practice ${uniq} word${uniq===1?'':'s'}</button>
-        <button type="button" class="sort-btn" onclick="addPatternNote(this,'cat','${k}')">+ Note</button></div>
+        <button type="button" class="sort-btn" onclick="addPatternNote(this,'cat','${k}')">+ Note</button>
+        ${PATTERN_TRAPS[k]?`<button type="button" class="sort-btn" onclick="toDrills(PATTERN_TRAPS['${k}'])" title="Drill words from the whole corpus with this trap">🎯 Drill this trap</button>`:''}</div>
     </div>`;
   });
   h+='</div>';

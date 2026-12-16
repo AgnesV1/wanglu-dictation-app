@@ -18,6 +18,8 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 - 🏷️ **Mistake tags** (one per word): ❓ Unknown / ✏️ Spell / 👂 Voice / 🔚 Form — tag right after **Check** with keys 1–4, then filter and practise by tag
 - 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day — by default it starts once you've finished a round
 - 🔍 **Mistake patterns**: the Mistakes tab has a **Patterns** page that sorts every mistake you've ever typed (old ones too) into types — double letters, vowels, swapped letters, plural -s, endings, hyphens, misheard words, blanks — plus the letters you mix up most; practise each type in one tap
+- 🎯 **Drills — spelling traps**: every word in the corpus sorted into 13 classic spelling traps (double letters, silent letters, ph/gh/ch, -ance/-ence, -able/-ible, -sion/-ssion, -ary/-ery/-ory, -or/-ar, ie/ei, hidden vowels, -ful/-ly, tricky plurals, hyphens) with the tricky letters marked; each shows how you're doing, and **Drill 20** picks the words you missed first. **Patterns** links straight to the matching trap
+- 🔥 **Drills — high-frequency words**: words ranked by how many corpus entries contain them (*course* is in 32), Top 50 / 100 / 200 / 500, with your record for each word and the phrases it appears in; filter to the ones you missed or haven't done and practise them
 - 📝 **Notes**: a Markdown notebook for your own rules ("-ance/-ence: check the root word"), synced across devices; **+ Note** on any pattern adds it there, and you can download it as a .md file
 - 🇺🇸 **American spelling**: answers are shown in US spelling (center, color, labor…); British spelling you type is still marked correct, with the US form shown next to it — IELTS accepts both
 - 📱 **Phone & offline**: add it to your home screen and it works without signal (subway); syncs when you're back online
@@ -124,6 +126,14 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.17
+- New **Drills** tab
+  - **Spelling traps**: the whole corpus grouped into 13 common spelling traps, tricky letters marked, tap a word to hear it; your accuracy per trap, *Weakest first* sorting, and drills of 20 (missed words first), only the ones wrong last time, or all
+  - **High-frequency**: words ranked by how often they appear across the corpus, Top 50–500, with ✓/✗ record per word, the phrases they appear in, and practice for the filtered list or a random 20
+- Drill results are saved and synced; mistakes go into the mistake list (under their chapter) and Patterns
+- Patterns: **🎯 Drill this trap** button on each mistake type
+- Fix: "los" for *loss* is now explained as double letters, not a missing plural -s
 
 ### v1.16
 - After **Check**, each wrong answer shows the correct spelling with the part that didn't match highlighted, plus a short English note: "Double cc", "Vowel: a, not e", "Letter order: ei, not ie", "Plural: add -s", "Ending: add -ed", "Missing word: center", "Needs a hyphen", "\"carrot\" is a different word — listen again"…
