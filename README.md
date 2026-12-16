@@ -18,7 +18,7 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 - 🏷️ **Mistake tags** (one per word): ❓ Unknown / ✏️ Spell / 👂 Voice / 🔚 Form — tag right after **Check** with keys 1–4, then filter and practise by tag
 - 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day — by default it starts once you've finished a round
 - 🔍 **Mistake patterns**: the Mistakes tab has a **Patterns** page that sorts every mistake you've ever typed (old ones too) into types — double letters, vowels, swapped letters, plural -s, endings, hyphens, misheard words, blanks — plus the letters you mix up most; practise each type in one tap
-- 🎯 **Drills — spelling traps**: every word in the corpus sorted into 13 classic spelling traps (double letters, silent letters, ph/gh/ch, -ance/-ence, -able/-ible, -sion/-ssion, -ary/-ery/-ory, -or/-ar, ie/ei, hidden vowels, -ful/-ly, tricky plurals, hyphens) with the tricky letters marked; each shows how you're doing, and **Drill 20** picks the words you missed first. **Patterns** links straight to the matching trap
+- 🎯 **Drills — spelling traps**: every word in the corpus sorted into 15 spelling traps (double letters, silent letters, ph/gh/ch, -ance/-ence, -able/-ible, -sion/-ssion, -ary/-ery/-ory, -or/-ar, -ous, ie/ei, hidden vowels, -ful/-ly, tricky plurals, short words, hyphens) with the tricky letters marked; each shows how you're doing, and **Drill 20** picks the words you missed first. **Patterns** links straight to the matching trap
 - 🔥 **Drills — high-frequency words**: words ranked by how many corpus entries contain them (*course* is in 32), Top 50 / 100 / 200 / 500, with your record for each word and the phrases it appears in; filter to the ones you missed or haven't done and practise them
 - 📝 **Notes**: a Markdown notebook for your own rules ("-ance/-ence: check the root word"), synced across devices; **+ Note** on any pattern adds it there, and you can download it as a .md file
 - 🇺🇸 **American spelling**: answers are shown in US spelling (center, color, labor…); British spelling you type is still marked correct, with the US form shown next to it — IELTS accepts both
@@ -126,6 +126,13 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.19
+- Drills — two new traps: **-ous / -ious / -eous** (enormous, cautious, courageous) and **Short words (one syllable)** (fair, steel, toads — the vowel and last sound decide it)
+- **Hidden vowels** now also finds weak /ə/ from each word's phonetics, not only a fixed list: about 1,600 corpus entries instead of ~280
+- **High-frequency**: your record for a word now counts the phrases it's in (getting *compulsory course* right counts for *course*; in a wrong phrase, each word is checked on its own)
+- Mistake practice and Today's review now record right answers too, so a word you've since got right no longer stays "wrong last time" in Drills and isn't picked first again
+- Patterns: misheard words link to the short-words trap; ending mistakes include -ous
 
 ### v1.18
 - Fix: mistake counts ("missed N×") could be multiplied when a backup was imported on a synced device, or a browser with existing data got a new device ID. Each device now keeps its own count and uploads that, instead of working it out from the total

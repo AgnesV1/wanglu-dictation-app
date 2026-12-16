@@ -7567,8 +7567,10 @@ function finishDict(){
   const pct=Math.round(correct/total*100);
   if(!wbMode&&curChap)recordResult(curChap,pct,correct,total,wrongWords,allResults,curShuffle?'shuffle':'normal');
   else if(wbMode){
-    logMisses(wrongWords,curDrill?'drill':'practice');
-    if(curDrill)logDrill(curDrill.k,curWords,new Set(wrongWords.map(w=>w.w.toLowerCase())));
+    // 练习的对错都记进训练记录（以前只记错的，改对了也一直显示「上次错」）
+    const g=Date.now();
+    logMisses(wrongWords,curDrill?'drill':'practice',g);
+    logDrill(curDrill?curDrill.k:'practice',curWords,wrongWords,g);
   }
   if(curDraftKey){dropDraft(curDraftKey);curDraftKey=null;}
   showResults(pct,correct,total,wrongWords,allResults);
@@ -8835,7 +8837,9 @@ function finishReview(){
   if(res.again)parts.push(`${res.again} practice only (already reviewed today)`);
   if(res.skipped)parts.push(`${res.skipped} skipped — still due`);
   const pct=answered?Math.round(correct/answered*100):0;
-  logMisses(wrongWords,'review');
+  const g=Date.now();
+  logMisses(wrongWords,'review',g);
+  logDrill('review',curWords.filter((w,i)=>document.getElementById('inp-'+i).value.trim()),wrongWords,g);   // 空着没答的不算
   showResults(pct,correct,answered,wrongWords,allResults,{review:true,summary:parts.join(' · ')});
   syncSoon();
 }
@@ -9765,7 +9769,29 @@ const SCHWA_WORDS=('temp(e)rature temp(e)ratures veg(e)table veg(e)tables lib(r)
 const SCHWA_MAP=new Map();SCHWA_WORDS.forEach(([w,i,j])=>{if(i>=0&&!SCHWA_MAP.has(w))SCHWA_MAP.set(w,[i,j]);});
 const IRREG_PLURAL=new Set('children mice teeth feet geese criteria phenomena data media bacteria fungi cacti stimuli nuclei analyses crises hypotheses theses diagnoses oases species series alumni appendices indices knives wives lives leaves halves shelves wolves calves thieves loaves scarves hooves tomatoes potatoes heroes echoes volcanoes mosquitoes torpedoes'.split(' '));
 
-// 每类陷阱：k, 标题, 提示, test(tok, ipa) → 要标出来的位置 [[start,end],…] 或 null
+// 字母里的元音组（y 不在开头时算元音）；词尾不发音的 e 不算（make, table）
+function vowelGroups(t){
+  const r=[];let st=-1;
+  for(let i=0;i<=t.length;i++){
+    const v=i<t.length&&(/[aeiou]/.test(t[i])||(t[i]==='y'&&i>0));
+    if(v&&st<0)st=i;else if(!v&&st>=0){r.push([st,i]);st=-1;}
+  }
+  const last=r[r.length-1];
+  if(r.length>1&&last&&last[0]===t.length-1&&t[t.length-1]==='e')r.pop();
+  return r;
+}
+// 按音标找弱读 /ə/：字母元音组和音标里的元音一样多时，一一对上，标出读 /ə/ 的那组
+const IPA_NUC=/aɪ|eɪ|ɔɪ|aʊ|əʊ|oʊ|ɪə|eə|ʊə|iː|uː|ɑː|ɔː|ɜː|ɚ|ə|i|ɪ|e|æ|ʌ|ɒ|ʊ|ɑ|ɔ|u|ɛ|ɜ|o|a/g;
+function ipaSchwa(t,p){
+  if(!p||t.length<5)return null;
+  const nuc=p.replace(/[ˈˌ.\s]/g,'').match(IPA_NUC)||[];
+  const g=vowelGroups(t);
+  if(g.length<2||nuc.length!==g.length)return null;
+  const r=g.filter((x,i)=>nuc[i]==='ə'||nuc[i]==='ɚ');
+  return r.length?r:null;
+}
+
+// 每类陷阱：k, 标题, 提示, test(tok, ipa, 是否单个词) → 要标出来的位置 [[start,end],…] 或 null
 const TRAPS=[
   {k:'double',l:'Double letters',tip:'One sound, two letters: acco<b>mm</b>odation, co<b>mm</b>i<b>tt</b>ee, a<b>dd</b>ress, questio<b>nn</b>aire.',
     test:t=>{const r=rxRanges(t,/(bb|cc|dd|ff|gg|ll|mm|nn|pp|rr|ss|tt|zz)/);return r.length?r:null;}},
@@ -9811,18 +9837,25 @@ const TRAPS=[
       if(t.length<5||!/(or|ar)s?$/.test(t)||/(ear|oar|oor)s?$/.test(t))return null;
       if(!p||!/(ə|ɚ|ər)z?$/.test(p.replace(/[ˈˌ\s]/g,'')))return null;   // 重读的 -ar/-or（guitar, floor）不算
       return endRange(t,/(or|ar)s?$/,1);}},
+  {k:'ous',l:'-ous / -ious / -eous',tip:'A weak /əs/ at the end — easy to hear as -us, -es or -ers: enorm<b>ous</b>, fam<b>ous</b>, cauti<b>ous</b>, spac<b>ious</b>, hazard<b>ous</b>, courag<b>eous</b>.',
+    test:t=>t.length>=5?endRange(t,/((?:[ie])?ous)(?:ly|ness)?$/,1):null},
   {k:'ieei',l:'ie / ei',tip:'rec<b>ei</b>ve, rec<b>ei</b>pt, l<b>ei</b>sure, h<b>ei</b>ght vs sc<b>ie</b>nce, effic<b>ie</b>nt, ach<b>ie</b>ve.',
     test:t=>{if(/^(being|seeing)$/.test(t))return null;
       const r=rxRanges(t,/ie|ei/).filter(([a])=>!/^(ies|ied|ier|iest|ie)$/.test(t.slice(a))&&!(a===1&&t[0]==='r'&&t[1]==='e'&&/^rei[nsmv]/.test(t)&&!/^reign/.test(t)));
       return r.length?r:null;}},
   {k:'schwa',l:'Hidden vowels',tip:'Vowels you barely hear: temp<b>e</b>rature, veg<b>e</b>table, comf<b>or</b>table, diff<b>e</b>rent, fam<b>i</b>ly, lib<b>r</b>ary.',
-    test:t=>{const m=SCHWA_MAP.get(t);return m?[[m[0],m[1]]]:null;}},
+    test:(t,p)=>{const m=SCHWA_MAP.get(t);return m?[[m[0],m[1]]]:ipaSchwa(t,p);}},
   {k:'suffix',l:'Adding endings: -ful · -ly · -ally',tip:'-ful has one l (care<b>ful</b>), adverbs keep the l (care<b>fully</b>, basic<b>ally</b>, real<b>ly</b>), y → i (eas<b>ily</b>, bus<b>iness</b>).',
     test:t=>/^(family|families|ally|rally|tally|italy|belly|jelly|lily|silly|hilly|bully|holly|jolly|folly|dolly|gully|smelly)$/.test(t)?null
       :endRange(t,/(fully|ful|ally|ully|lly|ely|ily|iness)$/,1)},
   {k:'plural',l:'Tricky plurals',tip:'-y → -<b>ies</b>, -f → -<b>ves</b>, -o → -<b>oes</b>, and irregular ones: crit<b>eria</b>, spec<b>ies</b>, child<b>ren</b>, anal<b>yses</b>.',
     test:t=>{if(IRREG_PLURAL.has(t))return [[0,t.length]];
       return t.length>=5&&!/(series|species)$/.test(t)?endRange(t,/[^aeiou](ies)$/,1):null;}},
+  {k:'short',l:'Short words (one syllable)',tip:'No context to lean on — one vowel and the last sound decide it: f<b>ai</b>r / fear, st<b>ee</b>l / still, fl<b>e</b>sh / flash, toa<b>d</b>s / toast, po<b>t</b> / pod. Listen for the vowel length and whether the end is voiced.',
+    test:(t,p,single)=>{
+      if(!single||t.length<3)return null;
+      if(p&&(p.replace(/[ˈˌ.\s]/g,'').match(IPA_NUC)||[]).length!==1)return null;   // layout 看着像一组元音，其实两个音节
+      const g=vowelGroups(t);return g.length===1?g:null;}},
   {k:'hyphen',l:'Hyphens & spaces',tip:'One word, two words, or a hyphen? part<b>-</b>time, well<b>-</b>known, eco<b>-</b>friendly — the hyphen counts.',
     test:t=>{const r=rxRanges(t,/-/);return r.length?r:null;}},
 ];
@@ -9849,7 +9882,7 @@ function buildTraps(){
         const parts=t.k==='hyphen'?[[tok,0]]:tok.split('-').reduce((a,s)=>{const o=a.length?a[a.length-1][1]+a[a.length-1][0].length+1:0;a.push([s,o]);return a;},[]);
         parts.forEach(([s,o])=>{
           if(!s)return;
-          const r=t.test(s,single?(e.p||''):(tokIpa.get(s)||''));
+          const r=t.test(s,single?(e.p||''):(tokIpa.get(s)||''),single);
           if(r)r.forEach(([a,b])=>marks.push([off+o+a,off+o+b]));
         });
       });
@@ -9872,6 +9905,10 @@ function hfLem(t){
   if(t.length>3&&t.endsWith('s')&&!/(ss|us|is)$/.test(t))return t.slice(0,-1);
   return t;
 }
+// 词条拆成词（去重、还原单数），和高频词统计用同一种拆法
+function hfToks(low){
+  return [...new Set(String(low).split('=')[0].split(/[\s\-\/(),]+/).filter(t=>t.length>1&&/^[a-z']+$/.test(t)).map(hfLem))];
+}
 // 词库里经常出现、但本身不是单独词条的词（音标、释义自己补）
 const HF_EXTRA={
   room:['ruːm','房间'],student:['ˈstjuːdnt','学生'],local:['ˈləʊkl','当地的'],card:['kɑːd','卡片'],study:['ˈstʌdi','学习；研究'],
@@ -9887,7 +9924,7 @@ function buildHF(){
   const cnt=hfCnt=new Map(),secs=new Map(),ex=new Map(),entry=new Map();
   for(const ch in VOCAB)VOCAB[ch].forEach(e=>{
     const low=e.w.toLowerCase().split('=')[0];
-    const toks=new Set(low.split(/[\s\-\/(),]+/).filter(t=>t.length>1&&/^[a-z']+$/.test(t)).map(hfLem));
+    const toks=new Set(hfToks(low));
     const single=!/\s/.test(low.trim())&&!/-/.test(low);
     toks.forEach(t=>{
       cnt.set(t,(cnt.get(t)||0)+1);
@@ -9910,36 +9947,63 @@ function buildHF(){
 // 训练记录（每次专项练习的词和错的词），用来算每个词的对错；同步时合并
 const DRILLLOG_KEY='wl3_drilllog',DRILLLOG_MAX=600;
 function getDrilllog(){try{const a=JSON.parse(localStorage.getItem(DRILLLOG_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
-function logDrill(k,words,missed){
+// k：陷阱名 / 'hf' / 'practice'（错词练习）/ 'review'（今日复习）；m = 错的词的位置，t = 那些词当时写的什么
+function logDrill(k,words,wrong,at){
+  if(!words.length)return;
   const log=getDrilllog();
-  const m=[];words.forEach((w,i)=>{if(missed.has(w.w.toLowerCase()))m.push(i);});
-  log.push({k,at:Date.now(),dev:deviceId(),r:curRound(),w:words.map(w=>w.w),m});
-  setLS(DRILLLOG_KEY,log.slice(-DRILLLOG_MAX));
+  const typed=new Map(wrong.map(w=>[w.w.toLowerCase(),w.typed||'']));
+  const m=[],t=[];words.forEach((w,i)=>{const k2=w.w.toLowerCase();if(typed.has(k2)){m.push(i);t.push(typed.get(k2));}});
+  log.push({k,at:at||Date.now(),dev:deviceId(),r:curRound(),w:words.map(w=>w.w),m,t});
+  setLS(DRILLLOG_KEY,trimDrilllog(log));
   markSyncDirty();
+}
+// 条数不超过 DRILLLOG_MAX，总词数不超过 DRILLLOG_WORDS（复习一次能有 200 词，别让同步文件太大）
+const DRILLLOG_WORDS=20000;
+function trimDrilllog(list){
+  let n=0,i=list.length;
+  while(i>0&&list.length-i<DRILLLOG_MAX&&n+list[i-1].w.length<=DRILLLOG_WORDS){n+=list[i-1].w.length;i--;}
+  return list.slice(i);
 }
 function mergeDrilllog(a,b){
   const m=new Map();
   [...(a||[]),...(Array.isArray(b)?b:[])].forEach(e=>{if(e&&e.k&&e.at&&Array.isArray(e.w))m.set(e.at+'|'+e.dev,e);});
-  return [...m.values()].sort((x,y)=>x.at-y.at).slice(-DRILLLOG_MAX);
+  return trimDrilllog([...m.values()].sort((x,y)=>x.at-y.at));
 }
 
 // 每个词你的记录：t = 写过几次，x = 错几次，last = 最近一次对不对（1/0），at = 最近一次的时间
 let wordStatsCache=null;
 function wordStats(){
   if(wordStatsCache)return wordStatsCache;
-  const ev=[];
+  const ev=[];   // [词条, 对 1 / 错 0, 时间, 当时写的（错的才有，没有记录时为 null）]
   const h=getHist();
   Object.keys(h).forEach(ch=>(h[ch]||[]).forEach(s=>{
     const at=Date.parse(s.date)||0;
-    if(Array.isArray(s.all)&&s.all.length)s.all.forEach(r=>{if(r&&r.w)ev.push([r.w,r.ok?1:0,at]);});
-    else if(VOCAB[ch]){const bad=new Set((s.wrong||[]).map(w=>String(w.w).toLowerCase()));VOCAB[ch].forEach(w=>ev.push([w.w,bad.has(w.w.toLowerCase())?0:1,at]));}
+    if(Array.isArray(s.all)&&s.all.length)s.all.forEach(r=>{if(r&&r.w)ev.push([r.w,r.ok?1:0,at,r.ok?null:(r.typed||'')]);});
+    else if(VOCAB[ch]){const bad=new Map((s.wrong||[]).map(w=>[String(w.w).toLowerCase(),w.typed||'']));VOCAB[ch].forEach(w=>{const k=w.w.toLowerCase();ev.push([w.w,bad.has(k)?0:1,at,bad.has(k)?bad.get(k):null]);});}
   }));
-  getDrilllog().forEach(d=>{const bad=new Set(d.m||[]);d.w.forEach((w,i)=>ev.push([w,bad.has(i)?0:1,d.at]));});
-  getMisslog().forEach(e=>{if(e.src!=='drill')ev.push([e.w,0,e.at]);});   // 错词练习 / 复习里错的
+  const logged=new Set();
+  getDrilllog().forEach(d=>{
+    logged.add(d.dev+'|'+d.at);
+    const bad=new Map((d.m||[]).map((i,j)=>[i,d.t?d.t[j]:null]));
+    d.w.forEach((w,i)=>ev.push([w,bad.has(i)?0:1,d.at,bad.has(i)?bad.get(i):null]));
+  });
+  // 错词练习 / 复习里错的（新版本已经在训练记录里了，只补旧记录）
+  getMisslog().forEach(e=>{if(e.src!=='drill'&&!(e.g&&logged.has(e.dev+'|'+e.g)))ev.push([e.w,0,e.at,e.t||'']);});
   ev.sort((a,b)=>a[2]-b[2]);
   const by=new Map(),lem=new Map();
   const put=(m,k,ok,at)=>{let o=m.get(k);if(!o){o={t:0,x:0,last:null,at:0};m.set(k,o);}o.t++;if(!ok)o.x++;o.last=ok;o.at=at;};
-  ev.forEach(([w,ok,at])=>{const k=String(w).toLowerCase();put(by,k,ok,at);if(/^[a-z']+$/.test(k))put(lem,hfLem(k),ok,at);});
+  ev.forEach(([w,ok,at,typed])=>{
+    const k=String(w).toLowerCase();put(by,k,ok,at);
+    // 高频词：短语里的词也算（compulsory course 写对了，course 就算对一次）
+    const toks=hfToks(k);
+    if(toks.length===1&&toks[0]===hfLem(k.trim()))put(lem,toks[0],ok,at);
+    else if(ok)toks.forEach(t=>put(lem,t,1,at));
+    else if(typed!==null&&typed!==undefined){
+      // 短语写错了：看每个词自己写对没有
+      const tt=hfToks(String(typed).toLowerCase());
+      toks.forEach(t=>put(lem,t,tt.some(x=>x===t||isOk(x,t))?1:0,at));
+    }
+  });
   wordStatsCache={by,lem};
   return wordStatsCache;
 }
@@ -10117,7 +10181,7 @@ function runHF(mode){
 function sayWord(w){stopBlock();stopSpeech();const id=++speakSeq;warmAudioOutput().then(()=>playWordAudio(w,audioSettings.rate,id)).then(ok=>{if(ok===false)showTtsHint();});}
 
 // 错题规律 → 对应的拼写陷阱
-const PATTERN_TRAPS={double:['double'],vowel:['schwa','ary','orar'],swap:['ieei'],ending:['ance','able','sion','suffix'],plural:['plural'],hyphen:['hyphen'],oneletter:['silent','double'],several:['silent','schwa']};
+const PATTERN_TRAPS={double:['double'],vowel:['schwa','ary','orar'],swap:['ieei'],ending:['ous','ance','able','sion','suffix'],diffword:['short'],plural:['plural'],hyphen:['hyphen'],oneletter:['silent','double'],several:['silent','schwa']};
 
 // ── 错题规律（Patterns）+ 错题笔记（Notes） ──
 // 错词页的三个板块
@@ -10140,11 +10204,12 @@ function renderWb(){
 // 错词练习和复习里的错误（章节听写的错误已经在历史记录里，不重复记）
 const MISSLOG_KEY='wl3_misslog',MISSLOG_MAX=3000;
 function getMisslog(){try{const a=JSON.parse(localStorage.getItem(MISSLOG_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}}
-function logMisses(list,src){
+function logMisses(list,src,g){
   if(!list||!list.length)return;
-  const now=Date.now(),dev=deviceId(),r=curRound();
+  const now=g||Date.now(),dev=deviceId(),r=curRound();
   const log=getMisslog();
-  list.forEach((w,i)=>log.push({w:w.w,t:w.typed||'',at:now+i,src,r,dev}));
+  // g：同一次练习在训练记录（drilllog）里的时间，统计对错时用它避免重复算
+  list.forEach((w,i)=>log.push(Object.assign({w:w.w,t:w.typed||'',at:now+i,src,r,dev},g?{g}:{})));
   setLS(MISSLOG_KEY,log.slice(-MISSLOG_MAX));
   markSyncDirty();
 }
