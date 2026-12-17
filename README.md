@@ -26,8 +26,9 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 - 📝 **Notes**: a Markdown notebook for your own rules ("-ance/-ence: check the root word"), synced across devices; **+ Note** on any pattern adds it there, and you can download it as a .md file
 - 🇺🇸 **American spelling**: answers are shown in US spelling (center, color, labor…); British spelling you type is still marked correct, with the US form shown next to it — IELTS accepts both
 - 📱 **Phone & offline**: add it to your home screen and it works without signal (subway); syncs when you're back online
-- 🔊 **Built-in audio**: click the speaker on any row, press **F2**, or turn on Auto
-- ✍️ **Fluent dictation**: all words listed at once — type and press Enter to move on
+- 🔊 **Built-in audio**: click the speaker on any row, press **Tab** or **F2** (**Shift+Tab** for slower), or turn on Auto
+- ✍️ **Fluent dictation**: all words listed at once — type and press Enter to move on, **↑** to go back a word, **Ctrl/⌘+Enter** to check (see [Keyboard shortcuts](#keyboard-shortcuts))
+- ⌨️ **Phone + keyboard**: works with a Bluetooth keyboard and earphones (the shortcuts need no F-keys), and with the phone's own keyboard — a slim bar sits right above it with ▲ ▼ 🔊 🐢 and Check
 - 💾 **Saved progress**: leave a chapter half-way (Back, switch tab, close the page) and your answers are kept — open the chapter and click **Resume**. Saved progress syncs, so you can start at the office and finish at home
 - ⏱️ **Time estimates**: each chapter shows roughly how long it takes, and the dictation bar shows the time left — based on your own pace once you've done a few chapters
 - 🎲 **Shuffled test**: dictate a chapter in random order so you can't rely on memorised order
@@ -40,10 +41,27 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 
 ## Audio
 
-- **Single word**: click 🔊 on a row, or press **F2** on the current row
+- **Single word**: click 🔊 on a row, or press **Tab** (or **F2**) on the current row; **Shift+Tab** plays it slower (0.7× your speed)
 - **Play all**: plays from the first unanswered word with a set gap, like the book's audio
 - **Auto**: plays each word when the cursor reaches its blank
 - **Settings (⚙)**: speed, repeats per word (1–3), gap (1–3 s), and voice — *Synthesized* (browser English voice, falling back to online audio) or *Dictionary* (real recordings for single words; phrases use the synthesized voice)
+
+### Keyboard shortcuts
+
+On the dictation screen (also listed under ⚙ Settings):
+
+| Key | What it does |
+|---|---|
+| **Enter** / **↓** | Next word |
+| **Shift+Enter** / **↑** | Previous word |
+| **Tab** / **F2** | Play the current word again |
+| **Shift+Tab** / **Shift+F2** | Play it slower |
+| **Ctrl+Enter** (**⌘+Enter** on Mac / iPad) | Check; press again to Finish |
+| **Esc** | Stop the audio |
+| After Check: **1**–**4** | Tag the mistake (❓ ✏️ 👂 🔚) |
+| After Check: **↓** / **Enter** / **Space**, **↑** / **Shift+Enter** | Next / previous mistake |
+
+None of them need F-keys, so they work on a Bluetooth keyboard with an iPhone, iPad or Android phone.
 
 While the dictation screen is open, the app keeps the audio output awake with an inaudible signal (−80 dB). This stops Bluetooth headphones and power-saving sound cards from swallowing the first syllable of each word.
 
@@ -97,6 +115,8 @@ It then opens like an app and works with no signal: dictation, checking, tags, r
 - Use the **Synthesized** voice offline (Settings ⚙). *Dictionary* audio needs the internet. On Android, make sure the English voice is downloaded (Settings → Text-to-speech) so it doesn't need a connection.
 - On iPhone the home-screen app has its own storage, separate from Safari: open **Sync / Data** in it once and paste your sync link (the whole link works) to connect.
 - The first time, open the app once while online so it can save itself for offline use.
+- **Typing with the phone's keyboard**: when the on-screen keyboard is up, the bottom buttons give way to a slim bar right above the keyboard — **▲ / ▼** previous / next word (next / previous mistake after Check), **🔊** replay, **🐢** replay slower, where you are (*#12 · 11/100*), **Check** (then **Finish →**) and ⌨ to hide the keyboard. Tapping these, or a row's 🔊 or a tag, keeps the keyboard open.
+- **Bluetooth keyboard and earphones**: all [keyboard shortcuts](#keyboard-shortcuts) work — Tab to replay, ↑ to go back. The bottom buttons are bigger on phones; *Insert gap / Shift up / Undo align* are under **⋯**.
 
 ## Cross-device sync
 
@@ -131,6 +151,13 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.21
+- **Keyboard shortcuts** for the dictation screen, made for a Bluetooth keyboard (no F-keys needed): **↑** / **Shift+Enter** back to the previous word, **↓** next word, **Tab** replay, **Shift+Tab** replay slower, **Ctrl/⌘+Enter** Check and then Finish, **Esc** stop the audio. After Check, ↑ / ↓ jump between mistakes. Going back puts the cursor at the end of the word. The list is also under ⚙ Settings
+- **Phone keyboard bar**: when the phone's own keyboard is open, the bottom buttons are replaced by a slim bar right above it — ▲ ▼ 🔊 🐢, where you are, Check / Finish, hide keyboard. Tapping it (or a row's 🔊, or a tag button) doesn't close the keyboard. Enter on the last word no longer closes the keyboard either. The bottom tab bar also hides while you type on other pages
+- **Phone bottom bar**: tips limited to two lines, *Insert gap / Shift up / Undo align* moved under **⋯**, bigger Check and Finish side by side
+- Clicking a tag button while typing keeps the cursor in the row, so 1–4 and Enter keep working
+- Fix: the 1.6× speed button was cut off in ⚙ Settings
 
 ### v1.20
 - **11.4 split in two**: 11.4-1 and 11.4-2, 458 words each — about 40 minutes, the length of the IELTS listening test, instead of 80+ minutes in one go. Your old 11.4 record, mistakes and saved progress move to the right half automatically (also when they arrive from sync or a backup). A round is now 33 sections
