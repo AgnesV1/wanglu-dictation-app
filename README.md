@@ -13,12 +13,15 @@ A word-dictation practice app for IELTS Listening, built on the Wang Lu IELTS li
 
 ## Features
 
-- 📚 **32 sections, 5,873 words** (Chapters 3, 4, 5 and 11 of the corpus); word meanings are in Chinese
+- 📚 **33 sections, 5,873 words** (Chapters 3, 4, 5 and 11 of the corpus; the 916-word 11.4 is split into two ~40-minute halves); word meanings are in Chinese
 - 🔄 **Rounds**: one round = every section dictated once. The round bar at the top shows words and sections done, time to go, average, the speeds you used, and a note; filter the home page and mistake list by round
 - 🏷️ **Mistake tags** (one per word): ❓ Unknown / ✏️ Spell / 👂 Voice / 🔚 Form — tag right after **Check** with keys 1–4, then filter and practise by tag
 - 🔁 **Today's review**: spaced repetition for your mistakes, up to 200 a day — by default it starts once you've finished a round
+- 🔁 **Repeated mistakes**: the Mistakes tab has a **Repeats** page — every word you've got wrong at least twice, with everything you wrote and how often (*calender ×2*). *Same spelling twice* shows the wrong spellings that have stuck; practise them in one tap
 - 🔍 **Mistake patterns**: the Mistakes tab has a **Patterns** page that sorts every mistake you've ever typed (old ones too) into types — double letters, vowels, swapped letters, plural -s, endings, hyphens, misheard words, blanks — plus the letters you mix up most; practise each type in one tap
-- 🎯 **Drills — spelling traps**: every word in the corpus sorted into 15 spelling traps (double letters, silent letters, ph/gh/ch, -ance/-ence, -able/-ible, -sion/-ssion, -ary/-ery/-ory, -or/-ar, -ous, ie/ei, hidden vowels, -ful/-ly, tricky plurals, short words, hyphens) with the tricky letters marked; each shows how you're doing, and **Drill 20** picks the words you missed first. **Patterns** links straight to the matching trap
+- 🎯 **Drills — spelling traps**: every word in the corpus sorted into 14 spelling traps (double letters, silent letters, ph/gh/ch, -ance/-ence, -able/-ible, -sion/-ssion, -ary/-ery/-ory, -or/-ar, -ous, ie/ei, hidden vowels, -ful/-ly, tricky plurals, hyphens) with the tricky letters marked; each shows how you're doing, and **Drill 20** picks the words you missed first. **Patterns** links straight to the matching trap
+- 👂 **Drills — sound traps**: sounds that are easy to miss in fast speech, especially for Chinese speakers — weak little words in phrases (*of*, *and*, *to*, *the*, *a*), a final **-s**, a final **-ed**, **th**, and one-syllable words — with the part to listen for marked
+- 🏷️ **Drills — by tag**: a different drill for each mistake tag — ❓ learn the word first, then write it; ✏️ write it with the Chinese meaning shown, and the misses come back until all are right; 👂 hear it and pick what you heard from four sound-alikes (your own past answers among them), then write; 🔚 hear it and pick the exact form (ending, -s, -ed, hyphen, space), then write
 - 🔥 **Drills — high-frequency words**: words ranked by how many corpus entries contain them (*course* is in 32), Top 50 / 100 / 200 / 500, with your record for each word and the phrases it appears in; filter to the ones you missed or haven't done and practise them
 - 📝 **Notes**: a Markdown notebook for your own rules ("-ance/-ence: check the root word"), synced across devices; **+ Note** on any pattern adds it there, and you can download it as a .md file
 - 🇺🇸 **American spelling**: answers are shown in US spelling (center, color, labor…); British spelling you type is still marked correct, with the US form shown next to it — IELTS accepts both
@@ -52,19 +55,21 @@ While the dictation screen is open, the app keeps the audio output awake with an
 
 **Tags.** One reason per word:
 
-| Key | Tag | Heard it? | Could spell it? |
-|---|---|---|---|
-| 1 | ❓ Unknown | no | no |
-| 2 | ✏️ Spell | yes | no |
-| 3 | 👂 Voice | no | yes |
-| 4 | 🔚 Form | yes | yes — but the ending was wrong (plural, tense, word form) |
-| Space | other (no tag) | | |
+| Key | Tag | When to use it |
+|---|---|---|
+| 4 | 🔚 Form | Understood it completely — only the form is off (ending, plural, tense, hyphen or space) |
+| 2 | ✏️ Spell | Understood it (you'd get a multiple-choice question right), but spelled it wrong |
+| 3 | 👂 Voice | You know the word and can spell it, but didn't recognise it by ear |
+| 1 | ❓ Unknown | Didn't catch it, and couldn't spell it anyway |
+| Space | other (no tag) | |
+
+Each tag has its own drill in **Drills → By tag**.
 
 Click **Check** and the cursor jumps to the first mistake. Press a number to tag it (another number replaces it, the same number clears it), **Space** to leave it untagged and move on, **Enter** for the next mistake. You can also tag on the results page (select a row, keys 1–4) or in the mistake list.
 
 **Mistake list.** Sections start collapsed — click one to open it. `missed 7×` is how many times you've missed that word in total (all dictations and reviews). Filter by status (Learning / Mastered / All) and tag ("Other" = no tag), then click **Practice these**.
 
-**Today's review.** By default a round is for getting through everything first: mistakes wait until you've finished that round (all 32 sections) or started the next one, then they open for review. Choose **the next day** on the review page to review right away instead. Once open, every missed word goes through this schedule:
+**Today's review.** By default a round is for getting through everything first: mistakes wait until you've finished that round (all 33 sections) or started the next one, then they open for review. Choose **the next day** on the review page to review right away instead. Once open, every missed word goes through this schedule:
 
 | Event | Next review |
 |---|---|
@@ -126,6 +131,14 @@ Recommended browsers: Chrome / Edge / Safari.
 ---
 
 ## Changelog
+
+### v1.20
+- **11.4 split in two**: 11.4-1 and 11.4-2, 458 words each — about 40 minutes, the length of the IELTS listening test, instead of 80+ minutes in one go. Your old 11.4 record, mistakes and saved progress move to the right half automatically (also when they arrive from sync or a backup). A round is now 33 sections
+- **Drills → Sounds**: new sound traps — *Small words in phrases* (of / and / to / the / a), *Final -s / -es*, *Final -ed*, *th* — plus *Short words*, moved here from the spelling traps. **Patterns** now offers a 👂 Sound drill next to the 🎯 Spelling drill where it fits (missing / extra word → small words, plural -s → final -s, endings → -ed, misheard words → th and short words)
+- **Drills → By tag**: one drill per tag — ❓ Unknown: learn 10 (word with tricky letters marked, phonetics, meaning, *Play all*), then write them; ✏️ Spell: write with the Chinese meaning shown, misses repeat until all right; 👂 Voice: *Which did you hear?* — four sound-alikes, including what you wrote before, with 🔊 on both words when you pick wrong, then write them; 🔚 Form: *Pick the exact form* — choices differ only in endings, -s, -ed, hyphens and spaces, then write them. Keys: 1–4 to pick, Space to replay, Enter for next
+- **Mistakes → Repeats**: words you've got wrong at least twice, with every wrong spelling and its count; filters for *Same spelling twice*, *Still wrong last time* and *Right last time*; **Practice these**
+- Tag descriptions now say exactly when to use each: 🔚 understood it, only the form is off · ✏️ understood it, spelled it wrong · 👂 know it and can spell it, didn't recognise it by ear · ❓ didn't catch it and couldn't spell it
+- Fix: *fibre / fiber*, *meagre / meager*, *sombre / somber*, *calibre / caliber* now count as the same spelling
 
 ### v1.19
 - Drills — two new traps: **-ous / -ious / -eous** (enormous, cautious, courageous) and **Short words (one syllable)** (fair, steel, toads — the vowel and last sound decide it)

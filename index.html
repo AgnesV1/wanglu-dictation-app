@@ -214,6 +214,7 @@ canvas{display:block;}
 .wbv{background:none;border:none;color:var(--dim);font-size:12px;font-family:var(--sans);padding:5px 16px;border-radius:6px;cursor:pointer;}
 .wbv:hover{color:var(--text);}
 .wbv.on{background:var(--accent);color:#fff;}
+.wbv .v-s{display:none;}
 .pt-meta{font-size:12px;color:var(--dim);margin:-8px 0 18px;line-height:1.5;}
 .pt-sec{margin-bottom:24px;}
 .pt-h{font-size:13px;font-weight:600;margin-bottom:4px;}
@@ -254,6 +255,68 @@ canvas{display:block;}
 .dr-chip.ok{border-color:rgba(63,185,80,.4);}
 .dr-more{background:none;border:none;color:var(--accent);font-size:11px;cursor:pointer;padding:2px 4px;font-family:var(--sans);}
 .dr-card .pt-act{margin-top:10px;flex-wrap:wrap;align-items:center;}
+.dr-tip b{color:var(--text);font-weight:600;}
+/* 选择题 / 先学后写 */
+.qz-wrap{max-width:660px;margin:0 auto;padding:24px 20px 40px;}
+.qz-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.qz-title{font-family:var(--mono);font-size:12px;color:var(--purple);flex:1;min-width:0;}
+.qz-prog{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap;}
+.qz-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px 20px;text-align:center;}
+.qz-play{font-size:32px;width:80px;height:80px;border-radius:50%;border:1px solid var(--border2);background:var(--bg2);cursor:pointer;line-height:1;}
+.qz-play:hover{border-color:var(--accent);}
+.qz-q{font-size:13px;color:var(--dim);margin:12px 0 16px;}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.qz-opt{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 14px;min-height:54px;border-radius:9px;border:1px solid var(--border2);
+  background:var(--bg2);color:var(--text);font-family:var(--mono);font-size:16px;cursor:pointer;transition:border-color .15s;}
+.qz-opt .k{font-size:11px;color:var(--dim);border:1px solid var(--border2);border-radius:4px;padding:1px 6px;flex-shrink:0;}
+.qz-opt .t{overflow-wrap:anywhere;}
+.qz-opt:hover:not(:disabled){border-color:var(--accent);}
+.qz-opt:disabled{cursor:default;color:var(--dim);}
+.qz-opt.right{border-color:var(--gb);background:rgba(63,185,80,.13);color:var(--text);}
+.qz-opt.wrong{border-color:var(--rb);background:rgba(248,81,73,.13);color:var(--text);}
+.qz-fb{margin-top:16px;font-size:14px;line-height:1.7;}
+.qz-fb.ok{color:var(--gb);}
+.qz-fb.err{color:var(--rb);}
+.qz-fb b{font-family:var(--mono);color:var(--text);font-size:15px;}
+.qz-fb .p{color:var(--dim);font-family:var(--mono);font-size:12px;}
+.qz-fb .m{color:var(--text);}
+.qz-cmp{margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;}
+.qz-next{margin-top:16px;display:flex;justify-content:center;}
+.qz-hint{margin-top:14px;font-size:11px;color:var(--dim);}
+.qz-end .res-pct{font-size:56px;}
+.qz-endtip{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:10px;}
+.qz-miss{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);margin-bottom:6px;font-family:var(--mono);font-size:14px;}
+.qz-miss .c{color:var(--gb);}
+.qz-miss .t{color:var(--rb);}
+.qz-miss .vs{font-family:var(--sans);font-size:11px;color:var(--dim);}
+.qz-miss .m{font-family:var(--sans);font-size:12px;color:var(--dim);margin-left:auto;}
+.qz-study-top{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.st-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.st-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);transition:border-color .2s;}
+.st-row.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;}
+.st-row .hf-say{grid-row:1/3;font-size:16px;}
+.st-w{font-family:var(--mono);font-size:17px;overflow-wrap:anywhere;}
+.st-w mark{background:rgba(210,153,34,.3);color:inherit;border-radius:2px;padding:0 1px;}
+.st-p{font-family:var(--mono);font-size:12px;color:var(--dim);text-align:right;}
+.st-m{grid-column:2/4;font-size:13px;}
+.st-m .tr{color:var(--dim);font-size:11px;margin-left:8px;}
+/* 重复犯的错 */
+.rp-list{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.rp-row{display:grid;grid-template-columns:22px auto minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);}
+.rp-w{font-family:var(--mono);font-size:14px;}
+.rp-m{font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rp-n{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;}
+.rp-st{font-size:11px;white-space:nowrap;}
+.rp-st.r{color:var(--rb);}
+.rp-st.g{color:var(--gb);}
+.rp-tys{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-family:var(--mono);font-size:12.5px;}
+.rp-lbl{font-family:var(--sans);font-size:11px;color:var(--dim);}
+.rp-ty{color:var(--dim);}
+.rp-ty mark{background:rgba(248,81,73,.28);color:var(--text);border-radius:2px;padding:0 1px;}
+.rp-ty.same{color:var(--text);}
+.rp-ty b{color:var(--rb);font-weight:700;}
+.rp-ty.blank{font-family:var(--sans);font-size:11px;}
+.rp-tags{grid-column:2/-1;}
 .hf-ctl{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
 .hf-ctl .sort-btns{flex-wrap:wrap;}
 .hf-lbl{font-size:11px;color:var(--dim);width:38px;}
@@ -464,6 +527,20 @@ body.no-roundbar .roundbar{display:none;}
   .hf-lbl{width:auto;flex-basis:100%;}
   .dr-card{padding:11px 12px;}
   .dr-chip{font-size:13px;padding:3px 8px;}
+  .qz-wrap{padding:14px 12px 28px;}
+  .qz-card{padding:18px 14px;}
+  .qz-opts{grid-template-columns:1fr;}
+  .qz-opt{font-size:17px;min-height:52px;}
+  .qz-hint{display:none;}
+  .qz-miss .m{margin-left:0;flex-basis:100%;}
+  .st-row{grid-template-columns:26px minmax(0,1fr);}
+  .st-p{grid-column:2;text-align:left;}
+  .st-m{grid-column:2;}
+  .rp-row{grid-template-columns:22px minmax(0,1fr) auto;}
+  .rp-m{grid-column:2/-1;grid-row:2;white-space:normal;}
+  .rp-n{grid-column:3;grid-row:1;}
+  .rp-st{display:none;}
+  .rp-tys,.rp-tags{grid-column:2/-1;}
   .home-hero{margin-bottom:10px;}
   .home-hero h1{font-size:16px;}
   .home-hero p{display:none;}
@@ -519,6 +596,8 @@ body.no-roundbar .roundbar{display:none;}
   .wb-title{flex-basis:100%;}
   .wb-views{width:auto;margin-bottom:14px;}
   .wbv{flex:1;padding:7px 4px;font-size:13px;}
+  .wbv .v-l{display:none;}
+  .wbv .v-s{display:inline;}
   .pt-line{flex-wrap:wrap;row-gap:4px;}
   .pt-lbl{width:auto;flex:1 1 100%;}
   .pt-n{width:auto;}
@@ -601,7 +680,7 @@ body.no-roundbar .roundbar{display:none;}
       <div class="home-wrap">
         <div class="home-hero">
           <h1>Pick a chapter to start</h1>
-          <p>32 sections · 5,873 words · Click a section to see your history and start a dictation</p>
+          <p id="home-sub">33 sections · 5,873 words · Click a section to see your history and start a dictation</p>
         </div>
         <div id="home-body"></div>
       </div>
@@ -820,11 +899,22 @@ body.no-roundbar .roundbar{display:none;}
     <div class="screen" id="sc-drill">
       <div class="wb-wrap">
         <div class="wb-views" id="dr-views">
-          <button type="button" class="wbv on" data-v="traps" onclick="setDrView('traps')">Spelling traps</button>
-          <button type="button" class="wbv" data-v="hf" onclick="setDrView('hf')">High-frequency</button>
+          <button type="button" class="wbv on" data-v="traps" onclick="setDrView('traps')">Spelling</button>
+          <button type="button" class="wbv" data-v="sound" onclick="setDrView('sound')">Sounds</button>
+          <button type="button" class="wbv" data-v="tags" onclick="setDrView('tags')">By tag</button>
+          <button type="button" class="wbv" data-v="hf" onclick="setDrView('hf')"><span class="v-l">High-frequency</span><span class="v-s">High-freq</span></button>
         </div>
         <div id="drv-traps"></div>
+        <div id="drv-sound" style="display:none"></div>
+        <div id="drv-tags" style="display:none"></div>
         <div id="drv-hf" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="screen" id="sc-quiz">
+      <div class="qz-wrap">
+        <div class="qz-top"><button class="stats-back" onclick="quizBack()">← Drills</button><span class="qz-title" id="qz-title"></span><span class="qz-prog" id="qz-prog"></span></div>
+        <div id="qz-body"></div>
       </div>
     </div>
 
@@ -832,6 +922,7 @@ body.no-roundbar .roundbar{display:none;}
       <div class="wb-wrap">
         <div class="wb-views" id="wb-views">
           <button type="button" class="wbv on" data-v="words" onclick="setWbView('words')">Words</button>
+          <button type="button" class="wbv" data-v="repeats" onclick="setWbView('repeats')">Repeats</button>
           <button type="button" class="wbv" data-v="patterns" onclick="setWbView('patterns')">Patterns</button>
           <button type="button" class="wbv" data-v="notes" onclick="setWbView('notes')">Notes</button>
         </div>
@@ -848,6 +939,7 @@ body.no-roundbar .roundbar{display:none;}
         <div class="wb-filters" id="wb-filters"></div>
         <div id="wb-body"></div>
         </div>
+        <div id="wbv-repeats" style="display:none"></div>
         <div id="wbv-patterns" style="display:none"></div>
         <div id="wbv-notes" style="display:none">
           <div class="wb-top">
@@ -5924,8 +6016,7 @@ const VOCAB = {
     {"w":"household appliances","p":"ˈhaʊshəʊld əˈplaɪənsɪz","m":"家用设备"},
     {"w":"conflicting opinions","p":"kənˈflɪktɪŋ əˈpɪnɪənz","m":"意见冲突"}
   ],
-  "11.4": [
-    
+  "11.4-1": [
     {"w":"code","p":"kəʊd","m":"密码"},
     {"w":"maximum","p":"ˈmæksɪməm","m":"最大的，最多的"},
     {"w":"coconut","p":"ˈkəʊkənʌt","m":"椰子"},
@@ -6383,7 +6474,9 @@ const VOCAB = {
     {"w":"creativity","p":"ˌkriːeɪˈtɪvəti","m":"n创造力"},
     {"w":"imaginative","p":"ɪˈmædʒɪnətɪv","m":"adj.有想象力的"},
     {"w":"fundraising","p":"ˈfənˌdresɪŋ","m":"n 筹集资金"},
-    {"w":"theatrical","p":"θɪˈætrɪkl̩","m":"adj.戏剧的"},
+    {"w":"theatrical","p":"θɪˈætrɪkl̩","m":"adj.戏剧的"}
+  ],
+  "11.4-2": [
     {"w":"vulnerable","p":"ˈvʌlnərəbl̩","m":"ad.脆弱的"},
     {"w":"competitive","p":"kəmˈpetətɪv","m":"ad.竞争的"},
     {"w":"inspiring","p":"ɪnˈspaɪərɪŋ","m":"adj.鼓舞人心的"},
@@ -6845,6 +6938,111 @@ const VOCAB = {
   ]
 };
 
+// ── 拆分过长的章节 ──
+// 11.4 有 916 个词，一次要 80 多分钟，做到后面正确率明显往下掉。拆成两段，每段 458 词、约 40 分钟（和雅思听力考试差不多长）。
+// 以前的 11.4 记录（听写历史、错词所在章节、没做完的进度）按词归到对应的那一段；同步或导入进来的旧数据也会自动拆。
+const SPLIT_CHAPS={'11.4':['11.4-1','11.4-2']};
+// list 里每一项属于哪一段（同一个词在两段里都有时，按出现的先后依次分配）
+function splitAssign(old,list){
+  const pool=new Map();
+  SPLIT_CHAPS[old].forEach(p=>VOCAB[p].forEach(x=>{const k=x.w.toLowerCase();if(!pool.has(k))pool.set(k,[]);pool.get(k).push(p);}));
+  return list.map(r=>{
+    const q=pool.get(String(r&&r.w||'').toLowerCase());
+    if(!q||!q.length)return SPLIT_CHAPS[old][0];
+    return q.length>1?q.shift():q[0];
+  });
+}
+function splitHistOld(hist){
+  if(!hist||typeof hist!=='object')return hist;
+  const add={};let changed=false;
+  Object.keys(SPLIT_CHAPS).forEach(old=>{
+    if(!Array.isArray(hist[old])){if(old in hist){delete hist[old];changed=true;}return;}
+    changed=true;
+    hist[old].forEach(s=>{
+      if(!s||typeof s!=='object')return;
+      const all=Array.isArray(s.all)&&s.all.length?s.all:null;
+      const wrong=Array.isArray(s.wrong)?s.wrong:[];
+      const aPart=all?splitAssign(old,all):null,wPart=all?null:splitAssign(old,wrong);
+      const whole=all?all.length:(s.total||0);
+      SPLIT_CHAPS[old].forEach(p=>{
+        let total,correct,pw,pa=null;
+        if(all){
+          pa=all.filter((r,i)=>aPart[i]===p);
+          total=pa.length;correct=pa.filter(r=>r&&r.ok).length;
+          pw=pa.filter(r=>r&&!r.ok).map(r=>({w:r.w,p:r.p,m:r.m,typed:r.typed||''}));
+        }else{
+          pw=wrong.filter((r,i)=>wPart[i]===p);
+          total=VOCAB[p].length;correct=Math.max(0,total-pw.length);
+        }
+        if(!total)return;
+        const o=Object.assign({},s,{total,correct,pct:Math.round(correct/total*100),wrong:pw,from:old});
+        if(pa)o.all=pa;else delete o.all;
+        if(s.dur>0)o.dur=Math.round(s.dur*total/(whole||total));
+        (add[p]=add[p]||[]).push(o);
+      });
+    });
+    delete hist[old];
+  });
+  return changed?mergeHist(hist,add):hist;
+}
+// 错词本（本地格式和云端格式都有 word / chap）
+function splitWbOld(wb){
+  let n=0;
+  Object.values(wb||{}).forEach(e=>{
+    if(e&&SPLIT_CHAPS[e.chap]){e.chap=splitAssign(e.chap,[{w:e.word}])[0];n++;}
+  });
+  return n;
+}
+// 没做完的进度：每个输入框对应旧章节里的第几个词（乱序时看 order），按位置分到两段
+function splitDraftsOld(d){
+  let n=0;
+  Object.keys(SPLIT_CHAPS).forEach(old=>{
+    const parts=SPLIT_CHAPS[old];
+    ['ch:','sh:'].forEach(pre=>{
+      const x=d&&d[pre+old];
+      if(!x||x.gone)return;
+      n++;
+      if(Array.isArray(x.vals)){
+        const shuffled=Array.isArray(x.order);
+        const len=shuffled?x.order.length:parts.reduce((a,p)=>a+VOCAB[p].length,0);
+        const filledAll=draftFilled(x)||1;
+        let off=0;
+        parts.forEach(p=>{
+          const size=VOCAB[p].length,vals=[],order=[];let idx=0;
+          for(let i=0;i<len;i++){
+            const j=shuffled?x.order[i]:i;
+            if(j<off||j>=off+size)continue;
+            if(i===x.idx)idx=vals.length;
+            vals.push(x.vals[i]||'');order.push(j-off);
+          }
+          off+=size;
+          const filled=vals.filter(v=>v&&String(v).trim()).length;
+          if(!filled)return;
+          while(vals.length&&!vals[vals.length-1])vals.pop();
+          const cur=d[pre+p];
+          if(cur&&(cur.at||0)>(x.at||0))return;   // 那一段已经有更新的进度
+          const words=new Set(VOCAB[p].map(w=>w.w.toLowerCase()));
+          d[pre+p]=Object.assign({},x,{chap:p,vals,idx,ms:Math.round((x.ms||0)*filled/filledAll),
+            missed:(x.missed||[]).filter(k=>words.has(k)),order:shuffled?order:undefined});
+        });
+      }
+      d[pre+old]={gone:1,at:Date.now(),dev:deviceId()};
+    });
+  });
+  return n;
+}
+// 本机数据：打开时、导入后各跑一次（没有旧数据时什么都不做）
+function migrateSplitLocal(){
+  let changed=false;
+  const h=getHist();
+  if(Object.keys(SPLIT_CHAPS).some(k=>k in h)){setLS('wl3_hist',splitHistOld(h));changed=true;}
+  const wb=getWb();
+  if(splitWbOld(wb)){setLS('wl3_wb',wb);changed=true;}
+  const d=getDrafts();
+  if(splitDraftsOld(d)){setLS(DRAFT_KEY,d);changed=true;}
+  return changed;
+}
+
 // ── HELPERS ──
 // 英式 → 美式拼写。雅思两种都算对（同一份答卷里最好统一），这里统一显示美式，输入英式也判对。
 const US_SPELL=(()=>{
@@ -7002,7 +7200,8 @@ function showScreen(id){
     leaveDict();
     sleepAudioOutput();
   }
-  document.body.classList.toggle('no-roundbar',id==='dict'||id==='import');
+  document.body.classList.toggle('no-roundbar',id==='dict'||id==='import'||id==='quiz');
+  if(id!=='quiz'&&typeof stopStudyPlay==='function')stopStudyPlay();
   document.body.dataset.screen=id;
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById('sc-'+id).classList.add('on');
@@ -7013,7 +7212,7 @@ function activateTab(id){
   if(el)el.classList.add('on');
 }
 
-function dictBack(){if(curDrill)toDrills();else toHome();}
+function dictBack(){if(curDrill)drillHome();else toHome();}
 function toHome(){leaveDict();stopBlock();renderHome();renderRoundBar();updateReviewBadge();showScreen('home');activateTab('home');}
 function toWb(){leaveDict();stopBlock();renderWb();renderRoundBar();updateReviewBadge();showScreen('wb');activateTab('wb');}
 
@@ -7334,7 +7533,7 @@ function buildRows(){
       <button class="row-play" id="play-${i}" onclick="playRow(${i})" title="Play this word (F2)">🔊</button>
       <div class="row-num">${i+1}</div>
       <input class="row-input" id="inp-${i}" data-idx="${i}"
-        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="">
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="${curDrill&&curDrill.hint?escHtml(w.m||''):''}">
       <div class="row-answer" id="ans-${i}"></div>
       <div class="row-icon" id="ico-${i}"></div>
       <div class="row-tags" id="rtags-${i}"></div>
@@ -7607,7 +7806,9 @@ function showResults(pct,correct,total,wrongWords,allResults,extra){
   else if(!wbMode&&curChap)
     acts+=`<button class="btn btn-ghost" onclick="openStats('${curChap}')">📊 History</button>`;
   if(curDrill){
-    acts=`<button class="btn btn-ghost" onclick="toDrills()">← Drills</button><button class="btn btn-ghost" onclick="drillAgain()">Another round</button>`;
+    acts=`<button class="btn btn-ghost" onclick="drillHome()">${curDrill.home==='wb'?'← Mistakes':'← Drills'}</button>`+
+      (curDrill.againLabel?`<button class="btn btn-primary" onclick="drillAgain()">${escHtml(curDrill.againLabel(wrongWords.length))}</button>`
+        :`<button class="btn btn-ghost" onclick="drillAgain()">Another round</button>`);
   }
   else if(wbMode)
     acts+=`<button class="btn btn-ghost" onclick="practiceWb()">Practice again</button>`;
@@ -7615,7 +7816,7 @@ function showResults(pct,correct,total,wrongWords,allResults,extra){
     acts+=`<button class="btn btn-ghost" onclick="startDict('${curChap}',null,{shuffle:true})">Retake (shuffled)</button>`;
   else
     acts+=`<button class="btn btn-ghost" onclick="startDict('${curChap}')">Retake</button>`;
-  if(wrongWords.length&&!ex.review)
+  if(wrongWords.length&&!ex.review&&!(curDrill&&curDrill.againLabel))
     acts+=`<button class="btn btn-primary" onclick="startDict(null,[...lastWrong])">Practice mistakes (${wrongWords.length})</button>`;
   qs('#r-actions').innerHTML=acts;
 
@@ -7648,7 +7849,7 @@ function renderResList(){
       return;
     }
     const wb=getWb();
-    let h=`<div class="wrong-head">Mistakes (${wrong.length})</div><div class="res-hint">Why did you miss it? ❓ Unknown · ✏️ Spell (heard, can't spell) · 👂 Voice (didn't catch it) · 🔚 Form (wrong ending) — click, or select a row and press 1–4</div>`;
+    let h=`<div class="wrong-head">Mistakes (${wrong.length})</div><div class="res-hint">Why did you miss it? ❓ Unknown (didn't catch it, can't spell it) · ✏️ Spell (understood it, spelled it wrong) · 👂 Voice (know it, didn't recognise it by ear) · 🔚 Form (understood it, only the form is off) — click, or select a row and press 1–4</div>`;
     wrong.forEach((w,i)=>{
       const e=wb[w.w.toLowerCase()];
       h+=`<div class="wrong-row" data-i="${i}" onclick="selectResRow(${i})">
@@ -8626,14 +8827,16 @@ function mergeRounds(a,b){
 }
 
 // ── TAGS（错因标签，可多选）──
-// 单选错因：
-//   ❓ Unknown = 没听出来也不会拼；✏️ Spell = 听出来了但不会拼；
-//   👂 Voice = 没听出来但会拼；🔚 Form = 都会，错在词尾（单复数 / 时态 / 词性）；不标 = 其他
+// 单选错因（按这个顺序问自己）：
+//   🔚 Form = 完全听懂了，只是格式错（词尾 / 单复数 / 时态 / 连字符 / 空格）；
+//   ✏️ Spell = 听懂了（做选择题能选对），只是拼错；
+//   👂 Voice = 认识这个词、有把握拼对，但没听出来；
+//   ❓ Unknown = 没听出来，也拼不对；不标 = 其他
 const TAGS=[
-  [1,'❓','Unknown','Unknown — couldn\'t hear it or spell it'],
-  [2,'✏️','Spell','Spell — heard it, couldn\'t spell it'],
-  [3,'👂','Voice','Voice — didn\'t catch the sound, can spell it'],
-  [4,'🔚','Form','Form — knew it, wrong ending (plural / tense / word form)'],
+  [1,'❓','Unknown','Unknown — didn\'t catch it, and couldn\'t spell it anyway'],
+  [2,'✏️','Spell','Spell — understood it (would get a multiple-choice question right), but spelled it wrong'],
+  [3,'👂','Voice','Voice — know the word and can spell it, but didn\'t recognise it by ear'],
+  [4,'🔚','Form','Form — understood it completely; only the form is off (ending, plural, tense, hyphen or space)'],
 ];
 function wordTags(e){
   const t=(e&&e.tags||[]).filter(x=>x>=1&&x<=4);
@@ -8706,7 +8909,7 @@ function setReviewAfterRound(v){
   const r=getRounds();r.opt={rvAfterRound:!!v,at:Date.now()};saveRounds(r);
   renderReview();
 }
-// 轮次已结束 = 32 节都做完，或者已经开始了下一轮
+// 轮次已结束 = 所有节都做完，或者已经开始了下一轮
 function closedRounds(){
   const cur=curRound(),set=new Set();
   getRounds().list.forEach(x=>{if(x.id<cur||roundStats(x.id).done===Object.keys(VOCAB).length)set.add(x.id);});
@@ -8959,6 +9162,7 @@ function doImport(){
   if(data.notes)applyNotes(mergeNotes(getNotes(),data.notes));
   if(Array.isArray(data.misslog))setLS(MISSLOG_KEY,mergeMisslog(getMisslog(),data.misslog));
   if(Array.isArray(data.drilllog))setLS(DRILLLOG_KEY,mergeDrilllog(getDrilllog(),data.drilllog));
+  migrateSplitLocal();
   markSyncDirty();
   say(`✓ Imported — ${countSessions(getHist())-before} new dictation record(s)`);
   renderDataInfo();
@@ -9078,7 +9282,10 @@ function mergeHist(a,b){
 // 上传时省略能从词库里查到的音标/释义，减小云端文件体积
 const vocabIdx={};
 function vocabLookup(ch,w){
-  if(!VOCAB[ch])return null;
+  if(!VOCAB[ch]){   // 已经拆开的旧章节（11.4）：到拆出来的各段里找
+    for(const p of SPLIT_CHAPS[ch]||[]){const v=vocabLookup(p,w);if(v)return v;}
+    return null;
+  }
   if(!vocabIdx[ch]){vocabIdx[ch]=new Map();VOCAB[ch].forEach(x=>vocabIdx[ch].set(x.w,x));}
   return vocabIdx[ch].get(w)||null;
 }
@@ -9270,14 +9477,16 @@ async function readSyncGist(id){
 }
 
 function buildMergedDoc(remote){
-  const hist=mergeHist(getHist(),unpackHist(remote&&remote.hist));
+  const hist=splitHistOld(mergeHist(getHist(),unpackHist(remote&&remote.hist)));
   const remoteWb=(remote&&remote.wb)||{},remoteFix=(remote&&remote.wbFix)||0;
   const local=localWbDoc();
   // 云端已经修正过计数、本机还没跟上：错词次数以云端为准（否则本机旧的大数字会按「取最大」又合并回去）
   if(remoteFix>=WB_FIX&&wbFixLocal()<WB_FIX)Object.keys(local).forEach(k=>{if(remoteWb[k])local[k].c=Object.assign({},remoteWb[k].c);});
   const wb=mergeWbDocs(local,remoteWb);
+  splitWbOld(wb);
   const rounds=mergeRounds(getRounds(),remote&&remote.rounds);
   const drafts=mergeDrafts(getDrafts(),remote&&remote.drafts);
+  splitDraftsOld(drafts);
   const notes=mergeNotes(getNotes(),remote&&remote.notes);
   const misslog=mergeMisslog(getMisslog(),remote&&remote.misslog);
   const drilllog=mergeDrilllog(getDrilllog(),remote&&remote.drilllog);
@@ -9767,6 +9976,9 @@ function endRange(tok,re,g){
 const SCHWA_WORDS=('temp(e)rature temp(e)ratures veg(e)table veg(e)tables lib(r)ary libr(a)ry libr(a)ries comf(or)table comf(or)tably categ(o)ry categ(o)ries diff(e)rent diff(e)rence diff(e)rences int(e)rest int(e)resting int(e)rested av(e)rage choc(o)late fam(i)ly fam(i)lies hist(o)ry lab(o)ratory lab(o)ratories lit(e)rature def(i)n(i)tely bus(i)ness bus(i)nesses rest(au)rant rest(au)rants secret(a)ry sep(a)rate sep(a)rately desp(e)rate mis(e)rable gen(e)ral gen(e)rally fav(o)rite fav(o)rable fav(o)rable ev(e)ry ev(e)ryone fact(o)ry fact(o)ries mem(o)ry deliv(e)ry batt(e)ry cam(e)ra cam(e)ras op(e)ra mod(e)rate corp(o)rate corp(o)ration elab(o)rate cel(e)brate cel(e)bration oc(e)an med(i)cine med(i)cal cal(e)ndar calend(a)r grammar gramm(a)r sim(i)lar famil(i)ar particul(a)r reg(u)lar pop(u)lar circ(u)lar vis(i)tor ed(u)cation reg(u)lation pop(u)lation ped(e)strian ped(e)strians envir(o)nment envir(o)nmental jewel(e)ry myst(e)ry nurs(e)ry surg(e)ry bak(e)ry brew(e)ry cem(e)tery dorm(i)tory dorm(i)tories inv(e)ntory mand(a)tory sal(a)ry vocab(u)lary bound(a)ry bound(a)ries prim(a)ry summ(a)ry Febr(u)ary Wedn(e)sday rel(e)vant rel(e)vance ind(e)pendent ind(e)pendence conv(e)nient conv(e)nience exper(i)ence exper(i)ment app(a)rent elig(i)ble poss(i)ble poss(i)bility respons(i)ble respons(i)bility vis(i)ble ben(e)fit ben(e)ficial priv(i)lege priv(i)leges ess(e)ntial imm(e)diate imm(e)diately ap(o)logy psych(o)logy techn(o)logy bi(o)logy ec(o)logy ge(o)graphy ph(o)tography ph(o)tographer ph(o)tograph acc(o)mmodation opp(o)rtunity opp(o)rtunities det(e)riorate dem(o)cracy dem(o)cratic myst(e)rious caf(e)teria tel(e)vision tel(e)phone ref(e)rence pref(e)rence conf(e)rence inf(e)rence cust(o)mer cust(o)mers')
   .split(/\s+/).filter(Boolean).map(s=>{const w=s.replace(/[()]/g,''),i=s.indexOf('(');const j=s.indexOf(')');return [w.toLowerCase(),i,j-1];});
 const SCHWA_MAP=new Map();SCHWA_WORDS.forEach(([w,i,j])=>{if(i>=0&&!SCHWA_MAP.has(w))SCHWA_MAP.set(w,[i,j]);});
+const WEAK_WORDS=new Set('of and to the a an for in on at with from by or as'.split(' '));
+const S_NOT_PLURAL=new Set('species series atlas overseas mars news means always perhaps whereas towards afterwards backwards upwards downwards sometimes besides nevertheless chaos canvas bias gas alias christmas tennis lens diabetes measles mumps rabies herpes'.split(' '));
+const ED_NOT_SUFFIX=new Set('shed fled bred sled hundred sacred wretched'.split(' '));
 const IRREG_PLURAL=new Set('children mice teeth feet geese criteria phenomena data media bacteria fungi cacti stimuli nuclei analyses crises hypotheses theses diagnoses oases species series alumni appendices indices knives wives lives leaves halves shelves wolves calves thieves loaves scarves hooves tomatoes potatoes heroes echoes volcanoes mosquitoes torpedoes'.split(' '));
 
 // 字母里的元音组（y 不在开头时算元音）；词尾不发音的 e 不算（make, table）
@@ -9851,7 +10063,20 @@ const TRAPS=[
   {k:'plural',l:'Tricky plurals',tip:'-y → -<b>ies</b>, -f → -<b>ves</b>, -o → -<b>oes</b>, and irregular ones: crit<b>eria</b>, spec<b>ies</b>, child<b>ren</b>, anal<b>yses</b>.',
     test:t=>{if(IRREG_PLURAL.has(t))return [[0,t.length]];
       return t.length>=5&&!/(series|species)$/.test(t)?endRange(t,/[^aeiou](ies)$/,1):null;}},
-  {k:'short',l:'Short words (one syllable)',tip:'No context to lean on — one vowel and the last sound decide it: f<b>ai</b>r / fear, st<b>ee</b>l / still, fl<b>e</b>sh / flash, toa<b>d</b>s / toast, po<b>t</b> / pod. Listen for the vowel length and whether the end is voiced.',
+  // ── 听音陷阱（g:'sound'）：快速连读里容易听漏的音，中文母语的人尤其常见 ──
+  {k:'weak',g:'sound',l:'Small words in phrases: of · and · to · the · a',tip:'Said fast and weak — /əv/, /ən/, /tə/, /ðə/, /ə/ — so they slip away (quality <b>of</b> life → quality life) or get added where there are none (casual clothes → casual <b>of</b> clothes). Count the words you hear.',
+    test:(t,p,single)=>!single&&WEAK_WORDS.has(t)?[[0,t.length]]:null},
+  {k:'fs',g:'sound',l:'Final -s / -es',tip:'A quiet /s/ or /z/ at the very end: sport<b>s</b> centre, sport<b>s</b> injury, ingredient<b>s</b>, facilit<b>ies</b>. Easy to drop — and easy to add when it isn\'t there. Listen to the end of every word.',
+    test:(t,p,single)=>{
+      if(t.length<4||!/s$/.test(t)||/(ss|us|is|ics)$/.test(t)||S_NOT_PLURAL.has(t)||IRREG_PLURAL.has(t))return null;
+      if(single&&p&&!/[sz]\)?$/.test(p.replace(/[ˈˌ.\s]/g,'')))return null;
+      const a=/[^aeiou]ies$/.test(t)?t.length-3:/(s|x|z|ch|sh)es$/.test(t)?t.length-2:t.length-1;
+      return [[a,t.length]];}},
+  {k:'ed',g:'sound',l:'Final -ed',tip:'-ed is often just a soft /t/ or /d/ that runs into the next word: experienc<b>ed</b> staff, recycl<b>ed</b> paper, mix<b>ed</b>, requir<b>ed</b>, detach<b>ed</b> house. If it describes something, it probably ends in -ed.',
+    test:t=>t.length>=4&&/ed$/.test(t)&&!/eed$/.test(t)&&!ED_NOT_SUFFIX.has(t)?[[t.length-2,t.length]]:null},
+  {k:'th',g:'sound',l:'th — /θ/ and /ð/',tip:'No th sound in Chinese, so it\'s heard as s, f or d: e<b>th</b>ical → "assical", sou<b>th</b> → safe, dep<b>th</b> → debt, my<b>th</b> → miss, ba<b>th</b> → base. If it sounds like s / f / d in an odd place, try th.',
+    test:(t,p)=>{if(!/th/.test(t)||t==='sth'||(p&&!/[θð]/.test(p)))return null;const r=rxRanges(t,/th/);return r.length?r:null;}},
+  {k:'short',g:'sound',l:'Short words (one syllable)',tip:'No context to lean on — one vowel and the last sound decide it: f<b>ai</b>r / fear, st<b>ee</b>l / still, fl<b>e</b>sh / flash, toa<b>d</b>s / toast, po<b>t</b> / pod. Listen for the vowel length and whether the end is voiced.',
     test:(t,p,single)=>{
       if(!single||t.length<3)return null;
       if(p&&(p.replace(/[ˈˌ.\s]/g,'').match(IPA_NUC)||[]).length!==1)return null;   // layout 看着像一组元音，其实两个音节
@@ -9879,7 +10104,7 @@ function buildTraps(){
     TRAPS.forEach(t=>{
       let marks=[];
       toks.forEach(([tok,off])=>{
-        const parts=t.k==='hyphen'?[[tok,0]]:tok.split('-').reduce((a,s)=>{const o=a.length?a[a.length-1][1]+a[a.length-1][0].length+1:0;a.push([s,o]);return a;},[]);
+        const parts=t.k==='hyphen'||t.k==='weak'?[[tok,0]]:tok.split('-').reduce((a,s)=>{const o=a.length?a[a.length-1][1]+a[a.length-1][0].length+1:0;a.push([s,o]);return a;},[]);
         parts.forEach(([s,o])=>{
           if(!s)return;
           const r=t.test(s,single?(e.p||''):(tokIpa.get(s)||''),single);
@@ -9984,6 +10209,7 @@ function wordStats(){
   const logged=new Set();
   getDrilllog().forEach(d=>{
     logged.add(d.dev+'|'+d.at);
+    if(d.mc)return;   // 选择题不算拼写对错
     const bad=new Map((d.m||[]).map((i,j)=>[i,d.t?d.t[j]:null]));
     d.w.forEach((w,i)=>ev.push([w,bad.has(i)?0:1,d.at,bad.has(i)?bad.get(i):null]));
   });
@@ -9994,6 +10220,8 @@ function wordStats(){
   const put=(m,k,ok,at)=>{let o=m.get(k);if(!o){o={t:0,x:0,last:null,at:0};m.set(k,o);}o.t++;if(!ok)o.x++;o.last=ok;o.at=at;};
   ev.forEach(([w,ok,at,typed])=>{
     const k=String(w).toLowerCase();put(by,k,ok,at);
+    const ob=by.get(k);ob.w=w;
+    if(!ok&&typed!==null&&typed!==undefined)(ob.ty=ob.ty||[]).push(String(typed));   // 每次错时写的（重复错题列表、选择题干扰项用）
     // 高频词：短语里的词也算（compulsory course 写对了，course 就算对一次）
     const toks=hfToks(k);
     if(toks.length===1&&toks[0]===hfLem(k.trim()))put(lem,toks[0],ok,at);
@@ -10011,14 +10239,16 @@ function invalidateWordStats(){wordStatsCache=null;}
 // new = 没写过；miss = 最近一次错；shaky = 最近对但错过；ok = 从没错过
 function wordState(o){return !o||!o.t?'new':o.last===0?'miss':o.x?'shaky':'ok';}
 
-let drView=localStorage.getItem('wl3_drview')==='hf'?'hf':'traps';
+const DR_VIEWS=['traps','sound','tags','hf'];
+let drView=DR_VIEWS.includes(localStorage.getItem('wl3_drview'))?localStorage.getItem('wl3_drview'):'traps';
+function trapGroup(k){return (TRAP_INFO[k]&&TRAP_INFO[k].g)||'spell';}
 let drSort=localStorage.getItem('wl3_drsort')==='weak'?'weak':'default';
 let drOpen=new Set(),drFocus=null;
 let hfTop=+localStorage.getItem('wl3_hftop')||100,hfFilter='all',hfOpen=null;
 
 function toDrills(focus){
   leaveDict();stopBlock();
-  if(focus){drView='traps';drFocus=focus;}
+  if(focus){drView=trapGroup(focus[0])==='sound'?'sound':'traps';drFocus=focus;}
   renderDrills();renderRoundBar();updateReviewBadge();showScreen('drill');activateTab('drill');
   const sc=document.getElementById('sc-drill');
   if(focus){
@@ -10030,9 +10260,8 @@ function setDrView(v){drView=v;localStorage.setItem('wl3_drview',v);drFocus=null
 function renderDrills(){
   invalidateWordStats();
   document.querySelectorAll('#dr-views .wbv').forEach(b=>b.classList.toggle('on',b.dataset.v===drView));
-  document.getElementById('drv-traps').style.display=drView==='traps'?'':'none';
-  document.getElementById('drv-hf').style.display=drView==='hf'?'':'none';
-  if(drView==='hf')renderHF();else renderTraps();
+  DR_VIEWS.forEach(v=>{const el=document.getElementById('drv-'+v);if(el)el.style.display=drView===v?'':'none';});
+  if(drView==='hf')renderHF();else if(drView==='tags')renderTagDrills();else renderTraps();
 }
 
 // 一类陷阱里你的记录
@@ -10048,17 +10277,20 @@ function trapChip(e,cls){
   return `<span class="dr-chip${cls?' '+cls:''}" onclick="sayWord(${escHtml(JSON.stringify(e.w))})" title="${escHtml(e.m||'')}">${markRanges(e.disp,e.marks)}</span>`;
 }
 function renderTraps(){
-  const el=document.getElementById('drv-traps');if(!el)return;
+  const grp=drView==='sound'?'sound':'spell';
+  const el=document.getElementById(grp==='sound'?'drv-sound':'drv-traps');if(!el)return;
   const T=buildTraps(),S=wordStats().by;
-  const recs=Object.fromEntries(TRAPS.map(t=>[t.k,trapRecord(T[t.k])]));
-  let order=[...TRAPS];
+  let order=TRAPS.filter(t=>(t.g||'spell')===grp);
+  const recs=Object.fromEntries(order.map(t=>[t.k,trapRecord(T[t.k])]));
   if(drSort==='weak')order.sort((a,b)=>{
     const ra=recs[a.k],rb=recs[b.k];
     const sa=ra.t?ra.x/(ra.t+5):-1,sb=rb.t?rb.x/(rb.t+5):-1;return sb-sa;});   // +5：只写过一两次的不会一下排到最前
-  let h=`<div class="wb-top"><div class="wb-title">🎯 Spelling traps</div>
+  let h=`<div class="wb-top"><div class="wb-title">${grp==='sound'?'👂 Sound traps':'🎯 Spelling traps'}</div>
     <div class="sort-btns"><button type="button" class="sort-btn${drSort==='default'?' on':''}" onclick="setDrSort('default')">All traps</button>
     <button type="button" class="sort-btn${drSort==='weak'?' on':''}" onclick="setDrSort('weak')">Weakest first</button></div></div>
-    <div class="pt-meta">Every word in the corpus, grouped by the spelling trap it hides — the tricky letters are marked. Tap a word to hear it. A drill picks 20: words you missed first, then ones you haven't done.</div>`;
+    <div class="pt-meta">${grp==='sound'
+      ?'Sounds that are easy to miss in fast speech — weak little words, a final -s or -ed, th, and one-syllable words where a single vowel decides it. Most of them don\'t exist in Chinese, so the ear skips them. The part to listen for is marked. Tap a word to hear it; a drill picks 20, words you missed first.'
+      :'Every word in the corpus, grouped by the spelling trap it hides — the tricky letters are marked. Tap a word to hear it. A drill picks 20: words you missed first, then ones you haven\'t done.'}</div>`;
   order.forEach(t=>{
     const list=T[t.k];if(!list.length)return;
     const r=recs[t.k],ld=lastDrill(t.k);
@@ -10091,7 +10323,7 @@ function renderTraps(){
   });
   el.innerHTML=h;
 }
-function toggleTrapOpen(k){if(drOpen.has(k))drOpen.delete(k);else drOpen.add(k);renderTraps();}
+function toggleTrapOpen(k){if(drOpen.has(k))drOpen.delete(k);else drOpen.add(k);renderDrills();}
 
 // 挑 n 个词：最近错的 → 错过的 → 没写过的 → 其他；同一个词（短语里重复出现的）尽量只出一次
 function pickDrill(list,n,keyOf){
@@ -10181,12 +10413,412 @@ function runHF(mode){
 function sayWord(w){stopBlock();stopSpeech();const id=++speakSeq;warmAudioOutput().then(()=>playWordAudio(w,audioSettings.rate,id)).then(ok=>{if(ok===false)showTtsHint();});}
 
 // 错题规律 → 对应的拼写陷阱
-const PATTERN_TRAPS={double:['double'],vowel:['schwa','ary','orar'],swap:['ieei'],ending:['ous','ance','able','sion','suffix'],diffword:['short'],plural:['plural'],hyphen:['hyphen'],oneletter:['silent','double'],several:['silent','schwa']};
+const PATTERN_TRAPS={double:['double'],vowel:['schwa','ary','orar'],swap:['ieei'],ending:['ed','ous','ance','able','sion','suffix'],diffword:['short','th'],plural:['fs','plural'],phrase:['weak'],hyphen:['hyphen'],oneletter:['silent','double'],several:['silent','schwa']};
+
+// Patterns 每一类旁边的按钮：拼写陷阱、听音陷阱分开跳
+function trapLinks(k){
+  const tl=PATTERN_TRAPS[k]||[],sp=tl.filter(x=>trapGroup(x)!=='sound'),so=tl.filter(x=>trapGroup(x)==='sound');
+  const b=(l,t,title)=>`<button type="button" class="sort-btn" onclick="toDrills(${escHtml(JSON.stringify(l))})" title="${title}">${t}</button>`;
+  return (sp.length?b(sp,'🎯 Spelling drill','Drill words from the whole corpus with this spelling trap'):'')+
+    (so.length?b(so,'👂 Sound drill','Drill words from the whole corpus with this sound trap'):'');
+}
+
+// ── 按错因标签练（Drills → By tag）──
+// 每个标签是不同的问题，练法也不一样：
+//   ❓ 没听出来、也拼不对 → 先学（看词、音标、意思，听几遍），再默写
+//   ✏️ 听懂了、只是拼错 → 显示中文意思，只管拼；错的马上再来一轮，直到全对
+//   👂 会拼、但没听出来 → 听音选词：选项里有你以前写错的和发音相近的词；选完再默写
+//   🔚 完全听懂、只是格式错 → 听音选「一模一样的写法」：选项只差词尾 / -s / -ed / 连字符 / 空格；选完再默写
+const TAG_DRILLS={
+  1:{how:'Learn it first — see the word, its sounds and its meaning, hear it a few times — then write it from memory.',btn:'Learn 10',n:10},
+  2:{how:'You understood it, so the Chinese meaning is shown — just get the letters right. Anything you miss comes straight back until every word is right.',btn:'Spell 20',n:20},
+  3:{how:'Ear training: hear it and pick what you heard from four sound-alikes — what you wrote before is among them. Then write them.',btn:'Listen 20',n:20},
+  4:{how:'Hear it and pick the exact form — the choices differ only in the ending, -s, -ed, a hyphen or a space. Then write them.',btn:'Pick 20',n:20},
+};
+function ipaOk(p){return !!p&&!/^\s*</.test(p);}   // 有些词条的音标只是占位（<stage-set>）
+function tagLabel(id){const t=TAGS[id-1];return t[1]+' '+t[2];}
+function tagWords(id){
+  return Object.values(getWb()).filter(e=>!isMastered(e)&&wordTags(e)[0]===id)
+    .map(e=>({w:e.word,p:e.phon||'',m:e.mean||'',ch:e.chap||''}));
+}
+function renderTagDrills(){
+  const el=document.getElementById('drv-tags');if(!el)return;
+  const S=wordStats().by;
+  let h=`<div class="wb-top"><div class="wb-title">🏷️ Drills by tag</div></div>
+    <div class="pt-meta">Each tag is a different problem, so each has its own kind of drill. The words come from your mistake list (not yet mastered), wrong-last-time first. Tag a mistake right after <b>Check</b> with keys 1–4.</div>`;
+  TAGS.forEach(([id,emo,short,full])=>{
+    const list=tagWords(id),cfg=TAG_DRILLS[id];
+    const st=e=>{const o=S.get(e.w.toLowerCase());return o&&o.last===0?0:o&&o.x?1:2;};
+    const sorted=[...list].sort((a,b)=>st(a)-st(b));
+    const missed=list.filter(e=>st(e)===0).length;
+    const ld=[lastDrill('tag'+id),lastDrill('tag'+id+'w')].filter(Boolean).sort((a,b)=>b.at-a.at)[0];
+    const ldTxt=ld?` · last drill ${Math.round((ld.w.length-ld.m.length)/ld.w.length*100)}% (${fmtDate(new Date(ld.at))})`:'';
+    const open=drOpen.has('tag'+id),shown=open?sorted:sorted.slice(0,14);
+    const chips=shown.map(e=>`<span class="dr-chip${st(e)===0?' miss':''}" onclick="sayWord(${escHtml(JSON.stringify(e.w))})" title="${escHtml(e.m||'')}">${escHtml(drillForm(e.w))}</span>`).join('');
+    h+=`<div class="pt-row dr-card" id="tagdr-${id}">
+      <div class="dr-head"><span class="dr-title">${emo} ${short}</span><span class="pt-n">${list.length} word${list.length===1?'':'s'}</span></div>
+      <div class="dr-tip"><b>${escHtml(full.replace(/^[^—]*—\s*/,'').replace(/^./,c=>c.toUpperCase()))}</b><br>${cfg.how}</div>
+      <div class="dr-rec">${list.length?`${missed?`<b class="r">${missed} wrong last time</b>`:'None wrong last time'}${ldTxt}`:`No words tagged ${emo} yet — tag your mistakes after <b>Check</b>, on the results page or in the mistake list.`}</div>
+      ${list.length?`<div class="dr-chips">${chips}${list.length>14?`<button type="button" class="dr-more" onclick="toggleTrapOpen('tag${id}')">${open?'Show less':`+ ${list.length-14} more`}</button>`:''}</div>
+      <div class="pt-act">
+        <button type="button" class="btn btn-primary btn-sm" onclick="runTagDrill(${id})">${cfg.btn} →</button>
+        ${list.length>cfg.n&&id!==1?`<button type="button" class="sort-btn" onclick="runTagDrill(${id},'all')">All ${list.length}</button>`:''}
+      </div>`:''}
+    </div>`;
+  });
+  el.innerHTML=h;
+}
+function runTagDrill(id,mode){
+  const list=tagWords(id);if(!list.length){toDrills();return;}
+  const words=mode==='all'?shuffle(list):pickDrill(list,TAG_DRILLS[id].n);
+  const label=tagLabel(id);
+  if(id===1)openStudy(words,label);
+  else if(id===2)runSpellDrill(words,label,1);
+  else openQuiz(words,id,label);
+}
+// ✏️：显示中文意思默写；错的那些马上再来，直到全对
+function runSpellDrill(words,label,round){
+  startDict(null,words,{drill:{k:'tag2',label:label+(round>1?` · round ${round}`:''),hint:true,
+    againLabel:n=>n?`Again: the ${n} I missed`:'Next 20',
+    again:()=>{const w=window.lastWrong||[];if(w.length)runSpellDrill(w.map(x=>({w:x.w,p:x.p,m:x.m})),label,round+1);else runTagDrill(2);}}});
+}
+function drillHome(){if(curDrill&&curDrill.home==='wb')toWb();else toDrills();}
+
+// ── 选择题 / 先学后写 的页面 ──
+let quiz=null,study=null,studyPlaying=0;
+function quizBack(){stopStudyPlay();stopSpeech();quiz=null;study=null;toDrills();}
+function showQuizScreen(){stopBlock();stopSpeech();showScreen('quiz');activateTab('drill');const sc=document.getElementById('sc-quiz');if(sc)sc.scrollTop=0;}
+function playQuizWord(w){stopSpeech();const id=++speakSeq;warmAudioOutput().then(()=>playWordAudio(w,audioSettings.rate,id)).then(ok=>{if(ok===false&&playbackIsCurrent(id))showTtsHint();});}
+
+// 词库里的单词（给选择题找发音相近的词）+ 所有出现过的词（判断拆出来的是不是真词）
+let corpusPoolCache=null;
+function corpusPool(){
+  if(corpusPoolCache)return corpusPoolCache;
+  const singles=new Set(),toks=new Set();
+  for(const ch in VOCAB)VOCAB[ch].forEach(e=>{
+    const d=drillForm(e.w).toLowerCase();
+    (d.match(/[a-z]+/g)||[]).forEach(t=>toks.add(t));
+    if(/^[a-z]+$/.test(d))singles.add(d);
+  });
+  return corpusPoolCache={singles:[...singles],toks};
+}
+// 拼写接近的真词（fair / fear、steel / still、tractor / tracker），越像越靠前
+function soundAlikes(t,n){
+  const out=[],sk=x=>x.replace(/[aeiouy]+/g,'·');
+  corpusPool().toks.forEach(c=>{
+    if(c===t||c.length<2||Math.abs(c.length-t.length)>2||isOk(c,t))return;
+    const d=lev(c,t);
+    if(d>Math.max(1,Math.min(3,Math.round(t.length*.4))))return;
+    let sc=d/Math.max(c.length,t.length);
+    if(c[0]===t[0])sc-=.12;
+    if(sk(c)===sk(t))sc-=.12;
+    if(c.slice(-1)===t.slice(-1))sc-=.04;
+    out.push([sc+Math.random()*.06,c]);
+  });
+  return out.sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+}
+// 只改写法的形式：单复数、-ed、连字符 / 空格 / 连写、多一个或少一个 of
+function formVariants(low){
+  const toks=low.split(' '),out=new Set(),P=corpusPool().toks;
+  const plural=t=>/(ss|us|is)$/.test(t)?t+'es':/es$/.test(t)&&P.has(t.slice(0,-1))?t.slice(0,-1):/[^aeiou]ies$/.test(t)?t.slice(0,-3)+'y':/(s|x|z|ch|sh)es$/.test(t)?t.slice(0,-2)
+    :/s$/.test(t)?t.slice(0,-1):/[^aeiou]y$/.test(t)?t.slice(0,-1)+'ies':/(s|x|z|ch|sh)$/.test(t)?t+'es':t+'s';
+  const unEd=t=>{
+    if(!/ed$/.test(t)||t.length<5||/eed$/.test(t))return null;
+    if(/ied$/.test(t))return t.slice(0,-3)+'y';
+    if(/([b-df-hj-np-tv-z])\1ed$/.test(t))return t.slice(0,-3);
+    const a=t.slice(0,-1),b=t.slice(0,-2);
+    if(P.has(a)&&!P.has(b))return a;if(P.has(b))return b;
+    return /[cgsvzu]ed$/.test(t)||/[^aeiou][lr]ed$/.test(t)?a:b;   // advanced → advance、recycled → recycle
+  };
+  toks.forEach((t,i)=>{
+    if(t.length<3||WEAK_WORDS.has(t))return;
+    const set=v=>{if(!v||v===t)return;const x=[...toks];x[i]=v;out.add(x.join(' '));};
+    if(t.includes('-')){set(t.replace(/-/g,' '));set(t.replace(/-/g,''));return;}
+    if(/'s$/.test(t)){set(t.slice(0,-2)+'s');set(t.slice(0,-2)+"s'");return;}   // Queen's → queens / queens'
+    if(/'/.test(t))return;
+    if(!/(ed|ing)$/.test(t))set(plural(t));   // experienced → experienceds 不像话
+    set(unEd(t));
+    if(t.length>=7)for(let k=3;k<=t.length-3;k++){
+      const a=t.slice(0,k),b=t.slice(k);
+      if(P.has(a)&&P.has(b)){set(a+' '+b);set(a+'-'+b);break;}
+    }
+  });
+  if(toks.length===2&&!toks.some(t=>WEAK_WORDS.has(t))){out.add(toks.join('-'));out.add(toks[0]+' of '+toks[1]);}
+  if(toks.includes('of'))out.add(toks.filter(t=>t!=='of').join(' '));
+  out.delete(low);
+  return [...out];
+}
+// 同一词族、只有词尾不同的词（volunteer / voluntary、season / seasonal）
+function familyForms(t,n){
+  if(t.length<4)return [];
+  const out=[];
+  corpusPool().toks.forEach(c=>{
+    if(c===t||Math.abs(c.length-t.length)>4||isOk(c,t))return;
+    let k=0;while(k<c.length&&k<t.length&&c[k]===t[k])k++;
+    if(k<Math.max(4,Math.min(c.length,t.length)-3))return;
+    out.push([-k+Math.random()*.5,c]);
+  });
+  return out.sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+}
+function vowelSwaps(t){
+  const sw={a:'e',e:'a',i:'e',o:'a',u:'o',y:'i'},out=[];
+  for(let i=0;i<t.length&&out.length<4;i++)if(sw[t[i]])out.push(t.slice(0,i)+sw[t[i]]+t.slice(i+1));
+  return out;
+}
+// 一道题的 4 个选项：正确的 + 3 个干扰项（先放你以前写错的）
+function choiceOptions(w,id){
+  const disp=drillForm(w.w).toLowerCase(),seen=new Set([canonAns(disp)]),out=[];
+  const add=t=>{
+    t=String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
+    if(!t||!/^[a-z][a-z' -]*$/.test(t)||t.length>60)return;
+    const c=canonAns(t);if(seen.has(c)||isOk(t,w.w))return;
+    seen.add(c);out.push(t);
+  };
+  const o=wordStats().by.get(w.w.toLowerCase());
+  // 你以前写错的：🔚 只要只差形式的那些（拼错的留给 ✏️）
+  [...((o&&o.ty)||[])].reverse().forEach(t=>{
+    if(out.length>=2||(id===4&&!['plural','ending','hyphen','phrase'].includes(classifyMiss(w.w,t).k)))return;
+    add(t);});
+  const forms=shuffle(formVariants(disp));
+  if(id===4){
+    forms.forEach(f=>{if(out.length<3)add(f);});
+    // 还不够：把某个词换成同词族的另一种形式
+    const toks=disp.split(' '),fam=[];
+    toks.forEach((tk,i)=>{if(tk.length<4||WEAK_WORDS.has(tk))return;familyForms(tk,3).forEach(c=>{const x=[...toks];x[i]=c;fam.push(x.join(' '));});});
+    shuffle(fam).forEach(f=>{if(out.length<3)add(f);});
+  }
+  if(out.length<3){
+    const toks=disp.split(' ');
+    if(toks.length===1&&!disp.includes('-'))soundAlikes(disp,8).forEach(c=>{if(out.length<3)add(c);});
+    else{
+      const c=[];
+      toks.forEach((tk,i)=>{if(tk.length<3||WEAK_WORDS.has(tk)||tk.includes('-'))return;
+        soundAlikes(tk,3).forEach(s=>{const x=[...toks];x[i]=s;c.push(x.join(' '));});});
+      shuffle(c).forEach(x=>{if(out.length<3)add(x);});
+    }
+  }
+  forms.forEach(f=>{if(out.length<3)add(f);});
+  vowelSwaps(disp).forEach(f=>{if(out.length<3)add(f);});
+  return shuffle([{t:disp,ok:true},...out.slice(0,3).map(t=>({t,ok:false}))]);
+}
+
+// 👂 / 🔚：听音选择
+function openQuiz(words,id,label){
+  quiz={id,label,words,i:0,picks:[],opts:words.map(w=>choiceOptions(w,id)),done:false};
+  study=null;
+  showQuizScreen();renderQuiz();quizPlay();
+}
+function quizPlay(){if(quiz&&!quiz.done)playQuizWord(quiz.words[quiz.i].w);}
+function quizPick(j){
+  const q=quiz;if(!q||q.done||q.picks[q.i]!==undefined)return;
+  q.picks[q.i]=j;renderQuiz();
+  const b=document.getElementById('qz-next');if(b)b.focus({preventScroll:true});
+}
+function quizNext(){
+  const q=quiz;if(!q||q.done||q.picks[q.i]===undefined)return;
+  if(q.i+1<q.words.length){q.i++;renderQuiz();quizPlay();return;}
+  q.done=true;
+  const wrong=[],picked=[];
+  q.words.forEach((w,i)=>{const o=q.opts[i][q.picks[i]];if(!o||!o.ok){wrong.push(i);picked.push(o?o.t:'');}});
+  logChoice('tag'+q.id,q.words,wrong,picked);
+  renderQuiz();
+}
+// 选择题记在训练记录里（mc:1），但不算进拼写对错统计：选对不代表写得对
+function logChoice(k,words,m,t){
+  if(!words.length)return;
+  const log=getDrilllog();
+  log.push({k,at:Date.now(),dev:deviceId(),r:curRound(),w:words.map(w=>w.w),m,t,mc:1});
+  setLS(DRILLLOG_KEY,trimDrilllog(log));
+  markSyncDirty();
+}
+function renderQuiz(){
+  const q=quiz;if(!q)return;
+  qs('#qz-title').textContent='Drill · '+q.label;
+  const body=qs('#qz-body');
+  if(q.done){
+    const n=q.words.length,right=q.words.filter((w,i)=>{const o=q.opts[i][q.picks[i]];return o&&o.ok;}).length;
+    const pct=Math.round(right/n*100),cls=pct>=80?'g':pct>=50?'y':'r';
+    qs('#qz-prog').textContent='Done';
+    let h=`<div class="qz-card qz-end"><div class="res-pct ${cls}">${pct}%</div><div class="res-sub">${right} / ${n} picked right</div>
+      <div class="qz-endtip">Now write them — hearing the difference is step one, spelling it is step two.</div>
+      <div class="res-actions" style="margin:14px 0 4px">
+        <button class="btn btn-primary" onclick="quizWrite()">✍️ Now write them (${n})</button>
+        <button class="btn btn-ghost" onclick="runTagDrill(${q.id})">Another round</button>
+        <button class="btn btn-ghost" onclick="quizBack()">← Drills</button></div></div>`;
+    const wrong=q.words.map((w,i)=>[w,q.opts[i][q.picks[i]]]).filter(([,o])=>!o||!o.ok);
+    if(wrong.length){
+      h+=`<div class="wrong-head" style="margin-top:22px">Picked wrong (${wrong.length}) — tap 🔊 to hear both</div>`;
+      wrong.forEach(([w,o])=>{
+        h+=`<div class="qz-miss"><button class="hf-say" onclick="playQuizWord(${escHtml(JSON.stringify(w.w))})">🔊</button>
+          <span class="c">${escHtml(usSpell(w.w))}</span><span class="vs">you picked</span>
+          <button class="hf-say" onclick="playQuizWord(${escHtml(JSON.stringify(o?o.t:''))})">🔊</button><span class="t">${escHtml(o?o.t:'')}</span>
+          <span class="m">${escHtml(w.m||'')}</span></div>`;
+      });
+    }
+    body.innerHTML=h;
+    return;
+  }
+  const w=q.words[q.i],opts=q.opts[q.i],pick=q.picks[q.i],ans=pick!==undefined;
+  qs('#qz-prog').textContent=`${q.i+1} / ${q.words.length}`;
+  let h=`<div class="qz-card">
+    <button type="button" class="qz-play" onclick="quizPlay()" title="Play again (Space)">🔊</button>
+    <div class="qz-q">${q.id===4?'Pick the exact form you heard':'Which did you hear?'}</div>
+    <div class="qz-opts">`+opts.map((o,j)=>{
+      const cls=ans?(o.ok?' right':j===pick?' wrong':''):'';
+      return `<button type="button" class="qz-opt${cls}" onclick="quizPick(${j})"${ans?' disabled':''}><span class="k">${j+1}</span><span class="t">${escHtml(o.t)}</span></button>`;
+    }).join('')+`</div>`;
+  if(ans){
+    const ok=opts[pick].ok;
+    h+=`<div class="qz-fb ${ok?'ok':'err'}">${ok?'✓ Right —':'✗ It was'} <b>${escHtml(usSpell(w.w))}</b>
+      ${ipaOk(w.p)?`<span class="p">/${escHtml(w.p)}/</span>`:''} <span class="m">${escHtml(w.m||'')}</span>
+      ${ok?'':`<div class="qz-cmp"><button type="button" class="sort-btn" onclick="quizPlay()">🔊 ${escHtml(usSpell(w.w))}</button>
+        <button type="button" class="sort-btn" onclick="playQuizWord(${escHtml(JSON.stringify(opts[pick].t))})">🔊 ${escHtml(opts[pick].t)}</button></div>`}</div>
+      <div class="qz-next"><button type="button" class="btn btn-primary" id="qz-next" onclick="quizNext()">${q.i+1<q.words.length?'Next →':'See results'}</button></div>`;
+  }else h+=`<div class="qz-hint">Keys: 1–4 to pick · Space to replay · Enter for next</div>`;
+  body.innerHTML=h+'</div>';
+}
+function quizWrite(){
+  const q=quiz;if(!q)return;
+  const id=q.id,words=q.words.map(w=>({w:w.w,p:w.p,m:w.m,ch:w.ch}));
+  quiz=null;
+  startDict(null,words,{drill:{k:'tag'+id+'w',label:tagLabel(id)+' · write',again:()=>runTagDrill(id)}});
+}
+
+// ❓：先学（看拼写里难的地方、音标、意思，听几遍），再默写
+let trapWordIdx=null;
+function trapMarksOf(w){
+  if(!trapWordIdx){
+    trapWordIdx=new Map();const T=buildTraps();
+    TRAPS.forEach(t=>(T[t.k]||[]).forEach(e=>{
+      let o=trapWordIdx.get(e.w);if(!o){o={disp:e.disp,marks:[],l:[]};trapWordIdx.set(e.w,o);}
+      if(t.k==='short'||t.k==='weak')return;
+      o.marks.push(...e.marks);o.l.push(t.l.split(/[:(]/)[0].trim());
+    }));
+    trapWordIdx.forEach(o=>{o.marks.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);o.marks=o.marks.filter((m,i,a)=>!i||m[0]>=a[i-1][1]);});
+  }
+  return trapWordIdx.get(w)||null;
+}
+function openStudy(words,label){
+  study={words,label};quiz=null;
+  showQuizScreen();renderStudy();
+}
+function renderStudy(){
+  const s=study;if(!s)return;
+  qs('#qz-title').textContent='Drill · '+s.label+' · learn';
+  qs('#qz-prog').textContent=`${s.words.length} word${s.words.length===1?'':'s'}`;
+  let h=`<div class="qz-study-top"><div class="qz-endtip" style="margin:0">Look at each word, listen, say it out loud — the marked letters are the tricky part. Then write them from memory.</div>
+    <div class="pt-act" style="margin-top:10px"><button type="button" class="btn btn-ghost btn-sm" id="st-playall" onclick="studyPlayAll()">▶ Play all</button>
+    <button type="button" class="btn btn-primary btn-sm" onclick="studyWrite()">Write them →</button></div></div><div class="st-list">`;
+  s.words.forEach((w,i)=>{
+    const tm=trapMarksOf(w.w),disp=drillForm(w.w);
+    h+=`<div class="st-row" id="st-${i}"><button type="button" class="hf-say" onclick="playQuizWord(${escHtml(JSON.stringify(w.w))})" title="Play">🔊</button>
+      <span class="st-w">${tm&&tm.marks.length?markRanges(tm.disp,tm.marks):escHtml(disp)}</span>
+      <span class="st-p">${ipaOk(w.p)?'/'+escHtml(w.p)+'/':''}</span>
+      <span class="st-m">${escHtml(w.m||'')}${tm&&tm.l.length?`<span class="tr">${escHtml([...new Set(tm.l)].join(' · '))}</span>`:''}</span></div>`;
+  });
+  qs('#qz-body').innerHTML=h+'</div>';
+}
+function stopStudyPlay(){
+  if(!studyPlaying)return;
+  studyPlaying=0;stopSpeech();
+  document.querySelectorAll('.st-row.on').forEach(r=>r.classList.remove('on'));
+  const b=document.getElementById('st-playall');if(b)b.textContent='▶ Play all';
+}
+async function studyPlayAll(){
+  if(studyPlaying){stopStudyPlay();return;}
+  const s=study;if(!s)return;
+  stopSpeech();const my=++speakSeq;studyPlaying=my;
+  const b=document.getElementById('st-playall');if(b)b.textContent='■ Stop';
+  await warmAudioOutput();
+  for(let i=0;i<s.words.length;i++){
+    if(studyPlaying!==my||study!==s)return;
+    document.querySelectorAll('.st-row.on').forEach(r=>r.classList.remove('on'));
+    const row=document.getElementById('st-'+i);
+    if(row){row.classList.add('on');row.scrollIntoView({block:'nearest',behavior:'smooth'});}
+    await playWordAudio(s.words[i].w,audioSettings.rate,my);
+    if(studyPlaying!==my)return;
+    await new Promise(r=>setTimeout(r,1300));
+  }
+  if(studyPlaying===my)stopStudyPlay();
+}
+function studyWrite(){
+  const s=study;if(!s)return;
+  stopStudyPlay();study=null;
+  startDict(null,s.words.map(w=>({w:w.w,p:w.p,m:w.m,ch:w.ch})),{drill:{k:'tag1',label:tagLabel(1)+' · write',
+    againLabel:()=>'Learn the next 10',again:()=>runTagDrill(1)}});
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('sc-quiz').classList.contains('on'))return;
+  if(e.ctrlKey||e.metaKey||e.altKey||(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)))return;
+  if(quiz&&!quiz.done){
+    if(/^[1-4]$/.test(e.key)){e.preventDefault();quizPick(+e.key-1);}
+    else if(e.key===' '||e.key==='r'||e.key==='F2'){e.preventDefault();quizPlay();}
+    else if(e.key==='Enter'){e.preventDefault();quizNext();}
+  }else if(study&&e.key==='Enter'&&!(e.target&&e.target.tagName==='BUTTON')){e.preventDefault();studyWrite();}
+});
+
+// ── 重复犯的错（Mistakes → Repeats）：错过两次以上的词，以及你写过的错法 ──
+let rpFilter='all';
+function setRpFilter(f){rpFilter=f;renderRepeats();}
+function repeatItems(){
+  const S=wordStats().by,wb=getWb(),out=[];
+  S.forEach((o,k)=>{
+    if(o.x<2)return;
+    const ty=new Map();
+    (o.ty||[]).forEach(t=>{const c=t?canonAns(t):'';const r=ty.get(c);if(r)r.n++;else ty.set(c,{t:t?t.trim():'',n:1});});
+    const list=[...ty.values()].sort((a,b)=>b.n-a.n);
+    const same=list.filter(x=>x.t&&x.n>=2).reduce((a,x)=>Math.max(a,x.n),0);
+    const info=wordInfo(o.w||k),e=wb[k];
+    out.push({k,w:o.w||k,p:info.p,m:info.m,t:o.t,x:o.x,last:o.last,at:o.at,ty:list,same,e});
+  });
+  return out.sort((a,b)=>(b.same>=2)-(a.same>=2)||b.same-a.same||b.x-a.x||(a.last===0?0:1)-(b.last===0?0:1)||b.at-a.at);
+}
+function repeatVisible(all){
+  return all.filter(r=>rpFilter==='all'||(rpFilter==='same'&&r.same>=2)||(rpFilter==='miss'&&r.last===0)||(rpFilter==='fixed'&&r.last===1));
+}
+function renderRepeats(){
+  const el=document.getElementById('wbv-repeats');if(!el)return;
+  invalidateWordStats();
+  const all=repeatItems(),vis=repeatVisible(all);
+  const c={same:all.filter(r=>r.same>=2).length,miss:all.filter(r=>r.last===0).length,fixed:all.filter(r=>r.last===1).length};
+  const f=(k,l,n)=>`<button type="button" class="sort-btn${rpFilter===k?' on':''}" onclick="setRpFilter('${k}')">${l} ${n}</button>`;
+  let h=`<div class="wb-top"><div class="wb-title">🔁 Repeated mistakes</div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="practiceRepeats()"${vis.length?'':' disabled'}>Practice these (${vis.length})</button></div>
+    <div class="pt-meta">Words you've got wrong at least twice — in any dictation (the same word comes up in several sections), practice, review or drill — with everything you wrote. <b>Same spelling twice</b> means the wrong spelling has stuck: say the right one out loud, write it a few times, and add a rule to your Notes.</div>
+    <div class="hf-ctl"><span class="hf-lbl">Show</span><div class="sort-btns">${f('all','All',all.length)}${f('same','Same spelling twice',c.same)}${f('miss','Still wrong last time',c.miss)}${f('fixed','Right last time',c.fixed)}</div></div>`;
+  if(!vis.length){
+    h+=`<div class="pt-empty">${all.length?'Nothing here — try another filter.':'No repeated mistakes yet — a word shows up here once you\'ve missed it twice.'}</div>`;
+    el.innerHTML=h;return;
+  }
+  h+='<div class="rp-list">';
+  vis.forEach(r=>{
+    const corr=canonAns(usSpell(r.w).split(' / ')[0]);
+    const ty=r.ty.map(x=>{
+      if(!x.t)return `<span class="rp-ty blank">(blank)${x.n>1?` <b>×${x.n}</b>`:''}</span>`;
+      const d=markDiff(corr,canonAns(x.t));
+      return `<span class="rp-ty${x.n>=2?' same':''}">${d.t}${x.n>1?` <b>×${x.n}</b>`:''}</span>`;
+    }).join('');
+    h+=`<div class="rp-row">
+      <button type="button" class="hf-say" onclick="sayWord(${escHtml(JSON.stringify(r.w))})" title="Play">🔊</button>
+      <span class="rp-w">${escHtml(usSpell(r.w))}</span>
+      <span class="rp-m">${escHtml(r.m||'')}</span>
+      <span class="rp-n" title="Wrong ${r.x} of ${r.t} times">wrong ${r.x} of ${r.t}</span>
+      <span class="rp-st ${r.last===0?'r':'g'}">${r.last===0?'✗ last time':'✓ last time'}</span>
+      <div class="rp-tys"><span class="rp-lbl">You wrote</span>${ty}</div>
+      ${r.e?`<div class="rp-tags">${tagChipsHtml(r.e.word,wordTags(r.e))}</div>`:''}
+    </div>`;
+  });
+  el.innerHTML=h+'</div>';
+}
+function practiceRepeats(){
+  const vis=repeatVisible(repeatItems());if(!vis.length)return;
+  startDict(null,vis.map(r=>({w:r.w,p:r.p,m:r.m})),{drill:{k:'repeat',label:'Repeated mistakes',home:'wb',again:()=>practiceRepeats()}});
+}
 
 // ── 错题规律（Patterns）+ 错题笔记（Notes） ──
 // 错词页的三个板块
 let wbView=localStorage.getItem('wl3_wbview')||'words';
-if(!['words','patterns','notes'].includes(wbView))wbView='words';
+if(!['words','repeats','patterns','notes'].includes(wbView))wbView='words';
 function setWbView(v){
   if(wbView==='notes'&&v!=='notes')flushNotes();
   wbView=v;localStorage.setItem('wl3_wbview',v);
@@ -10195,8 +10827,9 @@ function setWbView(v){
 }
 function renderWb(){
   document.querySelectorAll('#wb-views .wbv').forEach(b=>b.classList.toggle('on',b.dataset.v===wbView));
-  ['words','patterns','notes'].forEach(v=>{const el=document.getElementById('wbv-'+v);if(el)el.style.display=v===wbView?'':'none';});
+  ['words','repeats','patterns','notes'].forEach(v=>{const el=document.getElementById('wbv-'+v);if(el)el.style.display=v===wbView?'':'none';});
   if(wbView==='patterns')renderPatterns();
+  else if(wbView==='repeats')renderRepeats();
   else if(wbView==='notes')renderNotes();
   else renderWbWords();
 }
@@ -10393,7 +11026,7 @@ function renderPatterns(){
       <div class="pt-ex">${exHtml}</div>
       <div class="pt-act"><button type="button" class="sort-btn" onclick="practicePattern('${k}')">Practice ${uniq} word${uniq===1?'':'s'}</button>
         <button type="button" class="sort-btn" onclick="addPatternNote(this,'cat','${k}')">+ Note</button>
-        ${PATTERN_TRAPS[k]?`<button type="button" class="sort-btn" onclick="toDrills(PATTERN_TRAPS['${k}'])" title="Drill words from the whole corpus with this trap">🎯 Drill this trap</button>`:''}</div>
+        ${trapLinks(k)}</div>
     </div>`;
   });
   h+='</div>';
@@ -10602,6 +11235,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 })();
 
 // ── INIT ──
+if(migrateSplitLocal())markSyncDirty();
 initAudioSettingsUI();
 renderHome();
 renderRoundBar();
