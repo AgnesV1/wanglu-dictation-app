@@ -6869,9 +6869,9 @@ const US_SPELL=(()=>{
     .forEach(w=>{const u=w.replace(/our$/,'or');
       ['','s','ed','ing','ful','ite','ites','able','hood','hoods','ly','less','er','ers'].forEach(x=>add(w+x,u+x));});
   add('favourite','favorite');add('favourites','favorites');add('neighbouring','neighboring');add('colourful','colorful');add('humourous','humorous');
-  // -tre → -ter
+  // -re → -er（centre / fibre / meagre）
   ['centre','theatre','metre','litre','fibre','calibre','lustre','meagre','sombre','spectre','kilometre','centimetre','millimetre']
-    .forEach(w=>{const u=w.replace(/tre$/,'ter');add(w,u);add(w+'s',u+'s');});
+    .forEach(w=>{const u=w.replace(/re$/,'er');add(w,u);add(w+'s',u+'s');});
   add('centred','centered');add('centring','centering');add('theatregoer','theatergoer');
   // -ise / -isation → -ize / -ization
   ['organis','realis','recognis','apologis','criticis','emphasis','memoris','summaris','prioritis','minimis','maximis',
